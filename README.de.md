@@ -8,6 +8,7 @@
 ![Status](https://img.shields.io/badge/Status-Independent%20Draft-d97706.svg)
 ![Zielplattform](https://img.shields.io/badge/Zielplattform-Shopware%206.6-64748b.svg)
 [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-15803d.svg)](LICENSE)
+[![Validierung](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/validate.yml/badge.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/validate.yml)
 
 Ein unabhängiger, offener Dokumentationsstandard für Shopware-Erweiterungen.
 
