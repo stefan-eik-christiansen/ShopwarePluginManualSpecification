@@ -602,7 +602,7 @@ Hierzu gehören beispielsweise:
 
 Generierte Ressourcen dürfen (MUST NOT) die von dieser
 Spezifikation geforderten Quelldokumente und das Manifest
-innerhalb der ausgelieferten Erweiterung ersetzen.
+innerhalb der ausgelieferten Erweiterung nicht ersetzen.
 
 **SPM-DIR-028**
 
@@ -1075,12 +1075,12 @@ HTTPS-URL enthalten.
 **SPM-MAN-050**
 
 Über `links` referenzierte externe Ressourcen dürfen (MUST NOT)
-für das Lesen der lokal ausgelieferten Anleitung erforderlich sein.
+für das Lesen der lokal ausgelieferten Anleitung nicht erforderlich sein.
 
 **SPM-MAN-051**
 
 Consumer dürfen (MUST NOT) externe Ressourcen allein aufgrund
-ihrer Angabe im Manifest automatisch abrufen.
+ihrer Angabe im Manifest nicht automatisch abrufen.
 
 Externe Links sind für die ausdrücklich durch Benutzer
 initiierte Navigation vorgesehen.
@@ -1125,13 +1125,13 @@ ignorieren.
 **SPM-MAN-057**
 
 Herstellerspezifische Eigenschaften dürfen (MUST NOT) die
-Bedeutung standardisierter Eigenschaften verändern oder
+Bedeutung standardisierter Eigenschaften nicht verändern oder
 verbindliche Anforderungen abschwächen.
 
 **SPM-MAN-058**
 
 Das Lesen der standardisierten Inhalte einer Anleitung darf
-(MUST NOT) von der Unterstützung herstellerspezifischer
+(MUST NOT) nicht von der Unterstützung herstellerspezifischer
 Eigenschaften abhängen.
 
 **SPM-MAN-059**
@@ -1168,7 +1168,7 @@ Leerraumzeichen bestehen.
 
 Optionale Standardeigenschaften müssen (MUST) bei fehlenden
 Werten weggelassen werden. Der JSON-Wert `null` darf (MUST NOT)
-als Ersatz verwendet werden.
+nicht als Ersatz verwendet werden.
 
 **SPM-MAN-062**
 
@@ -1177,7 +1177,7 @@ müssen (MUST) als reiner Text behandelt werden.
 
 **SPM-MAN-063**
 
-Consumer dürfen (MUST NOT) Eigenschaftswerte des Manifests als
+Consumer dürfen (MUST NOT) Eigenschaftswerte des Manifests nicht als
 ausführbaren Code, HTML oder Template-Ausdrücke interpretieren.
 
 Diese Einschränkungen gelten für sämtliche Standardeigenschaften,
