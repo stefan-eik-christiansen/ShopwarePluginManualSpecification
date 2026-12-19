@@ -1,0 +1,8 @@
+.reader.project {
+    display: block;
+    margin: 0 auto;
+    max-width: 860px;
+}
+.reader.project h2 {
+    margin-top: 48px;
+}

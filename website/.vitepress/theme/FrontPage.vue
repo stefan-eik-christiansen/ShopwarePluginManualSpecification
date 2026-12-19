@@ -5,13 +5,14 @@ import { useData, withBase } from 'vitepress';
 const { lang } = useData();
 const de = computed(() => lang.value === 'de-DE');
 const repo = 'https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification';
-const file = name => repo + '/blob/main/' + name + (de.value ? '.de' : '') + '.md';
+const local = slug => withBase((de.value ? '/de/' : '/') + slug + '.html');
 const sections = computed(() => [
-    [de.value ? 'Manifest' : 'Manifesto', file('MANIFESTO')],
-    [de.value ? 'Spezifikation' : 'Specification', withBase(de.value ? '/de/specification.html' : '/specification.html')],
+    [de.value ? 'Manifest' : 'Manifesto', local('manifesto')],
+    [de.value ? 'Spezifikation' : 'Specification', local('specification')],
     [de.value ? 'Beispiele' : 'Examples', repo + '/tree/main/examples'],
-    ['Roadmap', file('ROADMAP')],
-    ['Changelog', file('CHANGELOG')],
+    ['Roadmap', local('roadmap')],
+    ['Changelog', local('changelog')],
+    [de.value ? 'Mitwirken' : 'Contributing', local('contributing')],
     [de.value ? 'Referenzimplementierung' : 'Reference implementation', repo.replace(/Specification$/, '')],
 ]);
 </script>

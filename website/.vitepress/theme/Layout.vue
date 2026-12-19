@@ -1,6 +1,7 @@
 <script setup>
 import { useData, useRoute, withBase } from 'vitepress';
 import './reader.css';
+import './project.css';
 import { computed } from 'vue';
 
 const { lang, isDark, page } = useData();
@@ -8,6 +9,8 @@ const de = computed(() => lang.value === 'de-DE');
 const route = useRoute();
 
 function languageLink(root) {
+    const project = page.value.frontmatter.project;
+    if (project) return withBase(root + project + '.html');
     if (!page.value.frontmatter.spec) return withBase(root);
     const anchor = /^#(chapter-\d+|SPM-[A-Z0-9-]+)$/.test(route.hash) ? route.hash : '';
     return withBase(root + 'specification.html' + anchor);

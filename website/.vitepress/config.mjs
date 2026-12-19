@@ -1,3 +1,4 @@
+import { configureProject } from './project.mjs';
 import { configureSpec } from './spec.mjs';
 import { defineConfig } from 'vitepress';
 
@@ -5,7 +6,12 @@ export default defineConfig({
     title: 'Documentation Standard for Shopware Extensions',
     base: '/ShopwarePluginManualSpecification/',
     head: [['link', { rel: 'icon', href: '/ShopwarePluginManualSpecification/mark.svg' }]],
-    markdown: { config: configureSpec },
+    markdown: {
+        config(md) {
+            configureSpec(md);
+            configureProject(md);
+        },
+    },
     locales: {
         root: { label: 'English', lang: 'en-GB' },
         de: { label: 'Deutsch', lang: 'de-DE' },
