@@ -191,6 +191,50 @@ versions for as long as the normative meaning remains unchanged.
 Retired identifiers are never reassigned to unrelated requirements.
 
 
+#### 4.2.1 Requirement categories
+
+The following category identifiers are reserved for use within this specification.
+
+| Identifier | Category | Section |
+| --- | --- | --- |
+| `SPM-CON` | Conformance | 5 |
+| `SPM-DIR` | Directory structure | 6 |
+| `SPM-MAN` | Manifest | 7 |
+| `SPM-FMT` | Documentation format | 8 |
+| `SPM-LOC` | Localization | 9 |
+| `SPM-ADM` | Administration integration | 10 |
+| `SPM-NAV` | Navigation and discoverability | 11 |
+| `SPM-AST` | Assets | 12 |
+| `SPM-ACC` | Accessibility | 13 |
+| `SPM-SEC` | Security and privacy | 14 |
+| `SPM-PRF` | Performance | 15 |
+| `SPM-VER` | Versioning | 16 |
+| `SPM-VAL` | Validation | 17 |
+| `SPM-EXT` | Extensibility | 18 |
+
+
+#### 4.2.2 Identifier management
+
+- Category identifiers consist of exactly three uppercase ASCII letters.
+- Requirement numbers range from 001 to 999 within each category.
+- Numbering begins at 001 independently for each category.
+- Requirement identifiers are unique within the specification.
+- Identifiers remain consistent across all language versions.
+- Existing category identifiers retain their original meaning.
+- Retired requirement identifiers remain reserved.
+- New categories may be introduced in subsequent specification versions.
+- Changes to category definitions are documented in the changelog.
+- Extension-specific requirements use a separate namespace.
+
+The following regular expression describes the syntactic format
+of a requirement identifier:
+
+`^SPM-[A-Z]{3}-(?!000)[0-9]{3}$`
+
+A syntactically valid identifier is only recognized as an official
+requirement identifier when its category and number are defined
+within this specification.
+
 ### 4.3 Normative and informative content
 
 Explicit requirements containing normative keywords define the

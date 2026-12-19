@@ -200,6 +200,50 @@ Zurückgezogene Kennungen werden niemals für inhaltlich unabhängige
 Anforderungen erneut vergeben.
 
 
+#### 4.2.1 Anforderungskategorien
+
+Die folgenden Kategoriekennungen sind für die Verwendung innerhalb dieser Spezifikation reserviert.
+
+| Kennung | Kategorie | Abschnitt |
+| --- | --- | --- |
+| `SPM-CON` | Konformität | 5 |
+| `SPM-DIR` | Verzeichnisstruktur | 6 |
+| `SPM-MAN` | Manifest | 7 |
+| `SPM-FMT` | Dokumentationsformat | 8 |
+| `SPM-LOC` | Lokalisierung | 9 |
+| `SPM-ADM` | Integration in die Administration | 10 |
+| `SPM-NAV` | Navigation und Auffindbarkeit | 11 |
+| `SPM-AST` | Assets | 12 |
+| `SPM-ACC` | Barrierefreiheit | 13 |
+| `SPM-SEC` | Sicherheit und Datenschutz | 14 |
+| `SPM-PRF` | Performance | 15 |
+| `SPM-VER` | Versionierung | 16 |
+| `SPM-VAL` | Validierung | 17 |
+| `SPM-EXT` | Erweiterbarkeit | 18 |
+
+
+#### 4.2.2 Verwaltung der Kennungen
+
+- Kategoriekennungen bestehen aus genau drei ASCII-Großbuchstaben.
+- Anforderungsnummern reichen innerhalb jeder Kategorie von 001 bis 999.
+- Die Nummerierung beginnt für jede Kategorie unabhängig bei 001.
+- Anforderungskennungen sind innerhalb der Spezifikation eindeutig.
+- Kennungen bleiben über alle Sprachfassungen hinweg identisch.
+- Bestehende Kategoriekennungen behalten ihre ursprüngliche Bedeutung.
+- Zurückgezogene Anforderungskennungen bleiben reserviert.
+- Neue Kategorien können in späteren Spezifikationsversionen eingeführt werden.
+- Änderungen an Kategoriedefinitionen werden im Changelog dokumentiert.
+- Erweiterungsspezifische Anforderungen verwenden einen eigenen Namespace.
+
+Der folgende reguläre Ausdruck beschreibt das syntaktische Format
+einer Anforderungskennung:
+
+`^SPM-[A-Z]{3}-(?!000)[0-9]{3}$`
+
+Eine syntaktisch gültige Kennung wird erst dann als offizielle
+Anforderungskennung anerkannt, wenn ihre Kategorie und Nummer
+innerhalb dieser Spezifikation definiert sind.
+
 ### 4.3 Normative und informative Inhalte
 
 Explizite Anforderungen mit normativen Schlüsselwörtern definieren
