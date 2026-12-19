@@ -3,7 +3,9 @@
     "private": true,
     "license": "MIT",
     "scripts": {
-        "test": "node --test tests/manifest/*.test.cjs"
+        "test": "node --test tests/manifest/*.test.cjs tests/requirements/*.test.mjs && npm run check:requirements",
+        "build:requirements": "node scripts/requirements.mjs --build",
+        "check:requirements": "node scripts/requirements.mjs --check"
     },
     "devDependencies": {
         "ajv": "8.20.0",

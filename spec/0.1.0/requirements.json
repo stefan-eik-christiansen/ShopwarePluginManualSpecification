@@ -1,0 +1,2505 @@
+{
+    "specificationVersion": "0.1.0",
+    "requirements": [
+        {
+            "id": "SPM-CON-001",
+            "category": "CON",
+            "section": "5.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "An implementation claiming conformance MUST satisfy all applicable MUST and MUST NOT requirements of the declared specification version.",
+                "de-DE": "Eine Implementierung mit Konformitätsanspruch muss (MUST) sämtliche anwendbaren MUST- und MUST NOT-Anforderungen der angegebenen Spezifikationsversion erfüllen."
+            }
+        },
+        {
+            "id": "SPM-CON-002",
+            "category": "CON",
+            "section": "5.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "An implementation claiming conformance MUST identify the exact specification version against which conformance is claimed.",
+                "de-DE": "Eine Implementierung mit Konformitätsanspruch muss (MUST) die genaue Spezifikationsversion angeben, auf die sich der Anspruch bezieht."
+            }
+        },
+        {
+            "id": "SPM-CON-003",
+            "category": "CON",
+            "section": "5.1",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "An implementation MUST NOT claim conformance solely on the basis of using the reference implementation.",
+                "de-DE": "Eine Implementierung darf (MUST NOT) allein aufgrund der Verwendung der Referenzimplementierung keine Konformität beanspruchen."
+            }
+        },
+        {
+            "id": "SPM-CON-004",
+            "category": "CON",
+            "section": "5.1",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "An implementation SHOULD document deviations from applicable SHOULD and SHOULD NOT requirements, including their rationale.",
+                "de-DE": "Eine Implementierung sollte (SHOULD) Abweichungen von anwendbaren SHOULD- und SHOULD NOT-Anforderungen einschließlich ihrer Begründung dokumentieren."
+            }
+        },
+        {
+            "id": "SPM-CON-005",
+            "category": "CON",
+            "section": "5.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "A conformance claim MUST NOT imply official approval, endorsement or certification by shopware AG or the maintainers of this specification unless such approval has explicitly been granted.",
+                "de-DE": "Eine Konformitätserklärung darf (MUST NOT) keine offizielle Freigabe, Unterstützung oder Zertifizierung durch die shopware AG oder die Verantwortlichen dieser Spezifikation suggerieren, sofern diese nicht ausdrücklich erteilt wurde."
+            }
+        },
+        {
+            "id": "SPM-CON-006",
+            "category": "CON",
+            "section": "5.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "A conformance claim referring to a draft specification MUST clearly identify its draft status.",
+                "de-DE": "Eine Konformitätserklärung zu einem Spezifikationsentwurf muss (MUST) den Entwurfsstatus eindeutig kenntlich machen."
+            }
+        },
+        {
+            "id": "SPM-DIR-001",
+            "category": "DIR",
+            "section": "6.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The documentation root MUST be located at `docs/` relative to the extension root.",
+                "de-DE": "Das Dokumentationsverzeichnis muss (MUST) sich unter `docs/` relativ zum Wurzelverzeichnis der Erweiterung befinden."
+            }
+        },
+        {
+            "id": "SPM-DIR-002",
+            "category": "DIR",
+            "section": "6.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The documentation root MUST contain a manifest named `manual.json`.",
+                "de-DE": "Das Dokumentationsverzeichnis muss (MUST) ein Manifest mit dem Dateinamen `manual.json` enthalten."
+            }
+        },
+        {
+            "id": "SPM-DIR-003",
+            "category": "DIR",
+            "section": "6.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manifest MUST be discoverable without executing extension code, building administration assets or accessing external services.",
+                "de-DE": "Das Manifest muss (MUST) ohne Ausführung von Erweiterungscode, Kompilierung von Administration-Assets oder Zugriff auf externe Dienste auffindbar sein."
+            }
+        },
+        {
+            "id": "SPM-DIR-004",
+            "category": "DIR",
+            "section": "6.1",
+            "level": "MAY",
+            "text": {
+                "en-GB": "The documentation root MAY contain additional files and directories unrelated to this specification.",
+                "de-DE": "Das Dokumentationsverzeichnis darf (MAY) zusätzliche Dateien und Verzeichnisse enthalten, die unabhängig von dieser Spezifikation sind."
+            }
+        },
+        {
+            "id": "SPM-DIR-005",
+            "category": "DIR",
+            "section": "6.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "All source documents belonging to the manual MUST be located within the documentation root.",
+                "de-DE": "Sämtliche Quelldokumente der Anleitung müssen (MUST) innerhalb des Dokumentationsverzeichnisses liegen."
+            }
+        },
+        {
+            "id": "SPM-DIR-006",
+            "category": "DIR",
+            "section": "6.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each supported locale MUST have an entry document identified by the manifest.",
+                "de-DE": "Jede unterstützte Locale muss (MUST) über ein im Manifest angegebenes Einstiegsdokument verfügen."
+            }
+        },
+        {
+            "id": "SPM-DIR-007",
+            "category": "DIR",
+            "section": "6.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Documents SHOULD be organized into individual directories according to their locale.",
+                "de-DE": "Dokumente sollten (SHOULD) entsprechend ihrer Locale in eigenen Verzeichnissen organisiert werden."
+            }
+        },
+        {
+            "id": "SPM-DIR-008",
+            "category": "DIR",
+            "section": "6.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The entry document of each locale SHOULD be named `manual.md`.",
+                "de-DE": "Das Einstiegsdokument jeder Locale sollte (SHOULD) den Dateinamen `manual.md` tragen."
+            }
+        },
+        {
+            "id": "SPM-DIR-009",
+            "category": "DIR",
+            "section": "6.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "An implementation MAY use alternative document names and directory structures within the documentation root, provided that all entry documents remain identifiable through the manifest.",
+                "de-DE": "Eine Implementierung darf (MAY) alternative Dokumentnamen und Verzeichnisstrukturen innerhalb des Dokumentationsverzeichnisses verwenden, sofern sämtliche Einstiegsdokumente über das Manifest eindeutig identifizierbar bleiben."
+            }
+        },
+        {
+            "id": "SPM-DIR-010",
+            "category": "DIR",
+            "section": "6.3",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A manual MAY consist of multiple documents.",
+                "de-DE": "Eine Anleitung darf (MAY) aus mehreren Dokumenten bestehen."
+            }
+        },
+        {
+            "id": "SPM-DIR-011",
+            "category": "DIR",
+            "section": "6.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Additional documents SHOULD be organized within a `chapters/` directory belonging to their respective locale.",
+                "de-DE": "Zusätzliche Dokumente sollten (SHOULD) innerhalb eines `chapters/`-Verzeichnisses der jeweiligen Locale organisiert werden."
+            }
+        },
+        {
+            "id": "SPM-DIR-012",
+            "category": "DIR",
+            "section": "6.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Equivalent documents SHOULD use consistent relative paths and filenames across supported locales wherever practical.",
+                "de-DE": "Inhaltlich gleichwertige Dokumente sollten (SHOULD) über alle unterstützten Locales hinweg möglichst einheitliche relative Pfade und Dateinamen verwenden."
+            }
+        },
+        {
+            "id": "SPM-DIR-013",
+            "category": "DIR",
+            "section": "6.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "All local source assets belonging to the manual MUST be located within the documentation root.",
+                "de-DE": "Sämtliche lokalen Quell-Assets der Anleitung müssen (MUST) innerhalb des Dokumentationsverzeichnisses liegen."
+            }
+        },
+        {
+            "id": "SPM-DIR-014",
+            "category": "DIR",
+            "section": "6.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Assets shared across multiple locales MUST be located within:\n\n`docs/assets/`",
+                "de-DE": "Sprachübergreifend verwendete Assets müssen (MUST) innerhalb des folgenden Verzeichnisses liegen:\n\n`docs/assets/`"
+            }
+        },
+        {
+            "id": "SPM-DIR-015",
+            "category": "DIR",
+            "section": "6.4",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Locale-specific assets MAY also be located within:\n\n`docs/{locale}/assets/`",
+                "de-DE": "Sprachspezifische Assets dürfen (MAY) auch innerhalb des folgenden Verzeichnisses liegen:\n\n`docs/{locale}/assets/`"
+            }
+        },
+        {
+            "id": "SPM-DIR-016",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Local file paths declared in the manifest MUST be relative to the documentation root.",
+                "de-DE": "Im Manifest angegebene lokale Dateipfade müssen (MUST) relativ zum Dokumentationsverzeichnis sein."
+            }
+        },
+        {
+            "id": "SPM-DIR-017",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Relative document links and asset references within Markdown documents MUST be resolved relative to the directory containing the referencing document.",
+                "de-DE": "Relative Dokumentverweise und Asset-Referenzen innerhalb von Markdown-Dokumenten müssen (MUST) relativ zum Verzeichnis des referenzierenden Dokuments aufgelöst werden."
+            }
+        },
+        {
+            "id": "SPM-DIR-018",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Local file paths MUST use forward slashes (`/`) as directory separators.",
+                "de-DE": "Lokale Dateipfade müssen (MUST) Schrägstriche (`/`) als Verzeichnistrennzeichen verwenden."
+            }
+        },
+        {
+            "id": "SPM-DIR-019",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Local file references MUST NOT resolve to resources outside the documentation root.\n\nThis restriction applies after path normalization and resolution of symbolic links.",
+                "de-DE": "Lokale Dateiverweise dürfen (MUST NOT) nicht auf Ressourcen außerhalb des Dokumentationsverzeichnisses aufgelöst werden.\n\nDiese Einschränkung gilt nach der Normalisierung der Pfade und der Auflösung symbolischer Verknüpfungen."
+            }
+        },
+        {
+            "id": "SPM-DIR-020",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Local file references MUST match the capitalization of their corresponding files and directories exactly.",
+                "de-DE": "Lokale Dateiverweise müssen (MUST) hinsichtlich der Groß- und Kleinschreibung exakt mit den zugehörigen Dateien und Verzeichnissen übereinstimmen."
+            }
+        },
+        {
+            "id": "SPM-DIR-021",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Files and directories belonging to the manual MUST NOT rely on case differences alone to distinguish them from one another.",
+                "de-DE": "Dateien und Verzeichnisse der Anleitung dürfen (MUST NOT) sich nicht ausschließlich durch ihre Groß- und Kleinschreibung voneinander unterscheiden."
+            }
+        },
+        {
+            "id": "SPM-DIR-022",
+            "category": "DIR",
+            "section": "6.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "All local file references declared in the manifest MUST resolve to existing, readable files within the distributed extension.",
+                "de-DE": "Sämtliche im Manifest angegebenen lokalen Dateiverweise müssen (MUST) auf vorhandene und lesbare Dateien innerhalb der ausgelieferten Erweiterung verweisen."
+            }
+        },
+        {
+            "id": "SPM-DIR-023",
+            "category": "DIR",
+            "section": "6.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Custom document and asset filenames SHOULD use lowercase ASCII letters, digits and hyphens.",
+                "de-DE": "Frei wählbare Dokument- und Asset-Dateinamen sollten (SHOULD) ASCII-Kleinbuchstaben, Ziffern und Bindestriche verwenden."
+            }
+        },
+        {
+            "id": "SPM-DIR-024",
+            "category": "DIR",
+            "section": "6.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Custom directory names SHOULD follow the same naming conventions.",
+                "de-DE": "Frei wählbare Verzeichnisnamen sollten (SHOULD) denselben Namenskonventionen folgen."
+            }
+        },
+        {
+            "id": "SPM-DIR-025",
+            "category": "DIR",
+            "section": "6.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Filenames and directory names SHOULD avoid spaces, platform-specific reserved names and characters that require special handling across operating systems.",
+                "de-DE": "Datei- und Verzeichnisnamen sollten (SHOULD) Leerzeichen, plattformspezifisch reservierte Namen und Zeichen vermeiden, die unter verschiedenen Betriebssystemen eine besondere Behandlung erfordern."
+            }
+        },
+        {
+            "id": "SPM-DIR-026",
+            "category": "DIR",
+            "section": "6.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Generated resources MAY be stored outside the documentation root.",
+                "de-DE": "Generierte Ressourcen dürfen (MAY) außerhalb des Dokumentationsverzeichnisses gespeichert werden."
+            }
+        },
+        {
+            "id": "SPM-DIR-027",
+            "category": "DIR",
+            "section": "6.7",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Generated resources MUST NOT replace the source documents and manifest required by this specification in the distributed extension.",
+                "de-DE": "Generierte Ressourcen dürfen (MUST NOT) die von dieser Spezifikation geforderten Quelldokumente und das Manifest innerhalb der ausgelieferten Erweiterung nicht ersetzen."
+            }
+        },
+        {
+            "id": "SPM-DIR-028",
+            "category": "DIR",
+            "section": "6.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST be able to discover and process the source manual independently of implementation-specific generated resources.",
+                "de-DE": "Consumer müssen (MUST) die Quelldokumentation unabhängig von implementierungsspezifischen generierten Ressourcen erkennen und verarbeiten können."
+            }
+        },
+        {
+            "id": "SPM-DIR-029",
+            "category": "DIR",
+            "section": "6.8",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The distributed extension MUST include the manifest, all declared entry documents and all local resources required to read the manual.",
+                "de-DE": "Die ausgelieferte Erweiterung muss (MUST) das Manifest, sämtliche angegebenen Einstiegsdokumente und alle zum Lesen der Anleitung erforderlichen lokalen Ressourcen enthalten."
+            }
+        },
+        {
+            "id": "SPM-DIR-030",
+            "category": "DIR",
+            "section": "6.8",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Distribution and packaging processes MUST preserve the relative directory structure required for resolving local references.",
+                "de-DE": "Auslieferungs- und Paketierungsprozesse müssen (MUST) die zur Auflösung lokaler Verweise erforderliche relative Verzeichnisstruktur erhalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-001",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manifest MUST be a valid JSON document conforming to [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).",
+                "de-DE": "Das Manifest muss (MUST) ein gültiges JSON-Dokument gemäß [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-002",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manifest MUST be encoded in UTF-8 without a byte order mark.",
+                "de-DE": "Das Manifest muss (MUST) in UTF-8 ohne Byte Order Mark kodiert sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-003",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The root value of the manifest MUST be a JSON object.",
+                "de-DE": "Das Wurzelelement des Manifests muss (MUST) ein JSON-Objekt sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-004",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Property names within each JSON object MUST be unique.",
+                "de-DE": "Eigenschaftsnamen müssen (MUST) innerhalb jedes JSON-Objekts eindeutig sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-005",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Property names defined by this specification MUST be treated as case-sensitive.",
+                "de-DE": "Bei den durch diese Spezifikation definierten Eigenschaftsnamen muss (MUST) die Groß- und Kleinschreibung berücksichtigt werden."
+            }
+        },
+        {
+            "id": "SPM-MAN-006",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manifest MUST conform to the JSON Schema associated with the declared specification version.",
+                "de-DE": "Das Manifest muss (MUST) dem JSON-Schema der angegebenen Spezifikationsversion entsprechen."
+            }
+        },
+        {
+            "id": "SPM-MAN-007",
+            "category": "MAN",
+            "section": "7.2",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "The manifest MUST NOT contain executable code or require code execution to resolve its property values.",
+                "de-DE": "Das Manifest darf (MUST NOT) keinen ausführbaren Code enthalten oder die Ausführung von Code zur Ermittlung seiner Eigenschaftswerte erfordern."
+            }
+        },
+        {
+            "id": "SPM-MAN-008",
+            "category": "MAN",
+            "section": "7.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manifest MUST contain the properties `specificationVersion`, `defaultLocale` and `manuals`.",
+                "de-DE": "Das Manifest muss (MUST) die Eigenschaften `specificationVersion`, `defaultLocale` und `manuals` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-009",
+            "category": "MAN",
+            "section": "7.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The manifest SHOULD contain a `$schema` property referencing the JSON Schema associated with the declared specification version.",
+                "de-DE": "Das Manifest sollte (SHOULD) eine Eigenschaft `$schema` enthalten, die auf das JSON-Schema der angegebenen Spezifikationsversion verweist."
+            }
+        },
+        {
+            "id": "SPM-MAN-010",
+            "category": "MAN",
+            "section": "7.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, `$schema` MUST contain an absolute URI identifying the applicable JSON Schema.",
+                "de-DE": "Sofern vorhanden, muss (MUST) `$schema` eine absolute URI zur Identifizierung des anwendbaren JSON-Schemas enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-011",
+            "category": "MAN",
+            "section": "7.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Reading and processing a manual MUST NOT require network access to the resource identified by `$schema`.",
+                "de-DE": "Das Lesen und Verarbeiten einer Anleitung darf (MUST NOT) keinen Netzwerkzugriff auf die durch `$schema` referenzierte Ressource voraussetzen."
+            }
+        },
+        {
+            "id": "SPM-MAN-012",
+            "category": "MAN",
+            "section": "7.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `specificationVersion` property MUST contain the exact specification version as a string.",
+                "de-DE": "Die Eigenschaft `specificationVersion` muss (MUST) die genaue Spezifikationsversion als Zeichenkette enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-013",
+            "category": "MAN",
+            "section": "7.4",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "The `specificationVersion` property MUST NOT contain version ranges, comparison operators, wildcards or a leading `v`.",
+                "de-DE": "Die Eigenschaft `specificationVersion` darf (MUST NOT) keine Versionsbereiche, Vergleichsoperatoren, Platzhalter oder ein vorangestelltes `v` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-014",
+            "category": "MAN",
+            "section": "7.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `defaultLocale` property MUST contain a valid locale identifier as defined in Section 9.",
+                "de-DE": "Die Eigenschaft `defaultLocale` muss (MUST) eine gültige Locale-Kennung gemäß Abschnitt 9 enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-015",
+            "category": "MAN",
+            "section": "7.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The value of `defaultLocale` MUST exactly match an existing property name within the `manuals` object.",
+                "de-DE": "Der Wert von `defaultLocale` muss (MUST) exakt mit einem vorhandenen Eigenschaftsnamen innerhalb des Objekts `manuals` übereinstimmen."
+            }
+        },
+        {
+            "id": "SPM-MAN-016",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `manuals` object MUST contain at least one localized manual.",
+                "de-DE": "Das Objekt `manuals` muss (MUST) mindestens eine lokalisierte Anleitung enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-017",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Every property name within `manuals` MUST be a valid locale identifier as defined in Section 9.",
+                "de-DE": "Jeder Eigenschaftsname innerhalb von `manuals` muss (MUST) eine gültige Locale-Kennung gemäß Abschnitt 9 sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-018",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each localized manual MUST be represented by a JSON object.",
+                "de-DE": "Jede lokalisierte Anleitung muss (MUST) durch ein JSON-Objekt repräsentiert werden."
+            }
+        },
+        {
+            "id": "SPM-MAN-019",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each localized manual MUST contain an `entry` property identifying its Markdown entry document.",
+                "de-DE": "Jede lokalisierte Anleitung muss (MUST) eine Eigenschaft `entry` zur Identifizierung ihres Markdown-Einstiegsdokuments enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-020",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `entry` property MUST contain a relative file path conforming to Section 6.",
+                "de-DE": "Die Eigenschaft `entry` muss (MUST) einen relativen Dateipfad gemäß Abschnitt 6 enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-021",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Each localized manual SHOULD provide a human-readable `title` in the corresponding language.",
+                "de-DE": "Jede lokalisierte Anleitung sollte (SHOULD) einen für Menschen lesbaren `title` in der jeweiligen Sprache bereitstellen."
+            }
+        },
+        {
+            "id": "SPM-MAN-022",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "If a title is absent, consumers SHOULD derive a suitable title from the first level-one heading of the entry document, when available.",
+                "de-DE": "Fehlt ein Titel, sollten (SHOULD) Consumer einen geeigneten Titel aus der ersten Überschrift erster Ebene des Einstiegsdokuments ableiten, sofern diese vorhanden ist."
+            }
+        },
+        {
+            "id": "SPM-MAN-023",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A localized manual MAY provide a `description` containing a short summary of its contents.",
+                "de-DE": "Eine lokalisierte Anleitung darf (MAY) eine Eigenschaft `description` mit einer kurzen Zusammenfassung ihrer Inhalte bereitstellen."
+            }
+        },
+        {
+            "id": "SPM-MAN-024",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A localized manual MAY provide `keywords` to support search, indexing and discovery.",
+                "de-DE": "Eine lokalisierte Anleitung darf (MAY) zur Unterstützung von Suche, Indexierung und Auffindbarkeit `keywords` bereitstellen."
+            }
+        },
+        {
+            "id": "SPM-MAN-025",
+            "category": "MAN",
+            "section": "7.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, `keywords` MUST be a non-empty array of unique, non-empty strings.",
+                "de-DE": "Sofern vorhanden, muss (MUST) `keywords` ein nicht leeres Array eindeutiger, nicht leerer Zeichenketten sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-026",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A localized manual MAY define a `chapters` property.",
+                "de-DE": "Eine lokalisierte Anleitung darf (MAY) eine Eigenschaft `chapters` definieren."
+            }
+        },
+        {
+            "id": "SPM-MAN-027",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, `chapters` MUST be a non-empty array of chapter objects.",
+                "de-DE": "Sofern vorhanden, muss (MUST) `chapters` ein nicht leeres Array von Kapitelobjekten sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-028",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST preserve the order of chapters declared in the manifest.",
+                "de-DE": "Consumer müssen (MUST) die im Manifest definierte Reihenfolge der Kapitel beibehalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-029",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each chapter MUST contain the properties `id`, `title` and `entry`.",
+                "de-DE": "Jedes Kapitel muss (MUST) die Eigenschaften `id`, `title` und `entry` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-030",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `id` property MUST contain a language-independent identifier matching the following pattern:\n\n`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`",
+                "de-DE": "Die Eigenschaft `id` muss (MUST) eine sprachunabhängige Kennung enthalten, die folgendem Muster entspricht:\n\n`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`"
+            }
+        },
+        {
+            "id": "SPM-MAN-031",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Chapter identifiers MUST be unique within the complete chapter hierarchy of each localized manual.",
+                "de-DE": "Kapitelkennungen müssen (MUST) innerhalb der vollständigen Kapitelhierarchie jeder lokalisierten Anleitung eindeutig sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-032",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Equivalent chapters across language versions MUST use the same chapter identifier.",
+                "de-DE": "Inhaltlich gleichwertige Kapitel unterschiedlicher Sprachfassungen müssen (MUST) dieselbe Kapitelkennung verwenden."
+            }
+        },
+        {
+            "id": "SPM-MAN-033",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Chapter identifiers SHOULD remain stable across extension releases for as long as their subject remains substantially unchanged.",
+                "de-DE": "Kapitelkennungen sollten (SHOULD) über verschiedene Versionen der Erweiterung hinweg stabil bleiben, solange ihr Gegenstand im Wesentlichen unverändert bleibt."
+            }
+        },
+        {
+            "id": "SPM-MAN-034",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `title` property MUST contain a non-empty, human-readable chapter title in the corresponding language.",
+                "de-DE": "Die Eigenschaft `title` muss (MUST) einen nicht leeren, für Menschen lesbaren Kapiteltitel in der jeweiligen Sprache enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-035",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `entry` property MUST reference an existing Markdown document using a relative file path conforming to Section 6.",
+                "de-DE": "Die Eigenschaft `entry` muss (MUST) über einen relativen Dateipfad gemäß Abschnitt 6 auf ein vorhandenes Markdown-Dokument verweisen."
+            }
+        },
+        {
+            "id": "SPM-MAN-036",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "An `entry` property MUST NOT contain a URL fragment or query string.",
+                "de-DE": "Eine Eigenschaft `entry` darf (MUST NOT) kein URL-Fragment und keinen Query-String enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-037",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A chapter MAY provide an `anchor` property identifying a specific location within the referenced document.",
+                "de-DE": "Ein Kapitel darf (MAY) eine Eigenschaft `anchor` zur Identifizierung einer bestimmten Position innerhalb des referenzierten Dokuments bereitstellen."
+            }
+        },
+        {
+            "id": "SPM-MAN-038",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, an `anchor` MUST contain a non-empty fragment identifier without a leading number sign (`#`).",
+                "de-DE": "Sofern vorhanden, muss (MUST) ein `anchor` eine nicht leere Fragmentkennung ohne vorangestelltes Rautezeichen (`#`) enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-039",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The specified anchor MUST identify an existing target within the rendered document.",
+                "de-DE": "Die angegebene Sprungmarke muss (MUST) ein vorhandenes Ziel innerhalb des gerenderten Dokuments identifizieren."
+            }
+        },
+        {
+            "id": "SPM-MAN-040",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A chapter MAY contain a `children` property to define nested chapters.",
+                "de-DE": "Ein Kapitel darf (MAY) eine Eigenschaft `children` zur Definition verschachtelter Kapitel enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-041",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, `children` MUST be a non-empty array of chapter objects conforming to the same requirements as top-level chapters.",
+                "de-DE": "Sofern vorhanden, muss (MUST) `children` ein nicht leeres Array von Kapitelobjekten sein, für die dieselben Anforderungen wie für Kapitel der obersten Ebene gelten."
+            }
+        },
+        {
+            "id": "SPM-MAN-042",
+            "category": "MAN",
+            "section": "7.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Consumers SHOULD support hierarchical chapter navigation.",
+                "de-DE": "Consumer sollten (SHOULD) hierarchische Kapitelnavigation unterstützen."
+            }
+        },
+        {
+            "id": "SPM-MAN-043",
+            "category": "MAN",
+            "section": "7.8",
+            "level": "MAY",
+            "text": {
+                "en-GB": "The manifest MAY contain an `administration` object.",
+                "de-DE": "Das Manifest darf (MAY) ein Objekt `administration` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-044",
+            "category": "MAN",
+            "section": "7.8",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, the `administration` object MUST contain a `route` property.",
+                "de-DE": "Sofern vorhanden, muss (MUST) das Objekt `administration` eine Eigenschaft `route` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-045",
+            "category": "MAN",
+            "section": "7.8",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The `route` property MUST contain a non-empty string identifying a registered Administration route that provides access to the manual.",
+                "de-DE": "Die Eigenschaft `route` muss (MUST) eine nicht leere Zeichenkette enthalten, die eine registrierte Administration-Route zum Aufruf der Anleitung bezeichnet."
+            }
+        },
+        {
+            "id": "SPM-MAN-046",
+            "category": "MAN",
+            "section": "7.8",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "The `route` property MUST NOT contain an absolute URL, executable code or a URL path.",
+                "de-DE": "Die Eigenschaft `route` darf (MUST NOT) keine absolute URL, keinen ausführbaren Code und keinen URL-Pfad enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-047",
+            "category": "MAN",
+            "section": "7.9",
+            "level": "MAY",
+            "text": {
+                "en-GB": "The manifest MAY contain a `links` object.",
+                "de-DE": "Das Manifest darf (MAY) ein Objekt `links` enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-048",
+            "category": "MAN",
+            "section": "7.9",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, the `links` object MUST contain at least one supported link property.",
+                "de-DE": "Sofern vorhanden, muss (MUST) das Objekt `links` mindestens eine unterstützte Link-Eigenschaft enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-049",
+            "category": "MAN",
+            "section": "7.9",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each supported link property MUST contain an absolute HTTPS URL.",
+                "de-DE": "Jede unterstützte Link-Eigenschaft muss (MUST) eine absolute HTTPS-URL enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-050",
+            "category": "MAN",
+            "section": "7.9",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "External resources referenced by `links` MUST NOT be required for reading the locally distributed manual.",
+                "de-DE": "Über `links` referenzierte externe Ressourcen dürfen (MUST NOT) für das Lesen der lokal ausgelieferten Anleitung nicht erforderlich sein."
+            }
+        },
+        {
+            "id": "SPM-MAN-051",
+            "category": "MAN",
+            "section": "7.9",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Consumers MUST NOT automatically request external resources solely because they are declared in the manifest.",
+                "de-DE": "Consumer dürfen (MUST NOT) externe Ressourcen allein aufgrund ihrer Angabe im Manifest nicht automatisch abrufen."
+            }
+        },
+        {
+            "id": "SPM-MAN-052",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Vendor-specific properties MAY be declared within the root object, localized manual objects, chapter objects, the `administration` object and the `links` object.",
+                "de-DE": "Herstellerspezifische Eigenschaften dürfen (MAY) im Root-Objekt, in lokalisierten Anleitungsobjekten, Kapitelobjekten sowie den Objekten `administration` und `links` definiert werden."
+            }
+        },
+        {
+            "id": "SPM-MAN-053",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Vendor-specific property names MUST begin with `x-` and match the following pattern:\n\n`^x-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`",
+                "de-DE": "Herstellerspezifische Eigenschaftsnamen müssen (MUST) mit `x-` beginnen und folgendem Muster entsprechen:\n\n`^x-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`"
+            }
+        },
+        {
+            "id": "SPM-MAN-054",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Vendor-specific property names SHOULD include a vendor-specific identifier to reduce naming conflicts.",
+                "de-DE": "Herstellerspezifische Eigenschaftsnamen sollten (SHOULD) zur Vermeidung von Namenskonflikten eine herstellerspezifische Kennung enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-055",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Vendor-specific properties MAY contain any valid JSON value, subject to the general security requirements of this specification.",
+                "de-DE": "Herstellerspezifische Eigenschaften dürfen (MAY) unter Beachtung der allgemeinen Sicherheitsanforderungen dieser Spezifikation beliebige gültige JSON-Werte enthalten."
+            }
+        },
+        {
+            "id": "SPM-MAN-056",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST ignore vendor-specific properties they do not recognize when processing standard functionality.",
+                "de-DE": "Consumer müssen (MUST) ihnen unbekannte herstellerspezifische Eigenschaften bei der Verarbeitung von Standardfunktionen ignorieren."
+            }
+        },
+        {
+            "id": "SPM-MAN-057",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Vendor-specific properties MUST NOT alter the meaning of standard properties or weaken mandatory requirements.",
+                "de-DE": "Herstellerspezifische Eigenschaften dürfen (MUST NOT) die Bedeutung standardisierter Eigenschaften nicht verändern oder verbindliche Anforderungen abschwächen."
+            }
+        },
+        {
+            "id": "SPM-MAN-058",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Reading the standard contents of a manual MUST NOT depend on support for vendor-specific properties.",
+                "de-DE": "Das Lesen der standardisierten Inhalte einer Anleitung darf (MUST NOT) nicht von der Unterstützung herstellerspezifischer Eigenschaften abhängen."
+            }
+        },
+        {
+            "id": "SPM-MAN-059",
+            "category": "MAN",
+            "section": "7.10",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Properties not defined by this specification and not conforming to the vendor-specific naming convention MUST be rejected during manifest validation.\n\nThis restriction does not apply to the internal structure of vendor-specific property values.",
+                "de-DE": "Eigenschaften, die weder durch diese Spezifikation definiert sind noch den Namenskonventionen für herstellerspezifische Eigenschaften entsprechen, müssen (MUST) bei der Validierung des Manifests zurückgewiesen werden.\n\nDiese Einschränkung gilt nicht für die interne Struktur herstellerspezifischer Eigenschaftswerte."
+            }
+        },
+        {
+            "id": "SPM-MAN-060",
+            "category": "MAN",
+            "section": "7.11",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "String properties defined by this specification MUST NOT be empty or consist exclusively of whitespace.",
+                "de-DE": "Durch diese Spezifikation definierte Zeichenketten dürfen (MUST NOT) weder leer sein noch ausschließlich aus Leerraumzeichen bestehen."
+            }
+        },
+        {
+            "id": "SPM-MAN-061",
+            "category": "MAN",
+            "section": "7.11",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Optional standard properties MUST be omitted when no value is available. A JSON `null` value MUST NOT be used as a substitute.",
+                "de-DE": "Optionale Standardeigenschaften müssen (MUST) bei fehlenden Werten weggelassen werden. Der JSON-Wert `null` darf (MUST NOT) nicht als Ersatz verwendet werden."
+            }
+        },
+        {
+            "id": "SPM-MAN-062",
+            "category": "MAN",
+            "section": "7.11",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Human-readable titles, descriptions and keywords MUST be treated as plain text.",
+                "de-DE": "Für Menschen lesbare Titel, Beschreibungen und Schlüsselwörter müssen (MUST) als reiner Text behandelt werden."
+            }
+        },
+        {
+            "id": "SPM-MAN-063",
+            "category": "MAN",
+            "section": "7.11",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Consumers MUST NOT interpret manifest property values as executable code, HTML or template expressions.\n\nThese constraints apply to all standard properties unless explicitly specified otherwise.",
+                "de-DE": "Consumer dürfen (MUST NOT) Eigenschaftswerte des Manifests nicht als ausführbaren Code, HTML oder Template-Ausdrücke interpretieren.\n\nDiese Einschränkungen gelten für sämtliche Standardeigenschaften, sofern nicht ausdrücklich etwas anderes festgelegt ist."
+            }
+        },
+        {
+            "id": "SPM-FMT-001",
+            "category": "FMT",
+            "section": "8.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Every manual document MUST use the lowercase filename extension `.md`, including entry documents and chapters.",
+                "de-DE": "Alle Dokumente der Anleitung einschließlich Einstiegsdokumenten und Kapiteln müssen (MUST) die kleingeschriebene Dateiendung `.md` tragen."
+            }
+        },
+        {
+            "id": "SPM-FMT-002",
+            "category": "FMT",
+            "section": "8.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Authors MUST encode documents as UTF-8 without a byte order mark.",
+                "de-DE": "Autoren müssen (MUST) Dokumente als UTF-8 ohne Byte Order Mark speichern."
+            }
+        },
+        {
+            "id": "SPM-FMT-003",
+            "category": "FMT",
+            "section": "8.1",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Authors SHOULD use LF line endings and end each file with a newline.",
+                "de-DE": "Autoren sollten (SHOULD) LF als Zeilenende verwenden und jede Datei mit einem Zeilenumbruch abschließen."
+            }
+        },
+        {
+            "id": "SPM-FMT-004",
+            "category": "FMT",
+            "section": "8.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST accept both LF and CRLF line endings.",
+                "de-DE": "Renderer müssen (MUST) sowohl LF als auch CRLF als Zeilenende unterstützen."
+            }
+        },
+        {
+            "id": "SPM-FMT-005",
+            "category": "FMT",
+            "section": "8.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST interpret documents according to GFM with the exceptions and additions in this section.",
+                "de-DE": "Renderer müssen (MUST) Dokumente gemäß GFM mit den in diesem Abschnitt beschriebenen Ausnahmen und Ergänzungen interpretieren."
+            }
+        },
+        {
+            "id": "SPM-FMT-006",
+            "category": "FMT",
+            "section": "8.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Each document SHOULD contain exactly one level-one heading and use subsequent heading levels in logical order without skipping levels when descending.",
+                "de-DE": "Jedes Dokument sollte (SHOULD) genau eine Überschrift erster Ebene enthalten und beim Abstieg in der Hierarchie keine Ebene überspringen."
+            }
+        },
+        {
+            "id": "SPM-FMT-007",
+            "category": "FMT",
+            "section": "8.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST support heading levels 1–6, paragraphs, emphasis, strong emphasis, strikethrough, ordered and unordered lists including nesting, block quotes, thematic breaks, escapes, Unicode text, code spans, indented and fenced code blocks, links, images and GFM tables.",
+                "de-DE": "Renderer müssen (MUST) Überschriften der Ebenen 1–6, Absätze, Kursiv- und Fettschrift, Durchstreichungen, geordnete und ungeordnete Listen samt Verschachtelung, Blockzitate, Trennlinien, Escape-Sequenzen, Unicode-Text, Inline-Code, eingerückte und eingezäunte Codeblöcke, Links, Bilder und GFM-Tabellen unterstützen."
+            }
+        },
+        {
+            "id": "SPM-FMT-008",
+            "category": "FMT",
+            "section": "8.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Renderers SHOULD show GFM task lists with their checked or unchecked state.",
+                "de-DE": "Renderer sollten (SHOULD) GFM-Aufgabenlisten mit dem jeweiligen Erledigungsstatus darstellen."
+            }
+        },
+        {
+            "id": "SPM-FMT-009",
+            "category": "FMT",
+            "section": "8.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Renderers MAY recognize bare URLs using the GFM extended autolink rules. All generated links follow Section 8.5.",
+                "de-DE": "Renderer dürfen (MAY) ausgeschriebene URLs gemäß der erweiterten GFM-Linkerkennung automatisch verlinken. Für alle erzeugten Links gilt Abschnitt 8.5."
+            }
+        },
+        {
+            "id": "SPM-FMT-010",
+            "category": "FMT",
+            "section": "8.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Renderers MUST NOT activate raw HTML from Markdown, execute embedded scripts, evaluate template expressions, apply author-supplied styles or instantiate embedded frames. This includes inline handlers and Twig or Vue expressions.",
+                "de-DE": "Renderer dürfen (MUST NOT) weder HTML-Quelltext aus Markdown aktivieren noch eingebettete Skripte ausführen, Template-Ausdrücke auswerten, mitgelieferte Styles anwenden oder eingebettete Frames erzeugen. Das schließt Inline-Eventhandler sowie Twig- und Vue-Ausdrücke ein."
+            }
+        },
+        {
+            "id": "SPM-FMT-011",
+            "category": "FMT",
+            "section": "8.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST display code examples as literal text, including HTML examples and blocks with unknown language identifiers.",
+                "de-DE": "Renderer müssen (MUST) Codebeispiele einschließlich HTML und Blöcken mit unbekannter Sprachkennung als wörtlichen Text anzeigen."
+            }
+        },
+        {
+            "id": "SPM-FMT-012",
+            "category": "FMT",
+            "section": "8.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Renderers SHOULD provide syntax highlighting for recognized code block languages.",
+                "de-DE": "Renderer sollten (SHOULD) die Syntax erkannter Programmiersprachen in Codeblöcken hervorheben."
+            }
+        },
+        {
+            "id": "SPM-FMT-013",
+            "category": "FMT",
+            "section": "8.3",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Renderers MAY provide a control for copying the original code.",
+                "de-DE": "Renderer dürfen (MAY) eine Schaltfläche zum Kopieren des ursprünglichen Codes anbieten."
+            }
+        },
+        {
+            "id": "SPM-FMT-014",
+            "category": "FMT",
+            "section": "8.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST generate a unique logical fragment for each heading in document order, following the [GitHub section link convention](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links). The rules below define the behavior for this version.\n\n1. Extract the heading text, preserving link labels and inline code content. Remove formatting delimiters and trim outer whitespace.\n2. Convert to lowercase without transliteration. Retain Unicode letters, combining marks, numbers, underscores and hyphens. Remove other punctuation, symbols and whitespace except ordinary spaces.\n3. Replace each ordinary space with one hyphen. Preserve consecutive hyphens. For an empty result use `section` as a fallback in this profile.\n4. If the result is in use, append `-1`, `-2` and so on to the original result until the first unused fragment is found. Reset the set of used fragments for each document.",
+                "de-DE": "Renderer müssen (MUST) in Dokumentreihenfolge für jede Überschrift eine eindeutige logische Fragmentkennung nach der [GitHub-Konvention für Abschnittslinks](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links) erzeugen. Für diese Version gelten die folgenden Regeln.\n\n1. Extrahiere den Überschriftentext einschließlich Linktext und Inline-Code. Entferne Formatierungszeichen und äußeren Leerraum.\n2. Wandle den Text ohne Transliteration in Kleinbuchstaben um. Behalte Unicode-Buchstaben, kombinierende Zeichen, Zahlen, Unterstriche und Bindestriche bei. Entferne sonstige Satzzeichen, Symbole und Leerraum außer gewöhnlichen Leerzeichen.\n3. Ersetze jedes gewöhnliche Leerzeichen durch einen Bindestrich. Behalte aufeinanderfolgende Bindestriche bei. Für ein leeres Ergebnis verwendet dieses Profil ersatzweise `section`.\n4. Ist das Ergebnis bereits vergeben, hänge an das ursprüngliche Ergebnis nacheinander `-1`, `-2` usw. an, bis die erste freie Kennung gefunden ist. Beginne für jedes Dokument mit einer leeren Menge vergebener Kennungen."
+            }
+        },
+        {
+            "id": "SPM-FMT-015",
+            "category": "FMT",
+            "section": "8.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Manifest anchors and document fragments MUST resolve to the same logical targets. A renderer may namespace physical DOM IDs to isolate manuals in the Administration.",
+                "de-DE": "Sprungmarken im Manifest und Dokumentfragmente müssen (MUST) dieselben logischen Ziele auflösen. Ein Renderer kann DOM-IDs mit einem Präfix versehen, um Anleitungen innerhalb der Administration voneinander zu trennen."
+            }
+        },
+        {
+            "id": "SPM-FMT-016",
+            "category": "FMT",
+            "section": "8.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST open local Markdown links and fragments within the manual, using Section 6 for paths and Section 8.4 for targets. A fragment alone refers to the current document. A path with a fragment opens the target document before navigating to the heading.",
+                "de-DE": "Consumer müssen (MUST) lokale Markdown-Links und Fragmente innerhalb der Anleitung öffnen. Für Pfade gilt Abschnitt 6, für Sprungziele Abschnitt 8.4. Ein einzelnes Fragment verweist auf das aktuelle Dokument. Bei einem Pfad mit Fragment öffnet der Consumer zuerst das Zieldokument und navigiert dann zur Überschrift."
+            }
+        },
+        {
+            "id": "SPM-FMT-017",
+            "category": "FMT",
+            "section": "8.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "External web links MUST use absolute HTTPS URLs and open on user activation in a separate browsing context with `target=\"_blank\"` and `rel=\"noopener noreferrer\"` or equivalent isolation and referrer protection.",
+                "de-DE": "Externe Weblinks müssen (MUST) absolute HTTPS-URLs verwenden und bei Betätigung in einem eigenen Browserkontext mit `target=\"_blank\"` und `rel=\"noopener noreferrer\"` oder gleichwertiger Isolation und gleichwertigem Referrer-Schutz öffnen."
+            }
+        },
+        {
+            "id": "SPM-FMT-018",
+            "category": "FMT",
+            "section": "8.5",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Consumers MAY pass a user-activated `mailto:` link to the configured email application.",
+                "de-DE": "Consumer dürfen (MAY) einen vom Benutzer betätigten `mailto:`-Link an die konfigurierte E-Mail-Anwendung übergeben."
+            }
+        },
+        {
+            "id": "SPM-FMT-019",
+            "category": "FMT",
+            "section": "8.5",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Consumers MUST NOT activate other external link schemes or network-path references such as `//example.org`. This excludes HTTP, JavaScript, data and file URLs.",
+                "de-DE": "Consumer dürfen (MUST NOT) weder andere externe Linkschemata noch netzwerkrelative Verweise wie `//example.org` aktivieren. Damit sind HTTP-, JavaScript-, Data- und File-URLs ausgeschlossen."
+            }
+        },
+        {
+            "id": "SPM-FMT-020",
+            "category": "FMT",
+            "section": "8.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Renderers SHOULD recognize GitHub alerts in block quotes with the markers `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]` on the first line and localize their displayed labels.",
+                "de-DE": "Renderer sollten (SHOULD) GitHub-Hinweise in Blockzitaten anhand der Kennungen `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` und `[!CAUTION]` in der ersten Zeile erkennen und ihre sichtbaren Bezeichnungen lokalisieren."
+            }
+        },
+        {
+            "id": "SPM-FMT-021",
+            "category": "FMT",
+            "section": "8.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers without alert support MUST preserve the message as a readable block quote.",
+                "de-DE": "Renderer ohne spezielle Unterstützung für Hinweise müssen (MUST) die Nachricht als lesbares Blockzitat erhalten."
+            }
+        },
+        {
+            "id": "SPM-FMT-022",
+            "category": "FMT",
+            "section": "8.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Renderers MAY support footnotes, mathematical notation, Mermaid diagrams, generated tables of contents and image enlargement, subject to the same security and privacy requirements.",
+                "de-DE": "Renderer dürfen (MAY) unter denselben Sicherheits- und Datenschutzanforderungen Fußnoten, mathematische Formeln, Mermaid-Diagramme, automatisch erzeugte Inhaltsverzeichnisse und Bildvergrößerungen unterstützen."
+            }
+        },
+        {
+            "id": "SPM-FMT-023",
+            "category": "FMT",
+            "section": "8.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Essential instructions MUST remain understandable when optional features are unavailable.",
+                "de-DE": "Wesentliche Anweisungen müssen (MUST) auch ohne optionale Funktionen verständlich bleiben."
+            }
+        },
+        {
+            "id": "SPM-FMT-024",
+            "category": "FMT",
+            "section": "8.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Authors SHOULD provide essential information in text and supply meaningful alternative text for informative images.",
+                "de-DE": "Autoren sollten (SHOULD) wesentliche Informationen in Textform bereitstellen und informative Bilder mit aussagekräftigen Alternativtexten versehen."
+            }
+        },
+        {
+            "id": "SPM-LOC-001",
+            "category": "LOC",
+            "section": "9.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Manifest locales MUST use a registered two- or three-letter lowercase language code, optionally followed by a title-case four-letter script and optionally a region of two uppercase letters or three digits. Separate subtags with hyphens. Only ASCII letters and digits are allowed in subtags.",
+                "de-DE": "Locale-Kennungen im Manifest müssen (MUST) einen registrierten zwei- oder dreibuchstabigen Sprachcode in Kleinschreibung verwenden. Optional folgen ein vierbuchstabiger Script-Code mit großem Anfangsbuchstaben und eine Region aus zwei Großbuchstaben oder drei Ziffern. Bindestriche trennen die Bestandteile. Innerhalb der Bestandteile sind nur ASCII-Buchstaben und Ziffern zulässig."
+            }
+        },
+        {
+            "id": "SPM-LOC-002",
+            "category": "LOC",
+            "section": "9.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST compare manifest identifiers exactly. For incoming user preferences, normalize case to the manifest convention before matching. An unavailable or unsupported preference does not stop fallback.",
+                "de-DE": "Consumer müssen (MUST) Kennungen im Manifest exakt vergleichen. Bei eingehenden Sprachpräferenzen ist die Schreibweise vor dem Vergleich an die Manifestkonvention anzupassen. Eine fehlende oder nicht unterstützte Präferenz beendet die Suche nicht."
+            }
+        },
+        {
+            "id": "SPM-LOC-003",
+            "category": "LOC",
+            "section": "9.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The default manual MUST cover all essential tasks and instructions. At least one locale is required under Section 7. A regional supplement may contain additional material specific to its audience.",
+                "de-DE": "Die Standardfassung muss (MUST) alle wesentlichen Aufgaben und Anweisungen abdecken. Abschnitt 7 verlangt mindestens eine Sprachfassung. Regionale Ergänzungen können zusätzliche Inhalte für ihre jeweilige Zielgruppe enthalten."
+            }
+        },
+        {
+            "id": "SPM-LOC-004",
+            "category": "LOC",
+            "section": "9.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Authors SHOULD provide English and the languages of their target markets.",
+                "de-DE": "Autoren sollten (SHOULD) Englisch und die Sprachen ihrer Zielmärkte anbieten."
+            }
+        },
+        {
+            "id": "SPM-LOC-005",
+            "category": "LOC",
+            "section": "9.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Other translations MAY be partial. A missing chapter is represented by its absence from that locale's chapter tree.",
+                "de-DE": "Weitere Übersetzungen dürfen (MAY) unvollständig sein. Ein fehlendes Kapitel wird im Kapitelbaum der jeweiligen Sprachfassung ausgelassen."
+            }
+        },
+        {
+            "id": "SPM-LOC-006",
+            "category": "LOC",
+            "section": "9.3",
+            "level": "MAY",
+            "text": {
+                "en-GB": "The root property `fallbackLocales` MAY specify preferred alternatives after language matching. Omitting the property adds no alternatives.",
+                "de-DE": "Die Root-Eigenschaft `fallbackLocales` darf (MAY) bevorzugte Alternativen nach dem Sprachabgleich festlegen. Fehlt die Eigenschaft, entfällt dieser zusätzliche Schritt."
+            }
+        },
+        {
+            "id": "SPM-LOC-007",
+            "category": "LOC",
+            "section": "9.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If present, `fallbackLocales` MUST be a non-empty ordered array of unique locale identifiers. Every value must exactly match a key in `manuals`.",
+                "de-DE": "Sofern vorhanden, muss (MUST) `fallbackLocales` ein nicht leeres, geordnetes Array eindeutiger Locale-Kennungen sein. Jeder Wert muss exakt einem Schlüssel in `manuals` entsprechen."
+            }
+        },
+        {
+            "id": "SPM-LOC-008",
+            "category": "LOC",
+            "section": "9.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "An explicitly listed `defaultLocale` MUST be the last array element. If omitted from the array, it is the implicit final candidate. A matching default locale can still win earlier during language matching.",
+                "de-DE": "Eine ausdrücklich aufgeführte `defaultLocale` muss (MUST) am Ende des Arrays stehen. Fehlt sie im Array, ist sie automatisch der letzte Kandidat. Eine sprachlich passende Standardfassung kann bereits beim Sprachabgleich Vorrang haben."
+            }
+        },
+        {
+            "id": "SPM-LOC-009",
+            "category": "LOC",
+            "section": "9.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST use the active Administration interface locale independently of the storefront, sales channel and entity content language. A valid manual selection takes precedence.",
+                "de-DE": "Consumer müssen (MUST) die aktive Oberflächensprache der Administration unabhängig von Storefront, Verkaufskanal und Inhaltssprache der Entität verwenden. Eine gültige manuelle Auswahl hat Vorrang."
+            }
+        },
+        {
+            "id": "SPM-LOC-010",
+            "category": "LOC",
+            "section": "9.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST build the ordered list below, keeping only the first occurrence of each available locale. The order of JSON object properties has no effect.\n\n1. Use the explicitly selected manual locale if still available. Otherwise use the Administration locale as the requested language.\n2. Try the exact match, then the same language and script without a region if a script was requested, then the bare language.\n3. Try remaining compatible locales of the same language. Prefer the default among these, then use ascending ASCII order of the full identifiers.\n4. Try `fallbackLocales` in the declared order.\n5. Try `defaultLocale` if not already considered.",
+                "de-DE": "Consumer müssen (MUST) die folgende geordnete Liste bilden und jede verfügbare Locale nur beim ersten Auftreten berücksichtigen. Die Reihenfolge der JSON-Objekteigenschaften hat keinen Einfluss.\n\n1. Verwende die ausdrücklich gewählte Sprachfassung, sofern sie noch verfügbar ist. Andernfalls gilt die Administrationssprache als angeforderte Sprache.\n2. Prüfe die exakte Übereinstimmung, dann bei angefordertem Script dieselbe Sprache und Schrift ohne Region, danach den reinen Sprachcode.\n3. Prüfe die verbleibenden kompatiblen Fassungen derselben Sprache. Bevorzuge unter diesen die Standardfassung, danach die vollständigen Kennungen in aufsteigender ASCII-Reihenfolge.\n4. Prüfe `fallbackLocales` in der angegebenen Reihenfolge.\n5. Prüfe `defaultLocale`, falls sie noch nicht berücksichtigt wurde."
+            }
+        },
+        {
+            "id": "SPM-LOC-011",
+            "category": "LOC",
+            "section": "9.4",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Step 3 MUST NOT match conflicting explicit scripts. This restriction applies only to automatic same-language matching. Explicit manufacturer alternatives and the final default remain available.",
+                "de-DE": "Schritt 3 darf (MUST NOT) keine ausdrücklich abweichende Schrift wählen. Diese Einschränkung gilt nur für den automatischen Abgleich innerhalb derselben Sprache. Explizite Herstellervorgaben und die abschließende Standardfassung bleiben verfügbar."
+            }
+        },
+        {
+            "id": "SPM-LOC-012",
+            "category": "LOC",
+            "section": "9.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST use the first candidate for the manual entry. When no usable user preference exists, start at step 4.",
+                "de-DE": "Consumer müssen (MUST) für den Einstieg die erste verfügbare Fassung verwenden. Ohne nutzbare Sprachpräferenz beginnt die Auswahl bei Schritt 4."
+            }
+        },
+        {
+            "id": "SPM-LOC-013",
+            "category": "LOC",
+            "section": "9.5",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "When multiple languages are available, consumers SHOULD offer a language selector with native language names and an option to restore automatic selection.",
+                "de-DE": "Bei mehreren Sprachfassungen sollten (SHOULD) Consumer eine Sprachauswahl mit Eigenbezeichnungen und eine Rückkehr zur automatischen Auswahl anbieten."
+            }
+        },
+        {
+            "id": "SPM-LOC-014",
+            "category": "LOC",
+            "section": "9.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "A manual selection MUST remain active while the manual is open and leave platform language settings unchanged.",
+                "de-DE": "Eine manuelle Auswahl muss (MUST) während der geöffneten Anleitung erhalten bleiben und die Spracheinstellungen der Plattform unverändert lassen."
+            }
+        },
+        {
+            "id": "SPM-LOC-015",
+            "category": "LOC",
+            "section": "9.5",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Consumers MAY persist the selection across sessions.",
+                "de-DE": "Consumer dürfen (MAY) die Auswahl sitzungsübergreifend speichern."
+            }
+        },
+        {
+            "id": "SPM-LOC-016",
+            "category": "LOC",
+            "section": "9.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Persisted preferences MUST be isolated by user and extension, be resettable and be ignored if the locale is no longer available.",
+                "de-DE": "Gespeicherte Präferenzen müssen (MUST) je Benutzer und Erweiterung getrennt und zurücksetzbar sein. Entfallene Sprachfassungen sind zu ignorieren."
+            }
+        },
+        {
+            "id": "SPM-LOC-017",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST preserve the complete default chapter tree as a navigation baseline. Resolve each identifier across the full hierarchy using the first candidate containing that identifier, in the order of Section 9.4. Use the selected chapter's own title, document and anchor together.",
+                "de-DE": "Consumer müssen (MUST) den vollständigen Kapitelbaum der Standardfassung als Navigationsgrundlage erhalten. Suche jede Kennung in der gesamten Hierarchie in der Reihenfolge aus Abschnitt 9.4. Verwende Titel, Dokument und Sprungmarke gemeinsam aus dem ersten Treffer."
+            }
+        },
+        {
+            "id": "SPM-LOC-018",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The requested locale MUST remain unchanged while displaying a fallback chapter. A broken reference is a validation error, not a missing translation.",
+                "de-DE": "Die angeforderte Sprache muss (MUST) beim Anzeigen eines Ersatzkapitels erhalten bleiben. Ein defekter Verweis ist ein Validierungsfehler und gilt nicht als fehlende Übersetzung."
+            }
+        },
+        {
+            "id": "SPM-LOC-019",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Translations MAY add locale-specific chapters. Preserve their declared order in a separate supplementary navigation group for that locale.",
+                "de-DE": "Übersetzungen dürfen (MAY) sprachspezifische Kapitel ergänzen. Ihre Reihenfolge bleibt in einer eigenen ergänzenden Navigationsgruppe für diese Sprachfassung erhalten."
+            }
+        },
+        {
+            "id": "SPM-LOC-020",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "A language switch SHOULD keep the current chapter by ID where possible. If the ID is unavailable in the new candidate list, open the selected entry document.",
+                "de-DE": "Beim Sprachwechsel sollte (SHOULD) das aktuelle Kapitel möglichst anhand der ID erhalten bleiben. Fehlt die ID in der neuen Kandidatenliste, öffne das gewählte Einstiegsdokument."
+            }
+        },
+        {
+            "id": "SPM-LOC-021",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST visibly identify the actual language whenever it differs from the requested locale, including fallback entries in navigation. Indicate the actual language of the displayed content with the HTML `lang` attribute or its equivalent.",
+                "de-DE": "Consumer müssen (MUST) bei Abweichungen von der angeforderten Locale die tatsächliche Sprache sichtbar kennzeichnen, auch bei Ersatzkapiteln in der Navigation. Für den dargestellten Inhalt ist die tatsächliche Sprache per HTML-Attribut `lang` oder gleichwertig anzugeben."
+            }
+        },
+        {
+            "id": "SPM-LOC-022",
+            "category": "LOC",
+            "section": "9.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Consumers MAY show chapter coverage as the number of matching default chapter IDs divided by the number of distinct default IDs, including nested chapters. Exclude fallback content and supplements. Omit the metric if no default IDs exist. This measures structure only.",
+                "de-DE": "Consumer dürfen (MAY) die Kapitelabdeckung als Anteil der übersetzten Standard-Kapitelkennungen an allen eindeutigen Standard-Kapitelkennungen einschließlich Unterkapiteln anzeigen. Ersatzinhalte und Ergänzungen zählen nicht. Ohne Standard-Kapitelkennungen entfällt die Anzeige. Der Wert beschreibt nur die Struktur."
+            }
+        },
+        {
+            "id": "SPM-LOC-023",
+            "category": "LOC",
+            "section": "9.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Consumers SHOULD support both reading directions using `dir` or an equivalent mechanism, including fallback content. Code and technical identifiers should retain their intended direction independently.",
+                "de-DE": "Consumer sollten (SHOULD) beide Leserichtungen über `dir` oder eine gleichwertige Technik unterstützen, auch bei Ersatzinhalten. Code und technische Kennungen sollten ihre vorgesehene Leserichtung unabhängig davon behalten."
+            }
+        },
+        {
+            "id": "SPM-ADM-001",
+            "category": "ADM",
+            "section": "10.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "An installed and active extension MUST provide at least one persistent entry point to its complete manual within the Administration. Users must be able to return to it after initial setup.",
+                "de-DE": "Eine installierte und aktive Erweiterung muss (MUST) mindestens einen dauerhaft erreichbaren Einstiegspunkt zur vollständigen Anleitung innerhalb der Administration bereitstellen. Dieser Zugang muss auch nach der Ersteinrichtung erhalten bleiben."
+            }
+        },
+        {
+            "id": "SPM-ADM-002",
+            "category": "ADM",
+            "section": "10.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The extension MUST provide this access without requiring a separately installed manual viewer. A central shortcut alone is insufficient if it depends on an additional extension.",
+                "de-DE": "Die Erweiterung muss (MUST) diesen Zugang ohne separat zu installierenden Anleitungsbetrachter bereitstellen. Ein zentraler Verweis allein reicht nicht aus, wenn er eine zusätzliche Erweiterung voraussetzt."
+            }
+        },
+        {
+            "id": "SPM-ADM-003",
+            "category": "ADM",
+            "section": "10.1",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Existing extension settings pages, including standard configuration views, and extension modules SHOULD each offer direct access to the manual.",
+                "de-DE": "Vorhandene Einstellungsseiten einschließlich der Standardkonfiguration sowie eigene Administrationsmodule sollten (SHOULD) jeweils direkten Zugang zur Anleitung bieten."
+            }
+        },
+        {
+            "id": "SPM-ADM-004",
+            "category": "ADM",
+            "section": "10.1",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Extensions MAY link directly to relevant chapters from editing contexts such as CMS element and block settings.",
+                "de-DE": "Erweiterungen dürfen (MAY) aus Bearbeitungsansichten wie den Einstellungen von CMS-Elementen und -Blöcken direkt auf passende Kapitel verweisen."
+            }
+        },
+        {
+            "id": "SPM-ADM-005",
+            "category": "ADM",
+            "section": "10.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "An extension MAY present its manual on a standalone page, in a tab, in a modal dialog or in a sidebar. Each form qualifies equally when it provides access to the full manual and meets the applicable requirements.",
+                "de-DE": "Eine Erweiterung darf (MAY) die Anleitung auf einer eigenständigen Seite, in einem Tab, in einem Modaldialog oder in einer Seitenleiste darstellen. Alle Varianten sind gleichwertig, sofern sie die vollständige Anleitung zugänglich machen und die anwendbaren Anforderungen erfüllen."
+            }
+        },
+        {
+            "id": "SPM-ADM-006",
+            "category": "ADM",
+            "section": "10.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Vendors MAY choose their own visual design and components. This specification requires no particular component library.",
+                "de-DE": "Hersteller dürfen (MAY) Gestaltung und Komponenten selbst wählen. Die Spezifikation setzt keine bestimmte Komponentenbibliothek voraus."
+            }
+        },
+        {
+            "id": "SPM-ADM-007",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The primary entry point MUST use the Administration interface language independently of the manual language. Its action label is `Manual` in English and `Anleitung` in German. Other languages use a corresponding translation. In a shared list, the extension name may provide additional context.",
+                "de-DE": "Der primäre Einstiegspunkt muss (MUST) unabhängig von der Sprache der Anleitung die Oberflächensprache der Administration verwenden. Die Aktion heißt auf Englisch `Manual` und auf Deutsch `Anleitung`. Für andere Sprachen gilt die entsprechende Übersetzung. In einer gemeinsamen Liste kann der Name der Erweiterung zusätzlichen Kontext liefern."
+            }
+        },
+        {
+            "id": "SPM-ADM-008",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The primary action SHOULD combine visible text with an open-book icon.",
+                "de-DE": "Die primäre Aktion sollte (SHOULD) sichtbaren Text mit einem Symbol für ein aufgeschlagenes Buch kombinieren."
+            }
+        },
+        {
+            "id": "SPM-ADM-009",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "An icon-only control MUST expose the localized action label as its accessible name.",
+                "de-DE": "Ein Bedienelement ohne sichtbaren Text muss (MUST) die lokalisierte Aktionsbezeichnung als zugänglichen Namen bereitstellen."
+            }
+        },
+        {
+            "id": "SPM-ADM-010",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "SHOULD NOT",
+            "text": {
+                "en-GB": "A vendor logo SHOULD NOT be the sole visual cue for accessing a manual.",
+                "de-DE": "Ein Herstellerlogo sollte (SHOULD NOT) nicht der einzige sichtbare Hinweis auf den Zugang zur Anleitung sein."
+            }
+        },
+        {
+            "id": "SPM-ADM-011",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Implementations MUST NOT use the Shopware logo to signal conformance with this independent specification.",
+                "de-DE": "Implementierungen dürfen (MUST NOT) das Shopware-Logo nicht zur Kennzeichnung der Konformität mit dieser unabhängigen Spezifikation verwenden."
+            }
+        },
+        {
+            "id": "SPM-ADM-012",
+            "category": "ADM",
+            "section": "10.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "On pages with an action area, the manual action SHOULD appear there before the save action, if present, with secondary visual emphasis.",
+                "de-DE": "Auf Seiten mit Aktionsbereich sollte (SHOULD) die Anleitung dort als optisch nachgeordnete Aktion vor einer gegebenenfalls vorhandenen Speichern-Aktion erscheinen."
+            }
+        },
+        {
+            "id": "SPM-ADM-013",
+            "category": "ADM",
+            "section": "10.4",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Opening, reading or closing the manual MUST NOT automatically save, discard or modify extension settings or other edits.",
+                "de-DE": "Beim Öffnen, Lesen oder Schließen der Anleitung dürfen (MUST NOT) Einstellungen und sonstige Eingaben nicht automatisch gespeichert, verworfen oder verändert werden."
+            }
+        },
+        {
+            "id": "SPM-ADM-014",
+            "category": "ADM",
+            "section": "10.4",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The integration SHOULD retain the editing state, including unsaved field values and the active tab.",
+                "de-DE": "Die Integration sollte (SHOULD) den Bearbeitungszustand einschließlich ungespeicherter Feldwerte und des aktiven Tabs erhalten."
+            }
+        },
+        {
+            "id": "SPM-ADM-015",
+            "category": "ADM",
+            "section": "10.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "If navigation would lose unsaved changes, the integration MUST provide a safe alternative or obtain explicit confirmation before discarding them. Cancelling leaves the editor and its values intact.",
+                "de-DE": "Wenn die Navigation ungespeicherte Änderungen gefährdet, muss (MUST) die Integration eine sichere Alternative anbieten oder vor dem Verwerfen eine ausdrückliche Bestätigung einholen. Ein Abbruch erhält die Bearbeitungsansicht und alle Eingaben."
+            }
+        },
+        {
+            "id": "SPM-ADM-016",
+            "category": "ADM",
+            "section": "10.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Users MUST be able to return to the originating view or close the embedded manual. For direct page visits without a known origin, provide a return action to an accessible extension or Administration view.",
+                "de-DE": "Benutzer müssen (MUST) zur aufrufenden Ansicht zurückkehren oder die eingebettete Anleitung schließen können. Bei Direktaufrufen ohne bekannten Ursprung ist eine Rückkehr zu einer zugänglichen Erweiterungs- oder Administrationsansicht anzubieten."
+            }
+        },
+        {
+            "id": "SPM-ADM-017",
+            "category": "ADM",
+            "section": "10.4",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "On return, the integration SHOULD restore the previous scroll position and keyboard focus to the invoking control when it is still available.",
+                "de-DE": "Bei der Rückkehr sollte (SHOULD) die Integration die vorherige Scrollposition wiederherstellen und den Tastaturfokus auf das noch vorhandene auslösende Bedienelement zurücksetzen."
+            }
+        },
+        {
+            "id": "SPM-ADM-018",
+            "category": "ADM",
+            "section": "10.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The integration MUST respect access controls and keep restricted data, credentials and privileged runtime information out of the manual.",
+                "de-DE": "Die Integration muss (MUST) Zugriffsrechte beachten und geschützte Daten, Zugangsdaten sowie privilegierte Laufzeitinformationen aus der Anleitung heraushalten."
+            }
+        },
+        {
+            "id": "SPM-ADM-019",
+            "category": "ADM",
+            "section": "10.5",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Reading a manual MUST NOT require additional write permissions or automatically grant permissions.",
+                "de-DE": "Das Lesen einer Anleitung darf (MUST NOT) weder zusätzliche Schreibrechte erfordern noch automatisch Berechtigungen erteilen."
+            }
+        },
+        {
+            "id": "SPM-ADM-020",
+            "category": "ADM",
+            "section": "10.5",
+            "level": "MAY",
+            "text": {
+                "en-GB": "An extension MAY define a dedicated read permission. If the settings page requires write access, provide another entry point for users with manual read access only.",
+                "de-DE": "Eine Erweiterung darf (MAY) ein eigenes Leserecht definieren. Erfordert die Einstellungsseite Schreibrechte, ist für Benutzer mit reinem Lesezugriff auf die Anleitung ein anderer Einstiegspunkt bereitzustellen."
+            }
+        },
+        {
+            "id": "SPM-ADM-021",
+            "category": "ADM",
+            "section": "10.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The integration MUST isolate manual failures from the editor, extension and other modules. If a manual cannot be displayed, show a localized explanation and a working way back without exposing internal diagnostics.",
+                "de-DE": "Die Integration muss (MUST) Fehler der Anleitung von der Bearbeitungsansicht, der Erweiterung und anderen Modulen isolieren. Ist die Anzeige unmöglich, sind eine lokalisierte Erklärung und eine funktionierende Rückkehr anzubieten. Interne Diagnosedaten bleiben verborgen."
+            }
+        },
+        {
+            "id": "SPM-ADM-022",
+            "category": "ADM",
+            "section": "10.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Consumers MUST apply Section 9 to missing translations. If no chapter is available, offer the overview. If an anchor is missing, show the document from the beginning with a notice. Preserve alternative text for unavailable images. External outages leave the local manual usable.",
+                "de-DE": "Consumer müssen (MUST) bei fehlenden Übersetzungen Abschnitt 9 anwenden. Ist kein passendes Kapitel verfügbar, ist die Übersicht anzubieten. Fehlt eine Sprungmarke, erscheint der Dokumentanfang mit einem Hinweis. Bei fehlenden Bildern bleibt der Alternativtext erhalten. Externe Ausfälle lassen die lokale Anleitung nutzbar."
+            }
+        },
+        {
+            "id": "SPM-ADM-023",
+            "category": "ADM",
+            "section": "10.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "A named manual route SHOULD end in `.manual`, for example `sec.ip2location.manual`. Section 7.8 governs its optional declaration in the manifest.",
+                "de-DE": "Eine benannte Anleitungsroute sollte (SHOULD) auf `.manual` enden, beispielsweise `sec.ip2location.manual`. Abschnitt 7.8 regelt die optionale Angabe im Manifest."
+            }
+        },
+        {
+            "id": "SPM-ADM-024",
+            "category": "ADM",
+            "section": "10.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A central extension management view MAY offer an additional action that opens the active extension's own manual. This version specifies no separate consumer or global keyboard shortcut.",
+                "de-DE": "Eine zentrale Erweiterungsverwaltung darf (MAY) eine zusätzliche Aktion zum Öffnen der eigenen Anleitung der aktiven Erweiterung anbieten. Diese Version definiert weder einen eigenständigen Consumer noch ein globales Tastaturkürzel."
+            }
+        },
+        {
+            "id": "SPM-ADM-025",
+            "category": "ADM",
+            "section": "10.8",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The manual SHOULD display the installed extension version from available installation metadata, for example beside the title or in the footer.",
+                "de-DE": "Die Anleitung sollte (SHOULD) die installierte Erweiterungsversion aus den verfügbaren Installationsmetadaten anzeigen, etwa neben dem Titel oder in der Fußzeile."
+            }
+        },
+        {
+            "id": "SPM-ADM-026",
+            "category": "ADM",
+            "section": "10.8",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A technical information area MAY also show the specification version, clearly labelled separately from the installed extension version.",
+                "de-DE": "Ein technischer Informationsbereich darf (MAY) zusätzlich die Spezifikationsversion mit einer von der installierten Erweiterungsversion eindeutig unterscheidbaren Beschriftung anzeigen."
+            }
+        },
+        {
+            "id": "SPM-NAV-001",
+            "category": "NAV",
+            "section": "11.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "When the manifest defines chapters, the primary navigation MUST follow the hierarchy, order and titles of the localized chapter tree resolved under Section 9. Document headings retain their original wording in the content.",
+                "de-DE": "Wenn das Manifest Kapitel definiert, muss (MUST) die Hauptnavigation Hierarchie, Reihenfolge und Titel des gemäß Abschnitt 9 aufgelösten Kapitelbaums übernehmen. Im Inhalt bleibt der Wortlaut der Dokumentüberschriften erhalten."
+            }
+        },
+        {
+            "id": "SPM-NAV-002",
+            "category": "NAV",
+            "section": "11.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Selecting a chapter MUST open its entry document at the declared anchor or, if none is declared, at the beginning. Section 10.6 covers missing targets.",
+                "de-DE": "Die Kapitelauswahl muss (MUST) das Einstiegsdokument an der angegebenen Sprungmarke öffnen. Ohne Sprungmarke beginnt die Anzeige am Dokumentanfang. Für fehlende Ziele gilt Abschnitt 10.6."
+            }
+        },
+        {
+            "id": "SPM-NAV-003",
+            "category": "NAV",
+            "section": "11.1",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A document with manifest navigation MAY offer an additional local outline of headings without changing the primary chapter tree.",
+                "de-DE": "Ein Dokument mit Manifestnavigation darf (MAY) eine zusätzliche lokale Gliederung aus Überschriften anbieten. Der primäre Kapitelbaum bleibt dabei erhalten."
+            }
+        },
+        {
+            "id": "SPM-NAV-004",
+            "category": "NAV",
+            "section": "11.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Without manifest chapters, a renderer SHOULD generate a table of contents for each document containing at least two headings at levels H2 and H3 combined.",
+                "de-DE": "Ohne Manifestkapitel sollte (SHOULD) der Renderer für jedes Dokument mit insgesamt mindestens zwei Überschriften der Ebenen H2 und H3 ein Inhaltsverzeichnis erzeugen."
+            }
+        },
+        {
+            "id": "SPM-NAV-005",
+            "category": "NAV",
+            "section": "11.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "A generated outline MUST omit H1, include H2 and H3 in document order and link to the fragments defined in Section 8.4. Nest each heading under the nearest preceding heading of a higher included level. Without a parent, place it at the top level.",
+                "de-DE": "Eine automatisch erzeugte Gliederung muss (MUST) H1 auslassen, H2 und H3 in Dokumentreihenfolge aufnehmen und auf die Sprungmarken aus Abschnitt 8.4 verweisen. Jede Überschrift steht unter der letzten vorangehenden Überschrift einer höheren berücksichtigten Ebene. Ohne übergeordnete Überschrift steht sie auf der obersten Ebene."
+            }
+        },
+        {
+            "id": "SPM-NAV-006",
+            "category": "NAV",
+            "section": "11.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A generated outline MAY include H4 through H6. All headings retain their anchors regardless of inclusion.",
+                "de-DE": "Eine automatisch erzeugte Gliederung darf (MAY) H4 bis H6 aufnehmen. Alle Überschriften behalten unabhängig davon ihre Sprungmarken."
+            }
+        },
+        {
+            "id": "SPM-NAV-007",
+            "category": "NAV",
+            "section": "11.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "When present, the table of contents MUST appear on the right of the reading area or open from its right edge. On narrow screens it can overlay the document without reserving permanent space.",
+                "de-DE": "Ein vorhandenes Inhaltsverzeichnis muss (MUST) rechts neben dem Lesebereich stehen oder sich von dessen rechtem Rand aus öffnen. Auf schmalen Bildschirmen kann es den Inhalt überlagern, ohne dauerhaft Platz zu beanspruchen."
+            }
+        },
+        {
+            "id": "SPM-NAV-008",
+            "category": "NAV",
+            "section": "11.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "At every viewport size users MUST be able to collapse and reopen the entire table of contents without losing their reading position. The toggle remains reachable in both states and exposes its expanded state.",
+                "de-DE": "Bei jeder Ansichtsgröße müssen (MUST) Benutzer das gesamte Inhaltsverzeichnis ein- und ausklappen können, ohne die Leseposition zu verlieren. Das Bedienelement bleibt in beiden Zuständen erreichbar und gibt den Aufklappzustand an."
+            }
+        },
+        {
+            "id": "SPM-NAV-009",
+            "category": "NAV",
+            "section": "11.3",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "On wide screens the expanded outline SHOULD remain visible while reading and scroll independently when it exceeds the available height.",
+                "de-DE": "Auf breiten Bildschirmen sollte (SHOULD) das ausgeklappte Verzeichnis beim Lesen sichtbar bleiben und bei Platzmangel unabhängig scrollbar sein."
+            }
+        },
+        {
+            "id": "SPM-NAV-010",
+            "category": "NAV",
+            "section": "11.4",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Navigation SHOULD identify the current item visually and semantically, update it as the reader scrolls and expand its ancestors while the outline is open. Scrolling leaves a collapsed outline closed.",
+                "de-DE": "Die Navigation sollte (SHOULD) den aktuellen Eintrag optisch und semantisch kennzeichnen, ihn beim Scrollen aktualisieren und seine übergeordneten Einträge bei geöffnetem Verzeichnis aufklappen. Ein eingeklapptes Verzeichnis bleibt beim Scrollen geschlossen."
+            }
+        },
+        {
+            "id": "SPM-NAV-011",
+            "category": "NAV",
+            "section": "11.4",
+            "level": "MAY",
+            "text": {
+                "en-GB": "The outline MAY scroll the current item into view without moving keyboard focus or the document itself.",
+                "de-DE": "Das Verzeichnis darf (MAY) den aktuellen Eintrag in seinen sichtbaren Bereich scrollen, ohne den Tastaturfokus oder das Dokument zu verschieben."
+            }
+        },
+        {
+            "id": "SPM-NAV-012",
+            "category": "NAV",
+            "section": "11.4",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Navigation MAY use transitions.",
+                "de-DE": "Die Navigation darf (MAY) animierte Übergänge verwenden."
+            }
+        },
+        {
+            "id": "SPM-NAV-013",
+            "category": "NAV",
+            "section": "11.4",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Transitions SHOULD respect the user's reduced motion preference.",
+                "de-DE": "Übergänge sollten (SHOULD) die Benutzereinstellung für reduzierte Bewegung berücksichtigen."
+            }
+        },
+        {
+            "id": "SPM-NAV-014",
+            "category": "NAV",
+            "section": "11.5",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Manuals with multiple chapters SHOULD offer previous and next actions at chapter boundaries with localized destination titles.",
+                "de-DE": "Anleitungen mit mehreren Kapiteln sollten (SHOULD) an den Kapitelgrenzen Aktionen für das vorherige und nächste Kapitel mit lokalisierten Zieltiteln anbieten."
+            }
+        },
+        {
+            "id": "SPM-NAV-015",
+            "category": "NAV",
+            "section": "11.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Sequential navigation MUST visit each parent before its children, completing each subtree before the next sibling. Follow the resolved navigation order even for collapsed branches. Omit the previous action at the start and the next action at the end.",
+                "de-DE": "Die sequenzielle Navigation muss (MUST) jedes übergeordnete Kapitel vor seinen Unterkapiteln besuchen und jeden Teilbaum vor dem nächsten gleichrangigen Kapitel abschließen. Auch eingeklappte Zweige folgen der aufgelösten Navigationsreihenfolge. Am Anfang entfällt die Zurück-Aktion zum vorherigen Kapitel, am Ende die Weiter-Aktion zum nächsten Kapitel."
+            }
+        },
+        {
+            "id": "SPM-NAV-016",
+            "category": "NAV",
+            "section": "11.5",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Breadcrumbs MAY show the path from the manual title to the current chapter.",
+                "de-DE": "Breadcrumbs dürfen (MAY) den Pfad vom Titel der Anleitung bis zum aktuellen Kapitel anzeigen."
+            }
+        },
+        {
+            "id": "SPM-NAV-017",
+            "category": "NAV",
+            "section": "11.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Standalone pages SHOULD support direct links to chapters and restore the addressed location on reload. Prefer the language-independent chapter ID when available. Otherwise identify the document and its fragment. URL syntax is implementation-specific.",
+                "de-DE": "Eigenständige Seiten sollten (SHOULD) direkte Kapitelverweise unterstützen und das adressierte Ziel beim Neuladen wiederherstellen. Bevorzuge die sprachunabhängige Kapitel-ID, sofern vorhanden. Andernfalls verwende Dokument und Sprungmarke. Die URL-Syntax bestimmt die Implementierung."
+            }
+        },
+        {
+            "id": "SPM-NAV-018",
+            "category": "NAV",
+            "section": "11.6",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Deep links MUST respect authentication and permissions and exclude credentials and session tokens from the URL.",
+                "de-DE": "Deep Links müssen (MUST) Authentifizierung und Berechtigungen beachten. Zugangsdaten und Sitzungstokens sind aus der URL auszuschließen."
+            }
+        },
+        {
+            "id": "SPM-NAV-019",
+            "category": "NAV",
+            "section": "11.6",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Route-based views SHOULD record opening the manual and explicit chapter selections so Back and Forward restore earlier and later positions. Keep the return action from Section 10.4 independent of the number of chapters visited.",
+                "de-DE": "Routenbasierte Ansichten sollten (SHOULD) das Öffnen der Anleitung und die ausdrückliche Kapitelauswahl im Verlauf erfassen, damit Zurück und Vorwärts die jeweiligen Positionen wiederherstellen. Die Rückkehr gemäß Abschnitt 10.4 bleibt unabhängig von der Anzahl besuchter Kapitel."
+            }
+        },
+        {
+            "id": "SPM-NAV-020",
+            "category": "NAV",
+            "section": "11.6",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Scrolling alone MUST NOT create browser history entries.",
+                "de-DE": "Allein durch Scrollen dürfen (MUST NOT) keine Einträge im Browserverlauf entstehen."
+            }
+        },
+        {
+            "id": "SPM-NAV-021",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "A manual MAY provide full-text search. The remaining requirements in this subsection apply only when this feature is available.",
+                "de-DE": "Eine Anleitung darf (MAY) eine Volltextsuche anbieten. Die weiteren Anforderungen dieses Unterabschnitts gelten nur bei vorhandener Suchfunktion."
+            }
+        },
+        {
+            "id": "SPM-NAV-022",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Search MUST be case-insensitive, stay within the current extension and cover document titles, chapter titles, headings and body text. Prioritize the selected language and include chapter fallbacks from Section 9.",
+                "de-DE": "Die Suche muss (MUST) Groß- und Kleinschreibung ignorieren, auf die aktuelle Erweiterung beschränkt bleiben und Dokumenttitel, Kapiteltitel, Überschriften und Fließtext erfassen. Die gewählte Sprache hat Vorrang. Ersatzkapitel gemäß Abschnitt 9 sind einzubeziehen."
+            }
+        },
+        {
+            "id": "SPM-NAV-023",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Search SHOULD include manifest descriptions and keywords, table content and image alternative text.",
+                "de-DE": "Die Suche sollte (SHOULD) Beschreibungen und Schlüsselwörter aus dem Manifest, Tabelleninhalte und Bildalternativtexte berücksichtigen."
+            }
+        },
+        {
+            "id": "SPM-NAV-024",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Search MAY also cover code blocks and filenames.",
+                "de-DE": "Die Suche darf (MAY) zusätzlich Codeblöcke und Dateinamen erfassen."
+            }
+        },
+        {
+            "id": "SPM-NAV-025",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Each result MUST identify the document or chapter by title and lead directly to the match. The interface must explicitly indicate when no results were found.",
+                "de-DE": "Jeder Treffer muss (MUST) den Dokument- oder Kapiteltitel anzeigen und direkt zur Fundstelle führen. Die Oberfläche muss eine erfolglose Suche ausdrücklich kenntlich machen."
+            }
+        },
+        {
+            "id": "SPM-NAV-026",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Results SHOULD highlight matching text.",
+                "de-DE": "Suchergebnisse sollten (SHOULD) den gefundenen Text hervorheben."
+            }
+        },
+        {
+            "id": "SPM-NAV-027",
+            "category": "NAV",
+            "section": "11.7",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Search MUST NOT automatically transmit queries to external services.",
+                "de-DE": "Die Suche darf (MUST NOT) Suchbegriffe nicht automatisch an externe Dienste übertragen."
+            }
+        },
+        {
+            "id": "SPM-AST-001",
+            "category": "AST",
+            "section": "12.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Authors MUST place source assets in `docs/assets/` or, for assets specific to one locale, in `docs/{locale}/assets/`. Both locations allow nested directories. Section 6.7 covers generated copies.",
+                "de-DE": "Autoren müssen (MUST) Quell-Assets unter `docs/assets/` oder bei sprachspezifischen Assets unter `docs/{locale}/assets/` ablegen. Beide Verzeichnisse erlauben Unterverzeichnisse. Für generierte Kopien gilt Abschnitt 6.7."
+            }
+        },
+        {
+            "id": "SPM-AST-002",
+            "category": "AST",
+            "section": "12.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Documents MUST reference local media by relative paths as defined in Section 6.5. The path explicitly selects the asset. Document language fallbacks do not trigger a separate search for translated assets.",
+                "de-DE": "Dokumente müssen (MUST) lokale Medien über relative Pfade gemäß Abschnitt 6.5 referenzieren. Der Pfad legt das Asset eindeutig fest. Ein Sprachfallback für Dokumente löst keine zusätzliche Suche nach übersetzten Assets aus."
+            }
+        },
+        {
+            "id": "SPM-AST-003",
+            "category": "AST",
+            "section": "12.1",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Renderers MUST NOT embed remote resources or load them automatically. External links remain subject to Section 8.5.",
+                "de-DE": "Renderer dürfen (MUST NOT) externe Ressourcen weder einbetten noch automatisch laden. Für externe Links gilt weiterhin Abschnitt 8.5."
+            }
+        },
+        {
+            "id": "SPM-AST-004",
+            "category": "AST",
+            "section": "12.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Authors MUST use standard Markdown image syntax for embedded images.",
+                "de-DE": "Autoren müssen (MUST) für eingebettete Bilder die reguläre Markdown-Bildsyntax verwenden."
+            }
+        },
+        {
+            "id": "SPM-AST-005",
+            "category": "AST",
+            "section": "12.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Informative images MUST include alternative text conveying their purpose or the information needed to follow the instructions.",
+                "de-DE": "Informative Bilder müssen (MUST) einen Alternativtext enthalten, der ihren Zweck oder die zum Verständnis der Anleitung erforderlichen Informationen vermittelt."
+            }
+        },
+        {
+            "id": "SPM-AST-006",
+            "category": "AST",
+            "section": "12.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Authors MAY supply an image title in addition to the alternative text.",
+                "de-DE": "Autoren dürfen (MAY) ergänzend zum Alternativtext einen Bildtitel angeben."
+            }
+        },
+        {
+            "id": "SPM-AST-007",
+            "category": "AST",
+            "section": "12.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST support WebP, PNG and JPEG images.",
+                "de-DE": "Renderer müssen (MUST) Bilder in den Formaten WebP, PNG und JPEG unterstützen."
+            }
+        },
+        {
+            "id": "SPM-AST-008",
+            "category": "AST",
+            "section": "12.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Renderers SHOULD support SVG and AVIF images.",
+                "de-DE": "Renderer sollten (SHOULD) Bilder in den Formaten SVG und AVIF unterstützen."
+            }
+        },
+        {
+            "id": "SPM-AST-009",
+            "category": "AST",
+            "section": "12.3",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Authors MAY link to local videos using ordinary Markdown links. An inline player is optional.",
+                "de-DE": "Autoren dürfen (MAY) lokale Videos über reguläre Markdown-Links verknüpfen. Ein eingebetteter Videoplayer ist optional."
+            }
+        },
+        {
+            "id": "SPM-AST-010",
+            "category": "AST",
+            "section": "12.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Video playback MUST NOT start automatically.",
+                "de-DE": "Die Videowiedergabe darf (MUST NOT) nicht automatisch starten."
+            }
+        },
+        {
+            "id": "SPM-AST-011",
+            "category": "AST",
+            "section": "12.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Images and embedded videos MUST adapt to the available content width without exceeding it or changing their original aspect ratio.",
+                "de-DE": "Bilder und eingebettete Videos müssen (MUST) sich an die verfügbare Inhaltsbreite anpassen, ohne diese zu überschreiten oder ihr ursprüngliches Seitenverhältnis zu verändern."
+            }
+        },
+        {
+            "id": "SPM-AST-012",
+            "category": "AST",
+            "section": "12.4",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Build tools MUST NOT modify source assets in place. Any transformations apply to separate output files.",
+                "de-DE": "Build-Werkzeuge dürfen (MUST NOT) die ursprünglichen Asset-Dateien nicht verändern. Transformationen erfolgen in separaten Ausgabedateien."
+            }
+        },
+        {
+            "id": "SPM-ACC-001",
+            "category": "ACC",
+            "section": "13.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST expose document structure, relationships and the names, roles, values and states of controls to assistive technologies.",
+                "de-DE": "Renderer müssen (MUST) Dokumentstruktur, Beziehungen sowie Namen, Rollen, Werte und Zustände der Bedienelemente für assistive Technologien zugänglich machen."
+            }
+        },
+        {
+            "id": "SPM-ACC-002",
+            "category": "ACC",
+            "section": "13.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Implementations MAY use native HTML elements such as `nav`, `button` and `table` to convey these semantics.",
+                "de-DE": "Implementierungen dürfen (MAY) diese Semantik mit nativen HTML-Elementen wie `nav`, `button` und `table` vermitteln."
+            }
+        },
+        {
+            "id": "SPM-ACC-003",
+            "category": "ACC",
+            "section": "13.2",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Implementations MAY offer full keyboard operation, including opening and closing the manual, navigating chapters, switching languages and using search.",
+                "de-DE": "Implementierungen dürfen (MAY) eine vollständige Tastaturbedienung anbieten. Dazu gehören das Öffnen und Schließen der Anleitung, die Kapitelnavigation, die Sprachwahl und die Suche."
+            }
+        },
+        {
+            "id": "SPM-ACC-004",
+            "category": "ACC",
+            "section": "13.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Where keyboard focus is available, controls MUST follow a logical focus order and show a visible focus indicator. Users must be able to leave each component by keyboard. Content supplied by the manual must never completely obscure the focused control.",
+                "de-DE": "Wo Tastaturfokus verfügbar ist, müssen (MUST) Bedienelemente eine logische Fokusreihenfolge und eine sichtbare Fokusmarkierung aufweisen. Benutzer müssen jede Komponente per Tastatur wieder verlassen können. Inhalte der Anleitung dürfen das fokussierte Bedienelement nie vollständig verdecken."
+            }
+        },
+        {
+            "id": "SPM-ACC-005",
+            "category": "ACC",
+            "section": "13.3",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Presentation MUST meet the applicable WCAG 2.2 criteria [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast), including their exceptions.",
+                "de-DE": "Die Darstellung muss (MUST) die anwendbaren WCAG-2.2-Kriterien [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) und [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast) unter Berücksichtigung ihrer Ausnahmen erfüllen."
+            }
+        },
+        {
+            "id": "SPM-ACC-006",
+            "category": "ACC",
+            "section": "13.3",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "The manual MUST NOT rely on color alone to convey information such as warnings or the current chapter.",
+                "de-DE": "Die Anleitung darf (MUST NOT) Informationen wie Warnungen oder das aktuelle Kapitel nicht allein durch Farbe vermitteln."
+            }
+        },
+        {
+            "id": "SPM-ACC-007",
+            "category": "ACC",
+            "section": "13.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The manual MUST preserve content and functionality when text is resized to 200% under [WCAG 2.2, 1.4.4](https://www.w3.org/TR/WCAG22/#resize-text).",
+                "de-DE": "Die Anleitung muss (MUST) bei einer Textvergrößerung auf 200 % gemäß [WCAG 2.2, 1.4.4](https://www.w3.org/TR/WCAG22/#resize-text) Inhalte und Funktionen erhalten."
+            }
+        },
+        {
+            "id": "SPM-ACC-008",
+            "category": "ACC",
+            "section": "13.4",
+            "level": "MUST",
+            "text": {
+                "en-GB": "At a width of 320 CSS pixels, vertically scrolling manuals MUST keep text and controls usable without horizontal page scrolling. Confine any necessary two-dimensional scrolling to the affected content under [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow).",
+                "de-DE": "Bei einer Breite von 320 CSS-Pixeln müssen (MUST) Text und Bedienelemente vertikal scrollender Anleitungen ohne horizontales Scrollen der gesamten Seite nutzbar bleiben. Beschränke notwendiges zweidimensionales Scrollen gemäß [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow) auf die betroffenen Inhalte."
+            }
+        },
+        {
+            "id": "SPM-ACC-009",
+            "category": "ACC",
+            "section": "13.5",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Authors MUST make each link's purpose clear from its text alone or together with its programmatically determinable context.",
+                "de-DE": "Autoren müssen (MUST) den Zweck jedes Links durch den Linktext allein oder zusammen mit seinem programmatisch ermittelbaren Kontext verständlich machen."
+            }
+        },
+        {
+            "id": "SPM-ACC-010",
+            "category": "ACC",
+            "section": "13.6",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Authors MAY provide captions for speech and text descriptions of visual information. Embedded players may offer keyboard controls. The general requirement for essential instructions in `SPM-FMT-023` still applies.",
+                "de-DE": "Autoren dürfen (MAY) Untertitel für gesprochene Inhalte und Textbeschreibungen visueller Informationen anbieten. Eingebettete Player können eine Tastatursteuerung bereitstellen. Die allgemeine Anforderung an wesentliche Anweisungen aus `SPM-FMT-023` gilt weiterhin."
+            }
+        },
+        {
+            "id": "SPM-SEC-001",
+            "category": "SEC",
+            "section": "14.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Implementations MUST treat manual content and metadata as untrusted input, encode values for their output context and sanitize potentially unsafe HTML before display. See `SPM-FMT-010` and `SPM-MAN-063`.",
+                "de-DE": "Implementierungen müssen (MUST) Inhalte und Metadaten als nicht vertrauenswürdige Eingaben behandeln, Werte passend zum Ausgabekontext kodieren und potenziell unsicheres HTML vor der Darstellung bereinigen. Siehe `SPM-FMT-010` und `SPM-MAN-063`."
+            }
+        },
+        {
+            "id": "SPM-SEC-002",
+            "category": "SEC",
+            "section": "14.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Implementations MUST normalize and validate local paths before access, including resolving symbolic links within the limits of `SPM-DIR-019`.",
+                "de-DE": "Implementierungen müssen (MUST) lokale Pfade vor dem Zugriff normalisieren, symbolische Verknüpfungen auflösen und die Verzeichnisgrenzen gemäß `SPM-DIR-019` prüfen."
+            }
+        },
+        {
+            "id": "SPM-SEC-003",
+            "category": "SEC",
+            "section": "14.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Renderers MUST restrict SVG to static images. Reject or remove scripts, event handlers, external references and embedded HTML or foreignObject elements before use. If safe rendering is uncertain, omit the image.",
+                "de-DE": "Renderer müssen (MUST) SVG auf statische Bilder beschränken. Skripte, Eventhandler, externe Verweise, eingebettetes HTML und foreignObject-Elemente sind vor der Verwendung zu entfernen oder zurückzuweisen. Bei unklarer Sicherheit entfällt die Darstellung des Bildes."
+            }
+        },
+        {
+            "id": "SPM-SEC-004",
+            "category": "SEC",
+            "section": "14.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Implementations MUST block unsafe resources and links without exposing internal paths, stack traces or credentials. Keep unaffected content available where possible.",
+                "de-DE": "Implementierungen müssen (MUST) unsichere Ressourcen und Links sperren, ohne interne Pfade, Stacktraces oder Zugangsdaten offenzulegen. Unbedenkliche Inhalte bleiben nach Möglichkeit zugänglich."
+            }
+        },
+        {
+            "id": "SPM-SEC-005",
+            "category": "SEC",
+            "section": "14.1",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Builds SHOULD publish only the resources needed to display the manual. Packaging the source under Section 6 does not require public HTTP access.",
+                "de-DE": "Builds sollten (SHOULD) nur die für die Darstellung benötigten Ressourcen öffentlich bereitstellen. Die Auslieferung der Quelldateien gemäß Abschnitt 6 erfordert keinen öffentlichen HTTP-Zugriff."
+            }
+        },
+        {
+            "id": "SPM-SEC-006",
+            "category": "SEC",
+            "section": "14.2",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Opening or using the manual MUST NOT automatically contact external services. Users can still follow external links under Section 8.5. See `SPM-AST-003` and `SPM-NAV-027`.",
+                "de-DE": "Das Öffnen und Verwenden der Anleitung darf (MUST NOT) keine automatische Verbindung zu externen Diensten auslösen. Benutzer können externe Links gemäß Abschnitt 8.5 weiterhin selbst aufrufen. Siehe `SPM-AST-003` und `SPM-NAV-027`."
+            }
+        },
+        {
+            "id": "SPM-SEC-007",
+            "category": "SEC",
+            "section": "14.2",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "The manual MUST NOT track reading behavior or collect usage telemetry. Language preferences under Section 9.5 remain permitted.",
+                "de-DE": "Die Anleitung darf (MUST NOT) weder das Leseverhalten verfolgen noch Nutzungstelemetrie erfassen. Sprachpräferenzen gemäß Abschnitt 9.5 bleiben zulässig."
+            }
+        },
+        {
+            "id": "SPM-SEC-008",
+            "category": "SEC",
+            "section": "14.2",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Authors MUST NOT include real customer data, credentials or confidential production information in text, examples or media. Use synthetic data or placeholders. See `SPM-ADM-018`.",
+                "de-DE": "Autoren dürfen (MUST NOT) in Texten, Beispielen und Medien keine echten Kundendaten, Zugangsdaten oder vertraulichen Produktivdaten verwenden. Verwende synthetische Daten oder Platzhalter. Siehe `SPM-ADM-018`."
+            }
+        },
+        {
+            "id": "SPM-PRF-001",
+            "category": "PRF",
+            "section": "15",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Regular storefront requests MUST NOT trigger manual-specific processing or load assets dedicated to the manual.",
+                "de-DE": "Reguläre Storefront-Aufrufe dürfen (MUST NOT) weder eine Verarbeitung der Anleitung auslösen noch ausschließlich für die Anleitung bestimmte Assets laden."
+            }
+        },
+        {
+            "id": "SPM-PRF-002",
+            "category": "PRF",
+            "section": "15",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "The Administration SHOULD load manual content and dependencies used exclusively by the manual on demand.",
+                "de-DE": "Die Administration sollte (SHOULD) die Anleitung und die nur dafür benötigten Abhängigkeiten erst bei Bedarf laden."
+            }
+        },
+        {
+            "id": "SPM-PRF-003",
+            "category": "PRF",
+            "section": "15",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Renderers SHOULD defer loading off-screen images and other media until they approach the visible area or the user requests them.",
+                "de-DE": "Renderer sollten (SHOULD) Bilder und andere Medien außerhalb des sichtbaren Bereichs erst laden, wenn sie sich diesem Bereich nähern oder Benutzer sie anfordern."
+            }
+        },
+        {
+            "id": "SPM-PRF-004",
+            "category": "PRF",
+            "section": "15",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Implementations SHOULD reuse processing results while the source content and all inputs affecting the result remain unchanged.",
+                "de-DE": "Implementierungen sollten (SHOULD) Verarbeitungsergebnisse wiederverwenden, solange die Quellinhalte und alle weiteren für das Ergebnis relevanten Eingaben unverändert bleiben."
+            }
+        },
+        {
+            "id": "SPM-VER-001",
+            "category": "VER",
+            "section": "16.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Specification releases MUST follow [Semantic Versioning 2.0.0](https://semver.org/). The public contract comprises the manifest format and normative requirements. Before 1.0.0, use patch increments for compatible corrections and minor increments for new features or structural changes, including breaking changes.",
+                "de-DE": "Veröffentlichungen der Spezifikation müssen (MUST) [Semantic Versioning 2.0.0](https://semver.org/) folgen. Für die Kompatibilität sind das Manifestformat und die normativen Anforderungen maßgeblich. Vor 1.0.0 steigt bei kompatiblen Korrekturen die Patch-Version und bei neuen Funktionen oder strukturellen Änderungen die Minor-Version. Dies schließt inkompatible Änderungen ein."
+            }
+        },
+        {
+            "id": "SPM-VER-002",
+            "category": "VER",
+            "section": "16.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The specification and its implementations MUST be versioned independently. The extension version does not determine the specification version.",
+                "de-DE": "Die Spezifikation und ihre Implementierungen müssen (MUST) unabhängig voneinander versioniert werden. Die Erweiterungsversion bestimmt die Spezifikationsversion nicht."
+            }
+        },
+        {
+            "id": "SPM-VER-003",
+            "category": "VER",
+            "section": "16.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Once a version is released, its normative requirements and JSON Schema MUST remain unchanged and available at their versioned paths. This also applies to released drafts. Unreleased working drafts may still change.",
+                "de-DE": "Nach der Veröffentlichung einer Version müssen (MUST) ihre normativen Anforderungen und ihr JSON-Schema unter den versionierten Pfaden unverändert verfügbar bleiben. Das gilt auch für veröffentlichte Entwürfe. Unveröffentlichte Arbeitsfassungen können weiterhin geändert werden."
+            }
+        },
+        {
+            "id": "SPM-VER-004",
+            "category": "VER",
+            "section": "16.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Validators MUST use the exact specification and schema version declared by `specificationVersion`. If unsupported, report that version as unsupported without substituting another version. See Sections 5 and 7.4.",
+                "de-DE": "Validatoren müssen (MUST) exakt die unter `specificationVersion` angegebene Version der Spezifikation und des Schemas verwenden. Fehlt die Unterstützung für diese Version, ist dies zu melden, ohne eine andere Version einzusetzen. Siehe Abschnitte 5 und 7.4."
+            }
+        },
+        {
+            "id": "SPM-VER-005",
+            "category": "VER",
+            "section": "16.2",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Implementations SHOULD continue to support earlier compatible versions. Support for future versions is optional.",
+                "de-DE": "Implementierungen sollten (SHOULD) frühere kompatible Versionen weiterhin unterstützen. Die Unterstützung zukünftiger Versionen ist optional."
+            }
+        },
+        {
+            "id": "SPM-VER-006",
+            "category": "VER",
+            "section": "16.2",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Tools MUST NOT automatically change the declared specification version. A migration requires an explicit decision by the maintainer.",
+                "de-DE": "Werkzeuge dürfen (MUST NOT) die angegebene Spezifikationsversion nicht automatisch ändern. Eine Migration erfordert eine ausdrückliche Entscheidung der für die Pflege verantwortlichen Person."
+            }
+        },
+        {
+            "id": "SPM-VER-007",
+            "category": "VER",
+            "section": "16.2",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The distributed manual MUST describe the features and behavior of the extension version it accompanies. No separate manual version is required.",
+                "de-DE": "Die ausgelieferte Anleitung muss (MUST) die Funktionen und das Verhalten der zugehörigen Erweiterungsversion beschreiben. Eine eigene Versionsnummer für die Anleitung ist nicht erforderlich."
+            }
+        },
+        {
+            "id": "SPM-VAL-001",
+            "category": "VAL",
+            "section": "17.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Validation MUST check the manifest against the JSON Schema for the exact declared specification version as defined in Section 16.2.",
+                "de-DE": "Die Validierung muss (MUST) das Manifest gemäß Abschnitt 16.2 gegen das JSON-Schema der exakt angegebenen Spezifikationsversion prüfen."
+            }
+        },
+        {
+            "id": "SPM-VAL-002",
+            "category": "VAL",
+            "section": "17.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "A conformance assessment MUST cover all applicable mandatory requirements, including semantic checks and functional behavior. Use manual review where automated checks cannot establish the result.",
+                "de-DE": "Eine Konformitätsprüfung muss (MUST) alle anwendbaren verbindlichen Anforderungen einschließlich der inhaltlichen Regeln und des funktionalen Verhaltens abdecken. Wo automatisierte Prüfungen kein abschließendes Ergebnis liefern, ist eine manuelle Prüfung erforderlich."
+            }
+        },
+        {
+            "id": "SPM-VAL-003",
+            "category": "VAL",
+            "section": "17.1",
+            "level": "SHOULD",
+            "text": {
+                "en-GB": "Each finding SHOULD identify the relevant requirement by its identifier.",
+                "de-DE": "Jede Feststellung sollte (SHOULD) die Kennung der betreffenden Anforderung enthalten."
+            }
+        },
+        {
+            "id": "SPM-VAL-004",
+            "category": "VAL",
+            "section": "17.1",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Reports MUST distinguish mandatory violations, unmet recommendations, pending checks and verified non-applicability. A skipped check or a tool error alone establishes neither a violation nor non-applicability.",
+                "de-DE": "Prüfberichte müssen (MUST) zwischen verbindlichen Verstößen, unerfüllten Empfehlungen, offenen Prüfungen und nachgewiesener Nichtanwendbarkeit unterscheiden. Eine übersprungene Prüfung oder ein Werkzeugfehler allein belegt weder einen Verstoß noch die Nichtanwendbarkeit."
+            }
+        },
+        {
+            "id": "SPM-VAL-005",
+            "category": "VAL",
+            "section": "17.1",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "An assessment MUST NOT confirm conformance while any mandatory requirement is violated or unresolved, including uncertainty about its applicability.",
+                "de-DE": "Eine Prüfung darf (MUST NOT) die Konformität nicht bestätigen, solange eine verbindliche Anforderung verletzt oder ungeklärt ist. Das gilt auch bei ungeklärter Anwendbarkeit."
+            }
+        },
+        {
+            "id": "SPM-EXT-001",
+            "category": "EXT",
+            "section": "18",
+            "level": "MAY",
+            "text": {
+                "en-GB": "Implementations MAY provide additional features such as interactive tutorials, contextual help or export options.",
+                "de-DE": "Implementierungen dürfen (MAY) zusätzliche Funktionen wie interaktive Anleitungen, kontextbezogene Hilfe oder Exportmöglichkeiten anbieten."
+            }
+        },
+        {
+            "id": "SPM-EXT-002",
+            "category": "EXT",
+            "section": "18",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Additional features MUST NOT change the meaning of standard behavior or requirements, restrict standard functionality or weaken safeguards.",
+                "de-DE": "Zusätzliche Funktionen dürfen (MUST NOT) weder die Bedeutung des standardisierten Verhaltens oder der Anforderungen verändern noch Standardfunktionen einschränken oder Schutzmaßnahmen abschwächen."
+            }
+        },
+        {
+            "id": "SPM-EXT-003",
+            "category": "EXT",
+            "section": "18",
+            "level": "MUST",
+            "text": {
+                "en-GB": "The complete standard manual MUST remain accessible and usable without proprietary extensions.",
+                "de-DE": "Die vollständige standardisierte Anleitung muss (MUST) ohne proprietäre Erweiterungen zugänglich und nutzbar bleiben."
+            }
+        },
+        {
+            "id": "SPM-EXT-004",
+            "category": "EXT",
+            "section": "18",
+            "level": "MUST",
+            "text": {
+                "en-GB": "Vendor-specific manifest properties MUST comply with Section 7.10.",
+                "de-DE": "Herstellerspezifische Eigenschaften des Manifests müssen (MUST) den Vorgaben aus Abschnitt 7.10 entsprechen."
+            }
+        },
+        {
+            "id": "SPM-EXT-005",
+            "category": "EXT",
+            "section": "18",
+            "level": "MUST NOT",
+            "text": {
+                "en-GB": "Additional features MUST NOT make the processing of standard content dependent on a particular reference implementation.",
+                "de-DE": "Zusätzliche Funktionen dürfen (MUST NOT) die Verarbeitung standardisierter Inhalte nicht von einer bestimmten Referenzimplementierung abhängig machen."
+            }
+        }
+    ]
+}
