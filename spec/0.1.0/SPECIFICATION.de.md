@@ -2111,3 +2111,65 @@ der für die Pflege verantwortlichen Person.
 Die ausgelieferte Anleitung muss (MUST) die Funktionen und das Verhalten
 der zugehörigen Erweiterungsversion beschreiben. Eine eigene Versionsnummer
 für die Anleitung ist nicht erforderlich.
+
+
+## 17. Validierung
+
+### 17.1 Anforderungen
+
+**SPM-VAL-001**
+
+Die Validierung muss (MUST) das Manifest gemäß Abschnitt 16.2 gegen das
+JSON-Schema der exakt angegebenen Spezifikationsversion prüfen.
+
+**SPM-VAL-002**
+
+Eine Konformitätsprüfung muss (MUST) alle anwendbaren verbindlichen
+Anforderungen einschließlich der inhaltlichen Regeln und des funktionalen
+Verhaltens abdecken. Wo automatisierte Prüfungen kein abschließendes
+Ergebnis liefern, ist eine manuelle Prüfung erforderlich.
+
+**SPM-VAL-003**
+
+Jede Feststellung sollte (SHOULD) die Kennung der betreffenden Anforderung
+enthalten.
+
+**SPM-VAL-004**
+
+Prüfberichte müssen (MUST) zwischen verbindlichen Verstößen, unerfüllten
+Empfehlungen, offenen Prüfungen und nachgewiesener Nichtanwendbarkeit
+unterscheiden. Eine übersprungene Prüfung oder ein Werkzeugfehler allein
+belegt weder einen Verstoß noch die Nichtanwendbarkeit.
+
+**SPM-VAL-005**
+
+Eine Prüfung darf (MUST NOT) die Konformität nicht bestätigen, solange eine
+verbindliche Anforderung verletzt oder ungeklärt ist. Das gilt auch bei
+ungeklärter Anwendbarkeit.
+
+### 17.2 Empfohlene Statusbezeichnungen
+
+Die folgenden Bezeichnungen sind informativ. Eine manuelle Prüfung ist
+ein Prüfverfahren. Sie kann zu denselben Ergebnissen führen wie eine
+automatisierte Prüfung.
+
+| Ergebnis | Bedeutung |
+| --- | --- |
+| `PASS` | Die Anforderung ist erfüllt. |
+| `FAIL` | Eine verbindliche Anforderung ist verletzt. |
+| `WARN` | Eine Empfehlung ist nicht erfüllt. |
+| `N/A` | Die Anforderung ist nachweislich nicht anwendbar. |
+| `PENDING` | Das Ergebnis oder die Anwendbarkeit ist ungeklärt. |
+
+### 17.3 Gesamtergebnis
+
+Es gilt die erste zutreffende Zeile.
+
+| Ergebnis | Bedingung |
+| --- | --- |
+| `NON_COMPLIANT` | Mindestens ein Verstoß gegen eine verbindliche Anforderung steht fest, auch wenn weitere Prüfungen offen sind. |
+| `INCOMPLETE` | Es steht kein solcher Verstoß fest, aber mindestens eine verbindliche Prüfung ist offen. |
+| `COMPLIANT` | Jede verbindliche Anforderung ist erfüllt oder nachweislich nicht anwendbar. |
+
+Warnungen und offene Prüfungen von Empfehlungen verhindern keine
+Konformitätsbestätigung.

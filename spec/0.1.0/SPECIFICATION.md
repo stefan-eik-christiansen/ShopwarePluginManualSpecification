@@ -2021,3 +2021,59 @@ A migration requires an explicit decision by the maintainer.
 
 The distributed manual MUST describe the features and behavior of the
 extension version it accompanies. No separate manual version is required.
+
+
+## 17. Validation
+
+### 17.1 Requirements
+
+**SPM-VAL-001**
+
+Validation MUST check the manifest against the JSON Schema for the exact
+declared specification version as defined in Section 16.2.
+
+**SPM-VAL-002**
+
+A conformance assessment MUST cover all applicable mandatory requirements,
+including semantic checks and functional behavior. Use manual review where
+automated checks cannot establish the result.
+
+**SPM-VAL-003**
+
+Each finding SHOULD identify the relevant requirement by its identifier.
+
+**SPM-VAL-004**
+
+Reports MUST distinguish mandatory violations, unmet recommendations,
+pending checks and verified non-applicability. A skipped check or a tool
+error alone establishes neither a violation nor non-applicability.
+
+**SPM-VAL-005**
+
+An assessment MUST NOT confirm conformance while any mandatory requirement
+is violated or unresolved, including uncertainty about its applicability.
+
+### 17.2 Suggested reporting labels
+
+The labels below are informative. Manual review is a method of assessment.
+It can establish the same outcomes as an automated check.
+
+| Result | Meaning |
+| --- | --- |
+| `PASS` | The requirement is satisfied. |
+| `FAIL` | A mandatory requirement is violated. |
+| `WARN` | A recommendation is unmet. |
+| `N/A` | The requirement demonstrably does not apply. |
+| `PENDING` | The outcome or applicability is unresolved. |
+
+### 17.3 Overall result
+
+Apply the first matching row.
+
+| Result | Condition |
+| --- | --- |
+| `NON_COMPLIANT` | At least one mandatory violation is confirmed, even if other checks are pending. |
+| `INCOMPLETE` | No mandatory violation is confirmed, but at least one mandatory check is pending. |
+| `COMPLIANT` | Every mandatory requirement is satisfied or demonstrably inapplicable. |
+
+Warnings and pending recommendations do not block conformance.
