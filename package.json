@@ -6,10 +6,17 @@
         "test": "node --test tests/manifest/*.test.cjs tests/requirements/*.test.mjs tests/examples/*.test.cjs && npm run check:requirements",
         "build:requirements": "node scripts/requirements.mjs --build",
         "check:requirements": "node scripts/requirements.mjs --check",
-        "test:examples": "node --test tests/examples/*.test.cjs"
+        "test:examples": "node --test tests/examples/*.test.cjs",
+        "docs:dev": "vitepress dev website --host 127.0.0.1",
+        "docs:build": "vitepress build website",
+        "docs:preview": "vitepress preview website --host 127.0.0.1"
     },
     "devDependencies": {
+        "@fontsource-variable/geist-mono": "5.3.1",
+        "@fontsource-variable/instrument-sans": "5.3.1",
         "ajv": "8.20.0",
-        "ajv-formats": "3.0.1"
+        "ajv-formats": "3.0.1",
+        "vitepress": "2.0.0-alpha.21",
+        "vue": "3.5.48"
     }
 }
