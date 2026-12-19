@@ -1949,3 +1949,26 @@ Language preferences under Section 9.5 remain permitted.
 Authors MUST NOT include real customer data, credentials or confidential
 production information in text, examples or media. Use synthetic data
 or placeholders. See `SPM-ADM-018`.
+
+
+## 15. Performance
+
+**SPM-PRF-001**
+
+Regular storefront requests MUST NOT trigger manual-specific processing
+or load assets dedicated to the manual.
+
+**SPM-PRF-002**
+
+The Administration SHOULD load manual content and dependencies used
+exclusively by the manual on demand.
+
+**SPM-PRF-003**
+
+Renderers SHOULD defer loading off-screen images and other media until
+they approach the visible area or the user requests them.
+
+**SPM-PRF-004**
+
+Implementations SHOULD reuse processing results while the source content
+and all inputs affecting the result remain unchanged.

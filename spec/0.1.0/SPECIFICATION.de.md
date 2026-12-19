@@ -2029,3 +2029,30 @@ bleiben zulässig.
 Autoren dürfen (MUST NOT) in Texten, Beispielen und Medien keine echten
 Kundendaten, Zugangsdaten oder vertraulichen Produktivdaten verwenden.
 Verwende synthetische Daten oder Platzhalter. Siehe `SPM-ADM-018`.
+
+
+## 15. Performance
+
+**SPM-PRF-001**
+
+Reguläre Storefront-Aufrufe dürfen (MUST NOT) weder eine Verarbeitung
+der Anleitung auslösen noch ausschließlich für die Anleitung bestimmte
+Assets laden.
+
+**SPM-PRF-002**
+
+Die Administration sollte (SHOULD) die Anleitung und
+die nur dafür benötigten Abhängigkeiten erst bei Bedarf
+laden.
+
+**SPM-PRF-003**
+
+Renderer sollten (SHOULD) Bilder und andere Medien außerhalb des sichtbaren
+Bereichs erst laden, wenn sie sich diesem Bereich nähern oder Benutzer
+sie anfordern.
+
+**SPM-PRF-004**
+
+Implementierungen sollten (SHOULD) Verarbeitungsergebnisse wiederverwenden,
+solange die Quellinhalte und alle weiteren für das Ergebnis relevanten
+Eingaben unverändert bleiben.
