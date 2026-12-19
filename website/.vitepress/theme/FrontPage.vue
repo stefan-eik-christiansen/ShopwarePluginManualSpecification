@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { useData } from 'vitepress';
+import { useData, withBase } from 'vitepress';
 
 const { lang } = useData();
 const de = computed(() => lang.value === 'de-DE');
@@ -8,7 +8,7 @@ const repo = 'https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpe
 const file = name => repo + '/blob/main/' + name + (de.value ? '.de' : '') + '.md';
 const sections = computed(() => [
     [de.value ? 'Manifest' : 'Manifesto', file('MANIFESTO')],
-    [de.value ? 'Spezifikation' : 'Specification', file('spec/0.1.0/SPECIFICATION')],
+    [de.value ? 'Spezifikation' : 'Specification', withBase(de.value ? '/de/specification.html' : '/specification.html')],
     [de.value ? 'Beispiele' : 'Examples', repo + '/tree/main/examples'],
     ['Roadmap', file('ROADMAP')],
     ['Changelog', file('CHANGELOG')],
@@ -52,7 +52,7 @@ const sections = computed(() => [
         <p>{{ de ? 'Mit jeder Erweiterung kommt die passende Anleitung. Direkt in der Shopware Administration, in deiner Sprache und unabhängig von externen Diensten.' : 'Every extension ships with a manual that matches the installed version. Read it in your language, right in the Shopware Administration, without relying on external services.' }}</p>
     </section>
     <section class="index">
-        <h2>{{ de ? 'Auf GitHub' : 'On GitHub' }}</h2>
+        <h2>{{ de ? 'Projekt' : 'Project' }}</h2>
         <div>
             <a v-for="([title, url], index) in sections" :key="title" :href="url">
                 <small>0{{ index + 1 }}</small>{{ title }}<b>↗</b>

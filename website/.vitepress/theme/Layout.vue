@@ -1,9 +1,17 @@
 <script setup>
-import { useData, withBase } from 'vitepress';
+import { useData, useRoute, withBase } from 'vitepress';
+import './reader.css';
 import { computed } from 'vue';
 
 const { lang, isDark, page } = useData();
 const de = computed(() => lang.value === 'de-DE');
+const route = useRoute();
+
+function languageLink(root) {
+    if (!page.value.frontmatter.spec) return withBase(root);
+    const anchor = /^#(chapter-\d+|SPM-[A-Z0-9-]+)$/.test(route.hash) ? route.hash : '';
+    return withBase(root + 'specification.html' + anchor);
+}
 </script>
 
 <template>
@@ -15,9 +23,9 @@ const de = computed(() => lang.value === 'de-DE');
                 <span>Documentation Standard<br>for Shopware Extensions</span>
             </a>
             <nav :aria-label="de ? 'Sprache und Darstellung' : 'Language and appearance'">
-                <a lang="en" :href="withBase('/')" :aria-current="!de ? 'page' : undefined">EN</a>
+                <a lang="en" :href="languageLink('/')" :aria-current="!de ? 'page' : undefined">EN</a>
                 <span>/</span>
-                <a lang="de" :href="withBase('/de/')" :aria-current="de ? 'page' : undefined">DE</a>
+                <a lang="de" :href="languageLink('/de/')" :aria-current="de ? 'page' : undefined">DE</a>
                 <button :aria-label="de ? 'Dunkle Ansicht' : 'Dark mode'" :aria-pressed="isDark" @click="isDark = !isDark">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.7"/>

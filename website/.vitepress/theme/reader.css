@@ -1,0 +1,39 @@
+.reader {
+    align-items: start;
+    display: grid;
+    gap: 6%;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    padding: 48px 0;
+}
+.chapters {
+    border-top: 2px solid;
+    grid-column: 2;
+    grid-row: 1;
+    max-height: 92vh;
+    overflow: auto;
+    position: sticky;
+    top: 4vh;
+}
+.chapters summary { cursor: pointer; font: 500 14px var(--mono); padding: 16px 0; text-transform: uppercase; }
+.chapters a { border-top: 1px solid var(--line); display: flex; gap: 14px; padding: 10px 0; }
+.chapters span { color: var(--muted); font: 14px var(--mono); }
+.chapters a:hover, .reader .req:hover { text-decoration: underline 2px var(--signal); }
+.reader article { font-size: clamp(17px, 1.4vw, 21px); grid-area: 1 / 1; line-height: 1.6; min-width: 0; overflow-wrap: anywhere; }
+.reader h1 { font-size: clamp(32px, 5vw, 76px); margin-bottom: 36px; }
+.reader h2 { border-top: 2px solid; font: 650 clamp(30px, 3.5vw, 52px)/1.08 'Instrument Sans Variable', sans-serif; letter-spacing: -.04em; margin: 72px 0 24px; padding-top: 24px; text-transform: none; }
+.reader h3 { font-size: 1.42em; letter-spacing: -.02em; line-height: 1.2; margin: 42px 0 18px; }
+.reader p { margin: 0 0 1em; }
+.reader article a { text-decoration: underline; text-underline-offset: .2em; }
+.reader article .req { border-left: 4px solid var(--signal); display: inline-block; font: 600 .85em var(--mono); margin-top: 1em; padding-left: 10px; text-decoration: none; }
+.reader [id] { scroll-margin-top: 25px; }
+.reader :target { background: color-mix(in srgb, var(--signal) 16%, transparent); }
+.reader .header-anchor:focus::after, .reader :is(h2,h3,h4):hover .header-anchor::after { content: ' #'; }
+.reader table { border-collapse: collapse; display: block; margin-bottom: 24px; overflow-x: auto; }
+.reader td, .reader th { border-bottom: 1px solid var(--line); padding: 9px 16px 9px 0; text-align: left; }
+.reader code { font: .85em/1.6 var(--mono); }
+.reader pre { background: #fff; color: #20201e; overflow: auto; padding: 18px; }
+.reader .copy, .reader .lang { display: none; }
+@media (max-width: 850px) {
+    .reader { display: block; padding: 24px 0; }
+    .chapters { margin-bottom: 32px; max-height: 42vh; position: static; }
+}
