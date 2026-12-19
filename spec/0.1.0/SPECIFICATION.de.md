@@ -678,3 +678,614 @@ beschrieben werden.
 
 Die alternative Struktur unterliegt weiterhin sämtlichen
 anwendbaren verbindlichen Anforderungen dieser Spezifikation.
+
+
+## 7. Manifest
+
+### 7.1 Zweck
+
+Das Manifest ist der maschinenlesbare Einstiegspunkt einer Anleitung.
+
+Es beschreibt die verfügbaren Sprachfassungen, Einstiegsdokumente,
+optionale Kapitelstrukturen, die Integration in die Administration
+und ergänzende Ressourcen.
+
+Das Manifest ermöglicht unabhängigen Consumern die Erkennung und
+Verarbeitung von Dokumentation ohne Kenntnis der zugrunde liegenden
+Implementierung.
+
+
+### 7.2 Allgemeine Anforderungen
+
+**SPM-MAN-001**
+
+Das Manifest muss (MUST) ein gültiges JSON-Dokument gemäß
+[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) sein.
+
+**SPM-MAN-002**
+
+Das Manifest muss (MUST) in UTF-8 ohne Byte Order Mark kodiert sein.
+
+**SPM-MAN-003**
+
+Das Wurzelelement des Manifests muss (MUST) ein JSON-Objekt sein.
+
+**SPM-MAN-004**
+
+Eigenschaftsnamen müssen (MUST) innerhalb jedes JSON-Objekts
+eindeutig sein.
+
+**SPM-MAN-005**
+
+Bei den durch diese Spezifikation definierten Eigenschaftsnamen
+muss (MUST) die Groß- und Kleinschreibung berücksichtigt werden.
+
+**SPM-MAN-006**
+
+Das Manifest muss (MUST) dem JSON-Schema der angegebenen
+Spezifikationsversion entsprechen.
+
+**SPM-MAN-007**
+
+Das Manifest darf (MUST NOT) keinen ausführbaren Code enthalten
+oder die Ausführung von Code zur Ermittlung seiner
+Eigenschaftswerte erfordern.
+
+
+### 7.3 Eigenschaften der Root-Ebene
+
+Die folgenden Eigenschaften sind auf der Root-Ebene definiert.
+
+| Eigenschaft | Typ | Verbindlichkeit |
+| --- | --- | --- |
+| `$schema` | string | Empfohlen |
+| `specificationVersion` | string | Verpflichtend |
+| `defaultLocale` | string | Verpflichtend |
+| `manuals` | object | Verpflichtend |
+| `administration` | object | Optional |
+| `links` | object | Optional |
+| `x-*` | Beliebiger JSON-Wert | Optional |
+
+**SPM-MAN-008**
+
+Das Manifest muss (MUST) die Eigenschaften `specificationVersion`,
+`defaultLocale` und `manuals` enthalten.
+
+**SPM-MAN-009**
+
+Das Manifest sollte (SHOULD) eine Eigenschaft `$schema` enthalten,
+die auf das JSON-Schema der angegebenen Spezifikationsversion verweist.
+
+**SPM-MAN-010**
+
+Sofern vorhanden, muss (MUST) `$schema` eine absolute URI zur
+Identifizierung des anwendbaren JSON-Schemas enthalten.
+
+**SPM-MAN-011**
+
+Das Lesen und Verarbeiten einer Anleitung darf (MUST NOT) keinen
+Netzwerkzugriff auf die durch `$schema` referenzierte Ressource
+voraussetzen.
+
+
+### 7.4 Spezifikationsversion
+
+Die Eigenschaft `specificationVersion` bezeichnet die von der
+Anleitung implementierte Version dieser Spezifikation.
+
+**SPM-MAN-012**
+
+Die Eigenschaft `specificationVersion` muss (MUST) die genaue
+Spezifikationsversion als Zeichenkette enthalten.
+
+Für diese Spezifikationsversion lautet der Wert:
+
+```json
+"0.1.0"
+```
+
+**SPM-MAN-013**
+
+Die Eigenschaft `specificationVersion` darf (MUST NOT) keine
+Versionsbereiche, Vergleichsoperatoren, Platzhalter oder ein
+vorangestelltes `v` enthalten.
+
+Beispiele ungültiger Werte:
+
+- `v0.1.0`
+- `^0.1.0`
+- `~0.1.0`
+- `0.1.*`
+- `>=0.1.0`
+
+
+### 7.5 Standard-Locale
+
+Die Eigenschaft `defaultLocale` bezeichnet die primäre
+Fallback-Sprache der Anleitung.
+
+**SPM-MAN-014**
+
+Die Eigenschaft `defaultLocale` muss (MUST) eine gültige
+Locale-Kennung gemäß Abschnitt 9 enthalten.
+
+**SPM-MAN-015**
+
+Der Wert von `defaultLocale` muss (MUST) exakt mit einem vorhandenen
+Eigenschaftsnamen innerhalb des Objekts `manuals` übereinstimmen.
+
+
+### 7.6 Sprachfassungen
+
+Das Objekt `manuals` beschreibt die verfügbaren Sprachfassungen
+einer Anleitung.
+
+Jeder Eigenschaftsname repräsentiert eine Locale-Kennung.
+Der zugehörige Wert beschreibt die entsprechende lokalisierte
+Anleitung.
+
+**SPM-MAN-016**
+
+Das Objekt `manuals` muss (MUST) mindestens eine lokalisierte
+Anleitung enthalten.
+
+**SPM-MAN-017**
+
+Jeder Eigenschaftsname innerhalb von `manuals` muss (MUST) eine
+gültige Locale-Kennung gemäß Abschnitt 9 sein.
+
+**SPM-MAN-018**
+
+Jede lokalisierte Anleitung muss (MUST) durch ein JSON-Objekt
+repräsentiert werden.
+
+Für lokalisierte Anleitungen sind folgende Eigenschaften definiert.
+
+| Eigenschaft | Typ | Verbindlichkeit |
+| --- | --- | --- |
+| `entry` | string | Verpflichtend |
+| `title` | string | Empfohlen |
+| `description` | string | Optional |
+| `keywords` | Array von Zeichenketten | Optional |
+| `chapters` | Array von Kapitelobjekten | Optional |
+| `x-*` | Beliebiger JSON-Wert | Optional |
+
+**SPM-MAN-019**
+
+Jede lokalisierte Anleitung muss (MUST) eine Eigenschaft `entry`
+zur Identifizierung ihres Markdown-Einstiegsdokuments enthalten.
+
+**SPM-MAN-020**
+
+Die Eigenschaft `entry` muss (MUST) einen relativen Dateipfad
+gemäß Abschnitt 6 enthalten.
+
+**SPM-MAN-021**
+
+Jede lokalisierte Anleitung sollte (SHOULD) einen für Menschen
+lesbaren `title` in der jeweiligen Sprache bereitstellen.
+
+**SPM-MAN-022**
+
+Fehlt ein Titel, sollten (SHOULD) Consumer einen geeigneten Titel
+aus der ersten Überschrift erster Ebene des Einstiegsdokuments
+ableiten, sofern diese vorhanden ist.
+
+**SPM-MAN-023**
+
+Eine lokalisierte Anleitung darf (MAY) eine Eigenschaft `description`
+mit einer kurzen Zusammenfassung ihrer Inhalte bereitstellen.
+
+**SPM-MAN-024**
+
+Eine lokalisierte Anleitung darf (MAY) zur Unterstützung von Suche,
+Indexierung und Auffindbarkeit `keywords` bereitstellen.
+
+**SPM-MAN-025**
+
+Sofern vorhanden, muss (MUST) `keywords` ein nicht leeres Array
+eindeutiger, nicht leerer Zeichenketten sein.
+
+
+### 7.7 Kapitel
+
+Kapitel stellen eine optionale, maschinenlesbare Navigationsstruktur
+für eine lokalisierte Anleitung bereit.
+
+Ein Kapitel kann auf ein einzelnes Dokument oder einen bestimmten
+Abschnitt innerhalb eines Dokuments verweisen.
+
+**SPM-MAN-026**
+
+Eine lokalisierte Anleitung darf (MAY) eine Eigenschaft `chapters`
+definieren.
+
+**SPM-MAN-027**
+
+Sofern vorhanden, muss (MUST) `chapters` ein nicht leeres Array
+von Kapitelobjekten sein.
+
+**SPM-MAN-028**
+
+Consumer müssen (MUST) die im Manifest definierte Reihenfolge
+der Kapitel beibehalten.
+
+Für Kapitelobjekte sind folgende Eigenschaften definiert.
+
+| Eigenschaft | Typ | Verbindlichkeit |
+| --- | --- | --- |
+| `id` | string | Verpflichtend |
+| `title` | string | Verpflichtend |
+| `entry` | string | Verpflichtend |
+| `anchor` | string | Optional |
+| `children` | Array von Kapitelobjekten | Optional |
+| `x-*` | Beliebiger JSON-Wert | Optional |
+
+**SPM-MAN-029**
+
+Jedes Kapitel muss (MUST) die Eigenschaften `id`, `title`
+und `entry` enthalten.
+
+**SPM-MAN-030**
+
+Die Eigenschaft `id` muss (MUST) eine sprachunabhängige Kennung
+enthalten, die folgendem Muster entspricht:
+
+`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`
+
+Beispiele:
+
+- `installation`
+- `getting-started`
+- `cms-elements`
+- `configuration`
+- `api-v2`
+
+**SPM-MAN-031**
+
+Kapitelkennungen müssen (MUST) innerhalb der vollständigen
+Kapitelhierarchie jeder lokalisierten Anleitung eindeutig sein.
+
+**SPM-MAN-032**
+
+Inhaltlich gleichwertige Kapitel unterschiedlicher Sprachfassungen
+müssen (MUST) dieselbe Kapitelkennung verwenden.
+
+**SPM-MAN-033**
+
+Kapitelkennungen sollten (SHOULD) über verschiedene Versionen
+der Erweiterung hinweg stabil bleiben, solange ihr Gegenstand
+im Wesentlichen unverändert bleibt.
+
+**SPM-MAN-034**
+
+Die Eigenschaft `title` muss (MUST) einen nicht leeren,
+für Menschen lesbaren Kapiteltitel in der jeweiligen Sprache
+enthalten.
+
+**SPM-MAN-035**
+
+Die Eigenschaft `entry` muss (MUST) über einen relativen
+Dateipfad gemäß Abschnitt 6 auf ein vorhandenes Markdown-Dokument
+verweisen.
+
+**SPM-MAN-036**
+
+Eine Eigenschaft `entry` darf (MUST NOT) kein URL-Fragment
+und keinen Query-String enthalten.
+
+**SPM-MAN-037**
+
+Ein Kapitel darf (MAY) eine Eigenschaft `anchor` zur Identifizierung
+einer bestimmten Position innerhalb des referenzierten Dokuments
+bereitstellen.
+
+**SPM-MAN-038**
+
+Sofern vorhanden, muss (MUST) ein `anchor` eine nicht leere
+Fragmentkennung ohne vorangestelltes Rautezeichen (`#`) enthalten.
+
+**SPM-MAN-039**
+
+Die angegebene Sprungmarke muss (MUST) ein vorhandenes Ziel
+innerhalb des gerenderten Dokuments identifizieren.
+
+**SPM-MAN-040**
+
+Ein Kapitel darf (MAY) eine Eigenschaft `children` zur Definition
+verschachtelter Kapitel enthalten.
+
+**SPM-MAN-041**
+
+Sofern vorhanden, muss (MUST) `children` ein nicht leeres Array
+von Kapitelobjekten sein, für die dieselben Anforderungen wie
+für Kapitel der obersten Ebene gelten.
+
+**SPM-MAN-042**
+
+Consumer sollten (SHOULD) hierarchische Kapitelnavigation
+unterstützen.
+
+
+### 7.8 Integration in die Administration
+
+Das Objekt `administration` stellt Informationen zur Integration
+einer Anleitung in die Administration bereit.
+
+**SPM-MAN-043**
+
+Das Manifest darf (MAY) ein Objekt `administration` enthalten.
+
+**SPM-MAN-044**
+
+Sofern vorhanden, muss (MUST) das Objekt `administration`
+eine Eigenschaft `route` enthalten.
+
+**SPM-MAN-045**
+
+Die Eigenschaft `route` muss (MUST) eine nicht leere Zeichenkette
+enthalten, die eine registrierte Administration-Route zum Aufruf
+der Anleitung bezeichnet.
+
+**SPM-MAN-046**
+
+Die Eigenschaft `route` darf (MUST NOT) keine absolute URL,
+keinen ausführbaren Code und keinen URL-Pfad enthalten.
+
+Beispiel:
+
+```json
+{
+    "administration": {
+        "route": "sec.ip2location.manual"
+    }
+}
+```
+
+Das Fehlen dieser Eigenschaft ermöglicht alternative
+Integrationsstrategien wie Modaldialoge, Seitenleisten und
+eingebettete Anleitungen.
+
+
+### 7.9 Externe Links
+
+Das Objekt `links` stellt optionale Verweise auf ergänzende
+externe Ressourcen bereit.
+
+| Eigenschaft | Zweck |
+| --- | --- |
+| `documentation` | Zusätzliche Online-Dokumentation |
+| `support` | Support-Ressourcen |
+| `repository` | Sourcecode-Repository |
+
+**SPM-MAN-047**
+
+Das Manifest darf (MAY) ein Objekt `links` enthalten.
+
+**SPM-MAN-048**
+
+Sofern vorhanden, muss (MUST) das Objekt `links` mindestens
+eine unterstützte Link-Eigenschaft enthalten.
+
+**SPM-MAN-049**
+
+Jede unterstützte Link-Eigenschaft muss (MUST) eine absolute
+HTTPS-URL enthalten.
+
+**SPM-MAN-050**
+
+Über `links` referenzierte externe Ressourcen dürfen (MUST NOT)
+für das Lesen der lokal ausgelieferten Anleitung erforderlich sein.
+
+**SPM-MAN-051**
+
+Consumer dürfen (MUST NOT) externe Ressourcen allein aufgrund
+ihrer Angabe im Manifest automatisch abrufen.
+
+Externe Links sind für die ausdrücklich durch Benutzer
+initiierte Navigation vorgesehen.
+
+
+### 7.10 Herstellerspezifische Erweiterungen
+
+Herstellerspezifische Eigenschaften ermöglichen die Erweiterung
+des Manifests unter Beibehaltung des standardisierten Datenmodells.
+
+**SPM-MAN-052**
+
+Herstellerspezifische Eigenschaften dürfen (MAY) im Root-Objekt,
+in lokalisierten Anleitungsobjekten, Kapitelobjekten sowie den
+Objekten `administration` und `links` definiert werden.
+
+**SPM-MAN-053**
+
+Herstellerspezifische Eigenschaftsnamen müssen (MUST) mit `x-`
+beginnen und folgendem Muster entsprechen:
+
+`^x-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`
+
+**SPM-MAN-054**
+
+Herstellerspezifische Eigenschaftsnamen sollten (SHOULD) zur
+Vermeidung von Namenskonflikten eine herstellerspezifische
+Kennung enthalten.
+
+**SPM-MAN-055**
+
+Herstellerspezifische Eigenschaften dürfen (MAY) unter Beachtung
+der allgemeinen Sicherheitsanforderungen dieser Spezifikation
+beliebige gültige JSON-Werte enthalten.
+
+**SPM-MAN-056**
+
+Consumer müssen (MUST) ihnen unbekannte herstellerspezifische
+Eigenschaften bei der Verarbeitung von Standardfunktionen
+ignorieren.
+
+**SPM-MAN-057**
+
+Herstellerspezifische Eigenschaften dürfen (MUST NOT) die
+Bedeutung standardisierter Eigenschaften verändern oder
+verbindliche Anforderungen abschwächen.
+
+**SPM-MAN-058**
+
+Das Lesen der standardisierten Inhalte einer Anleitung darf
+(MUST NOT) von der Unterstützung herstellerspezifischer
+Eigenschaften abhängen.
+
+**SPM-MAN-059**
+
+Eigenschaften, die weder durch diese Spezifikation definiert
+sind noch den Namenskonventionen für herstellerspezifische
+Eigenschaften entsprechen, müssen (MUST) bei der Validierung
+des Manifests zurückgewiesen werden.
+
+Diese Einschränkung gilt nicht für die interne Struktur
+herstellerspezifischer Eigenschaftswerte.
+
+Beispiel:
+
+```json
+{
+    "x-sec": {
+        "documentationId": "ip2location",
+        "category": "shopping-experiences"
+    }
+}
+```
+
+
+### 7.11 Allgemeine Anforderungen an Eigenschaftswerte
+
+**SPM-MAN-060**
+
+Durch diese Spezifikation definierte Zeichenketten dürfen
+(MUST NOT) weder leer sein noch ausschließlich aus
+Leerraumzeichen bestehen.
+
+**SPM-MAN-061**
+
+Optionale Standardeigenschaften müssen (MUST) bei fehlenden
+Werten weggelassen werden. Der JSON-Wert `null` darf (MUST NOT)
+als Ersatz verwendet werden.
+
+**SPM-MAN-062**
+
+Für Menschen lesbare Titel, Beschreibungen und Schlüsselwörter
+müssen (MUST) als reiner Text behandelt werden.
+
+**SPM-MAN-063**
+
+Consumer dürfen (MUST NOT) Eigenschaftswerte des Manifests als
+ausführbaren Code, HTML oder Template-Ausdrücke interpretieren.
+
+Diese Einschränkungen gelten für sämtliche Standardeigenschaften,
+sofern nicht ausdrücklich etwas anderes festgelegt ist.
+
+
+### 7.12 Minimales Beispiel
+
+Das folgende Beispiel beschreibt eine Anleitung mit einer
+einzelnen deutschen Sprachfassung.
+
+```json
+{
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "manuals": {
+        "de-DE": {
+            "entry": "de-DE/manual.md"
+        }
+    }
+}
+```
+
+
+### 7.13 Mehrsprachiges Beispiel
+
+Das folgende Beispiel veranschaulicht optionale Metadaten,
+hierarchische Kapitel, Sprungmarken, die Integration in die
+Administration und externe Links.
+
+```json
+{
+    "$schema": "https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/schema/0.1.0/manual.schema.json",
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "manuals": {
+        "de-DE": {
+            "title": "IP2Location – Anleitung",
+            "description": "Standortabhängige Inhalte konfigurieren.",
+            "entry": "de-DE/manual.md",
+            "keywords": [
+                "Geolokalisierung",
+                "Standort",
+                "Umkreis"
+            ],
+            "chapters": [
+                {
+                    "id": "getting-started",
+                    "title": "Erste Schritte",
+                    "entry": "de-DE/manual.md",
+                    "anchor": "erste-schritte"
+                },
+                {
+                    "id": "configuration",
+                    "title": "Konfiguration",
+                    "entry": "de-DE/chapters/configuration.md",
+                    "children": [
+                        {
+                            "id": "configuration-radius",
+                            "title": "Umkreis konfigurieren",
+                            "entry": "de-DE/chapters/configuration.md",
+                            "anchor": "umkreis"
+                        }
+                    ]
+                }
+            ]
+        },
+        "en-GB": {
+            "title": "IP2Location – Manual",
+            "description": "Configure location-based content.",
+            "entry": "en-GB/manual.md",
+            "keywords": [
+                "Geolocation",
+                "Location",
+                "Radius"
+            ],
+            "chapters": [
+                {
+                    "id": "getting-started",
+                    "title": "Getting started",
+                    "entry": "en-GB/manual.md",
+                    "anchor": "getting-started"
+                },
+                {
+                    "id": "configuration",
+                    "title": "Configuration",
+                    "entry": "en-GB/chapters/configuration.md",
+                    "children": [
+                        {
+                            "id": "configuration-radius",
+                            "title": "Configure the radius",
+                            "entry": "en-GB/chapters/configuration.md",
+                            "anchor": "radius"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "administration": {
+        "route": "sec.ip2location.manual"
+    },
+    "links": {
+        "documentation": "https://example.com/documentation/",
+        "support": "https://example.com/support/",
+        "repository": "https://github.com/example/plugin"
+    }
+}
+```
+
+Die Beispiele in diesem Abschnitt sind informativ.

@@ -640,3 +640,583 @@ directories when correctly described by the manifest.
 
 The alternative layout remains subject to all applicable mandatory
 requirements of this specification.
+
+
+## 7. Manifest
+
+### 7.1 Purpose
+
+The manifest is the machine-readable entry point of a manual.
+
+It describes the available language versions, entry documents,
+optional chapter structures, administration integration and
+supplementary resources.
+
+The manifest enables independent consumers to discover and process
+documentation without requiring knowledge of the underlying
+implementation.
+
+
+### 7.2 General requirements
+
+**SPM-MAN-001**
+
+The manifest MUST be a valid JSON document conforming to
+[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
+
+**SPM-MAN-002**
+
+The manifest MUST be encoded in UTF-8 without a byte order mark.
+
+**SPM-MAN-003**
+
+The root value of the manifest MUST be a JSON object.
+
+**SPM-MAN-004**
+
+Property names within each JSON object MUST be unique.
+
+**SPM-MAN-005**
+
+Property names defined by this specification MUST be treated
+as case-sensitive.
+
+**SPM-MAN-006**
+
+The manifest MUST conform to the JSON Schema associated with
+the declared specification version.
+
+**SPM-MAN-007**
+
+The manifest MUST NOT contain executable code or require code
+execution to resolve its property values.
+
+
+### 7.3 Root properties
+
+The following properties are defined at the root level.
+
+| Property | Type | Requirement |
+| --- | --- | --- |
+| `$schema` | string | Recommended |
+| `specificationVersion` | string | Required |
+| `defaultLocale` | string | Required |
+| `manuals` | object | Required |
+| `administration` | object | Optional |
+| `links` | object | Optional |
+| `x-*` | any JSON value | Optional |
+
+**SPM-MAN-008**
+
+The manifest MUST contain the properties `specificationVersion`,
+`defaultLocale` and `manuals`.
+
+**SPM-MAN-009**
+
+The manifest SHOULD contain a `$schema` property referencing
+the JSON Schema associated with the declared specification version.
+
+**SPM-MAN-010**
+
+If present, `$schema` MUST contain an absolute URI identifying
+the applicable JSON Schema.
+
+**SPM-MAN-011**
+
+Reading and processing a manual MUST NOT require network access
+to the resource identified by `$schema`.
+
+
+### 7.4 Specification version
+
+The `specificationVersion` property identifies the version of
+this specification implemented by the manual.
+
+**SPM-MAN-012**
+
+The `specificationVersion` property MUST contain the exact
+specification version as a string.
+
+For this specification version, the value is:
+
+```json
+"0.1.0"
+```
+
+**SPM-MAN-013**
+
+The `specificationVersion` property MUST NOT contain version
+ranges, comparison operators, wildcards or a leading `v`.
+
+Examples of invalid values include:
+
+- `v0.1.0`
+- `^0.1.0`
+- `~0.1.0`
+- `0.1.*`
+- `>=0.1.0`
+
+
+### 7.5 Default locale
+
+The `defaultLocale` property identifies the primary fallback
+language of the manual.
+
+**SPM-MAN-014**
+
+The `defaultLocale` property MUST contain a valid locale identifier
+as defined in Section 9.
+
+**SPM-MAN-015**
+
+The value of `defaultLocale` MUST exactly match an existing
+property name within the `manuals` object.
+
+
+### 7.6 Manuals
+
+The `manuals` object describes the available language versions
+of a manual.
+
+Each property name represents a locale identifier. Its value
+describes the corresponding localized manual.
+
+**SPM-MAN-016**
+
+The `manuals` object MUST contain at least one localized manual.
+
+**SPM-MAN-017**
+
+Every property name within `manuals` MUST be a valid locale
+identifier as defined in Section 9.
+
+**SPM-MAN-018**
+
+Each localized manual MUST be represented by a JSON object.
+
+The following properties are defined for localized manuals.
+
+| Property | Type | Requirement |
+| --- | --- | --- |
+| `entry` | string | Required |
+| `title` | string | Recommended |
+| `description` | string | Optional |
+| `keywords` | array of strings | Optional |
+| `chapters` | array of chapter objects | Optional |
+| `x-*` | any JSON value | Optional |
+
+**SPM-MAN-019**
+
+Each localized manual MUST contain an `entry` property identifying
+its Markdown entry document.
+
+**SPM-MAN-020**
+
+The `entry` property MUST contain a relative file path conforming
+to Section 6.
+
+**SPM-MAN-021**
+
+Each localized manual SHOULD provide a human-readable `title`
+in the corresponding language.
+
+**SPM-MAN-022**
+
+If a title is absent, consumers SHOULD derive a suitable title
+from the first level-one heading of the entry document, when available.
+
+**SPM-MAN-023**
+
+A localized manual MAY provide a `description` containing a
+short summary of its contents.
+
+**SPM-MAN-024**
+
+A localized manual MAY provide `keywords` to support search,
+indexing and discovery.
+
+**SPM-MAN-025**
+
+If present, `keywords` MUST be a non-empty array of unique,
+non-empty strings.
+
+
+### 7.7 Chapters
+
+Chapters provide an optional, machine-readable navigation structure
+for a localized manual.
+
+A chapter may reference an individual document or a specific
+section within a document.
+
+**SPM-MAN-026**
+
+A localized manual MAY define a `chapters` property.
+
+**SPM-MAN-027**
+
+If present, `chapters` MUST be a non-empty array of chapter objects.
+
+**SPM-MAN-028**
+
+Consumers MUST preserve the order of chapters declared in
+the manifest.
+
+The following properties are defined for chapter objects.
+
+| Property | Type | Requirement |
+| --- | --- | --- |
+| `id` | string | Required |
+| `title` | string | Required |
+| `entry` | string | Required |
+| `anchor` | string | Optional |
+| `children` | array of chapter objects | Optional |
+| `x-*` | any JSON value | Optional |
+
+**SPM-MAN-029**
+
+Each chapter MUST contain the properties `id`, `title` and `entry`.
+
+**SPM-MAN-030**
+
+The `id` property MUST contain a language-independent identifier
+matching the following pattern:
+
+`^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`
+
+Examples:
+
+- `installation`
+- `getting-started`
+- `cms-elements`
+- `configuration`
+- `api-v2`
+
+**SPM-MAN-031**
+
+Chapter identifiers MUST be unique within the complete chapter
+hierarchy of each localized manual.
+
+**SPM-MAN-032**
+
+Equivalent chapters across language versions MUST use the same
+chapter identifier.
+
+**SPM-MAN-033**
+
+Chapter identifiers SHOULD remain stable across extension releases
+for as long as their subject remains substantially unchanged.
+
+**SPM-MAN-034**
+
+The `title` property MUST contain a non-empty, human-readable
+chapter title in the corresponding language.
+
+**SPM-MAN-035**
+
+The `entry` property MUST reference an existing Markdown document
+using a relative file path conforming to Section 6.
+
+**SPM-MAN-036**
+
+An `entry` property MUST NOT contain a URL fragment or query string.
+
+**SPM-MAN-037**
+
+A chapter MAY provide an `anchor` property identifying a specific
+location within the referenced document.
+
+**SPM-MAN-038**
+
+If present, an `anchor` MUST contain a non-empty fragment identifier
+without a leading number sign (`#`).
+
+**SPM-MAN-039**
+
+The specified anchor MUST identify an existing target within
+the rendered document.
+
+**SPM-MAN-040**
+
+A chapter MAY contain a `children` property to define nested
+chapters.
+
+**SPM-MAN-041**
+
+If present, `children` MUST be a non-empty array of chapter
+objects conforming to the same requirements as top-level chapters.
+
+**SPM-MAN-042**
+
+Consumers SHOULD support hierarchical chapter navigation.
+
+
+### 7.8 Administration integration
+
+The `administration` object provides information about the
+integration of a manual into the Administration.
+
+**SPM-MAN-043**
+
+The manifest MAY contain an `administration` object.
+
+**SPM-MAN-044**
+
+If present, the `administration` object MUST contain a `route`
+property.
+
+**SPM-MAN-045**
+
+The `route` property MUST contain a non-empty string identifying
+a registered Administration route that provides access to the manual.
+
+**SPM-MAN-046**
+
+The `route` property MUST NOT contain an absolute URL, executable
+code or a URL path.
+
+Example:
+
+```json
+{
+    "administration": {
+        "route": "sec.ip2location.manual"
+    }
+}
+```
+
+The absence of this property allows alternative integration
+strategies, including modal dialogs, sidebars and embedded manuals.
+
+
+### 7.9 External links
+
+The `links` object provides optional references to supplementary
+external resources.
+
+| Property | Purpose |
+| --- | --- |
+| `documentation` | Additional online documentation |
+| `support` | Support resources |
+| `repository` | Source code repository |
+
+**SPM-MAN-047**
+
+The manifest MAY contain a `links` object.
+
+**SPM-MAN-048**
+
+If present, the `links` object MUST contain at least one
+supported link property.
+
+**SPM-MAN-049**
+
+Each supported link property MUST contain an absolute HTTPS URL.
+
+**SPM-MAN-050**
+
+External resources referenced by `links` MUST NOT be required
+for reading the locally distributed manual.
+
+**SPM-MAN-051**
+
+Consumers MUST NOT automatically request external resources
+solely because they are declared in the manifest.
+
+External links are intended for explicit user-initiated navigation.
+
+
+### 7.10 Vendor-specific extensions
+
+Vendor-specific properties provide a mechanism for extending
+the manifest without modifying the standard data model.
+
+**SPM-MAN-052**
+
+Vendor-specific properties MAY be declared within the root object,
+localized manual objects, chapter objects, the `administration`
+object and the `links` object.
+
+**SPM-MAN-053**
+
+Vendor-specific property names MUST begin with `x-` and match
+the following pattern:
+
+`^x-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$`
+
+**SPM-MAN-054**
+
+Vendor-specific property names SHOULD include a vendor-specific
+identifier to reduce naming conflicts.
+
+**SPM-MAN-055**
+
+Vendor-specific properties MAY contain any valid JSON value,
+subject to the general security requirements of this specification.
+
+**SPM-MAN-056**
+
+Consumers MUST ignore vendor-specific properties they do not
+recognize when processing standard functionality.
+
+**SPM-MAN-057**
+
+Vendor-specific properties MUST NOT alter the meaning of
+standard properties or weaken mandatory requirements.
+
+**SPM-MAN-058**
+
+Reading the standard contents of a manual MUST NOT depend on
+support for vendor-specific properties.
+
+**SPM-MAN-059**
+
+Properties not defined by this specification and not conforming
+to the vendor-specific naming convention MUST be rejected during
+manifest validation.
+
+This restriction does not apply to the internal structure of
+vendor-specific property values.
+
+Example:
+
+```json
+{
+    "x-sec": {
+        "documentationId": "ip2location",
+        "category": "shopping-experiences"
+    }
+}
+```
+
+
+### 7.11 General value constraints
+
+**SPM-MAN-060**
+
+String properties defined by this specification MUST NOT be empty
+or consist exclusively of whitespace.
+
+**SPM-MAN-061**
+
+Optional standard properties MUST be omitted when no value is
+available. A JSON `null` value MUST NOT be used as a substitute.
+
+**SPM-MAN-062**
+
+Human-readable titles, descriptions and keywords MUST be treated
+as plain text.
+
+**SPM-MAN-063**
+
+Consumers MUST NOT interpret manifest property values as executable
+code, HTML or template expressions.
+
+These constraints apply to all standard properties unless
+explicitly specified otherwise.
+
+
+### 7.12 Minimal example
+
+The following example describes a manual with a single German
+language version.
+
+```json
+{
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "manuals": {
+        "de-DE": {
+            "entry": "de-DE/manual.md"
+        }
+    }
+}
+```
+
+
+### 7.13 Multilingual example
+
+The following example illustrates optional metadata, hierarchical
+chapters, anchors, administration integration and external links.
+
+```json
+{
+    "$schema": "https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/schema/0.1.0/manual.schema.json",
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "manuals": {
+        "de-DE": {
+            "title": "IP2Location – Anleitung",
+            "description": "Standortabhängige Inhalte konfigurieren.",
+            "entry": "de-DE/manual.md",
+            "keywords": [
+                "Geolokalisierung",
+                "Standort",
+                "Umkreis"
+            ],
+            "chapters": [
+                {
+                    "id": "getting-started",
+                    "title": "Erste Schritte",
+                    "entry": "de-DE/manual.md",
+                    "anchor": "erste-schritte"
+                },
+                {
+                    "id": "configuration",
+                    "title": "Konfiguration",
+                    "entry": "de-DE/chapters/configuration.md",
+                    "children": [
+                        {
+                            "id": "configuration-radius",
+                            "title": "Umkreis konfigurieren",
+                            "entry": "de-DE/chapters/configuration.md",
+                            "anchor": "umkreis"
+                        }
+                    ]
+                }
+            ]
+        },
+        "en-GB": {
+            "title": "IP2Location – Manual",
+            "description": "Configure location-based content.",
+            "entry": "en-GB/manual.md",
+            "keywords": [
+                "Geolocation",
+                "Location",
+                "Radius"
+            ],
+            "chapters": [
+                {
+                    "id": "getting-started",
+                    "title": "Getting started",
+                    "entry": "en-GB/manual.md",
+                    "anchor": "getting-started"
+                },
+                {
+                    "id": "configuration",
+                    "title": "Configuration",
+                    "entry": "en-GB/chapters/configuration.md",
+                    "children": [
+                        {
+                            "id": "configuration-radius",
+                            "title": "Configure the radius",
+                            "entry": "en-GB/chapters/configuration.md",
+                            "anchor": "radius"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "administration": {
+        "route": "sec.ip2location.manual"
+    },
+    "links": {
+        "documentation": "https://example.com/documentation/",
+        "support": "https://example.com/support/",
+        "repository": "https://github.com/example/plugin"
+    }
+}
+```
+
+The examples in this section are informative.
