@@ -9,7 +9,7 @@ const local = slug => withBase((de.value ? '/de/' : '/') + slug + '.html');
 const sections = computed(() => [
     [de.value ? 'Manifest' : 'Manifesto', local('manifesto')],
     [de.value ? 'Spezifikation' : 'Specification', local('specification')],
-    [de.value ? 'Beispiele' : 'Examples', repo + '/tree/main/examples'],
+    [de.value ? 'Beispiele' : 'Examples', local('examples')],
     ['Roadmap', local('roadmap')],
     ['Changelog', local('changelog')],
     [de.value ? 'Mitwirken' : 'Contributing', local('contributing')],

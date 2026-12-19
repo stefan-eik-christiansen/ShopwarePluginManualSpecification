@@ -9,6 +9,7 @@ const de = computed(() => lang.value === 'de-DE');
 const route = useRoute();
 
 function languageLink(root) {
+    if (page.value.frontmatter.examples) return withBase(root + 'examples.html');
     const project = page.value.frontmatter.project;
     if (project) return withBase(root + project + '.html');
     if (!page.value.frontmatter.spec) return withBase(root);

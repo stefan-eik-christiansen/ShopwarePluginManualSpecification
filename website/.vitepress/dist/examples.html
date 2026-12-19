@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Examples | Documentation Standard for Shopware Extensions</title>
+    <meta name="description" content="A VitePress site">
+    <meta name="generator" content="VitePress v2.0.0-alpha.21">
+    
+    <link rel="preload stylesheet" href="/ShopwarePluginManualSpecification/assets/style.D0_J18y0.css" as="style">
+    <script type="module" src="/ShopwarePluginManualSpecification/assets/chunks/metadata.2c123ea8.js"></script>
+    <script type="module" src="/ShopwarePluginManualSpecification/assets/app.C4OLcnlC.js"></script>
+    <link rel="modulepreload" href="/ShopwarePluginManualSpecification/assets/chunks/framework.BcqCggs4.js">
+    <link rel="modulepreload" href="/ShopwarePluginManualSpecification/assets/chunks/theme.B5ltFS6r.js">
+    <link rel="modulepreload" href="/ShopwarePluginManualSpecification/assets/chunks/Examples.DnMR2mRB.js">
+    <link rel="modulepreload" href="/ShopwarePluginManualSpecification/assets/examples.md.g-R79wmR.lean.js">
+    <link rel="icon" href="/ShopwarePluginManualSpecification/mark.svg">
+    <script id="check-dark-mode">{let e=localStorage.getItem(`vitepress-theme-appearance`)||`auto`,t=window.matchMedia(`(prefers-color-scheme: dark)`).matches;(!e||e===`auto`?t:e===`dark`)&&document.documentElement.classList.add(`dark`)}</script>
+    <script id="check-mac-os">document.documentElement.classList.toggle(`mac`,/Mac|iPhone|iPod|iPad/i.test(navigator.platform));</script>
+  </head>
+  <body>
+    <div id="app"><div class="wrap"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/ShopwarePluginManualSpecification/"><img src="/ShopwarePluginManualSpecification/mark.svg" alt="" width="44" height="44"><span>Documentation Standard<br>for Shopware Extensions</span></a><nav aria-label="Language and appearance"><a lang="en" href="/ShopwarePluginManualSpecification/examples.html" aria-current="page">EN</a><span>/</span><a lang="de" href="/ShopwarePluginManualSpecification/de/examples.html">DE</a><button aria-label="Dark mode" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.7"></circle><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"></path></svg></button></nav></header><main id="main"><div style="position:relative;"><div><div class="samples" data-v-2d7cb6f8><h1 data-v-2d7cb6f8>Examples</h1><p data-v-2d7cb6f8>One pickup notice in the cart, two ways to document it. Select a file to read its source.</p><!--[--><section id="minimal" data-v-2d7cb6f8><h2 data-v-2d7cb6f8>01 / Minimal example</h2><p data-v-2d7cb6f8>A single English manual and the manifest that points to it.</p><div class="files" data-v-2d7cb6f8><div data-v-2d7cb6f8><strong data-v-2d7cb6f8>minimal/docs/</strong><!--[--><button aria-pressed="true" data-v-2d7cb6f8>manual.json</button><button aria-pressed="false" data-v-2d7cb6f8>en-GB/manual.md</button><!--]--></div><div class="source" data-v-2d7cb6f8><div class="tools" data-v-2d7cb6f8><span data-v-2d7cb6f8>manual.json</span><button data-v-2d7cb6f8>Copy</button></div><span role="status" data-v-2d7cb6f8></span><pre tabindex="0" aria-label="manual.json" data-v-2d7cb6f8><code data-v-2d7cb6f8>{
+    &quot;specificationVersion&quot;: &quot;0.1.0&quot;,
+    &quot;defaultLocale&quot;: &quot;en-GB&quot;,
+    &quot;manuals&quot;: {
+        &quot;en-GB&quot;: {
+            &quot;entry&quot;: &quot;en-GB/manual.md&quot;
+        }
+    }
+}
+</code></pre></div></div></section><section id="multilingual" data-v-2d7cb6f8><h2 data-v-2d7cb6f8>02 / Multilingual manual</h2><p data-v-2d7cb6f8>German and English with separate chapters and anchors. The manifest defines the language fallback order.</p><div class="files" data-v-2d7cb6f8><div data-v-2d7cb6f8><strong data-v-2d7cb6f8>multilingual/docs/</strong><!--[--><button aria-pressed="true" data-v-2d7cb6f8>manual.json</button><button aria-pressed="false" data-v-2d7cb6f8>de-DE/manual.md</button><button aria-pressed="false" data-v-2d7cb6f8>en-GB/manual.md</button><button aria-pressed="false" data-v-2d7cb6f8>de-DE/chapters/settings.md</button><button aria-pressed="false" data-v-2d7cb6f8>en-GB/chapters/settings.md</button><!--]--></div><div class="source" data-v-2d7cb6f8><div class="tools" data-v-2d7cb6f8><span data-v-2d7cb6f8>manual.json</span><button data-v-2d7cb6f8>Copy</button></div><span role="status" data-v-2d7cb6f8></span><pre tabindex="0" aria-label="manual.json" data-v-2d7cb6f8><code data-v-2d7cb6f8>{
+    &quot;$schema&quot;: &quot;https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/schema/0.1.0/manual.schema.json&quot;,
+    &quot;specificationVersion&quot;: &quot;0.1.0&quot;,
+    &quot;defaultLocale&quot;: &quot;de-DE&quot;,
+    &quot;fallbackLocales&quot;: [
+        &quot;en-GB&quot;
+    ],
+    &quot;manuals&quot;: {
+        &quot;de-DE&quot;: {
+            &quot;title&quot;: &quot;Abholhinweis&quot;,
+            &quot;entry&quot;: &quot;de-DE/manual.md&quot;,
+            &quot;chapters&quot;: [
+                {
+                    &quot;id&quot;: &quot;start&quot;,
+                    &quot;title&quot;: &quot;Erste Schritte&quot;,
+                    &quot;entry&quot;: &quot;de-DE/manual.md&quot;,
+                    &quot;anchor&quot;: &quot;erste-schritte&quot;
+                },
+                {
+                    &quot;id&quot;: &quot;settings&quot;,
+                    &quot;title&quot;: &quot;Einstellungen&quot;,
+                    &quot;entry&quot;: &quot;de-DE/chapters/settings.md&quot;,
+                    &quot;children&quot;: [
+                        {
+                            &quot;id&quot;: &quot;hide&quot;,
+                            &quot;title&quot;: &quot;Hinweis ausblenden&quot;,
+                            &quot;entry&quot;: &quot;de-DE/chapters/settings.md&quot;,
+                            &quot;anchor&quot;: &quot;hinweis-ausblenden&quot;
+                        },
+                        {
+                            &quot;id&quot;: &quot;troubleshooting&quot;,
+                            &quot;title&quot;: &quot;Fehlerbehebung&quot;,
+                            &quot;entry&quot;: &quot;de-DE/chapters/settings.md&quot;,
+                            &quot;anchor&quot;: &quot;fehlerbehebung&quot;
+                        }
+                    ]
+                }
+            ]
+        },
+        &quot;en-GB&quot;: {
+            &quot;title&quot;: &quot;Pickup notice&quot;,
+            &quot;entry&quot;: &quot;en-GB/manual.md&quot;,
+            &quot;chapters&quot;: [
+                {
+                    &quot;id&quot;: &quot;start&quot;,
+                    &quot;title&quot;: &quot;Getting started&quot;,
+                    &quot;entry&quot;: &quot;en-GB/manual.md&quot;,
+                    &quot;anchor&quot;: &quot;getting-started&quot;
+                },
+                {
+                    &quot;id&quot;: &quot;settings&quot;,
+                    &quot;title&quot;: &quot;Settings&quot;,
+                    &quot;entry&quot;: &quot;en-GB/chapters/settings.md&quot;,
+                    &quot;children&quot;: [
+                        {
+                            &quot;id&quot;: &quot;hide&quot;,
+                            &quot;title&quot;: &quot;Hide the notice&quot;,
+                            &quot;entry&quot;: &quot;en-GB/chapters/settings.md&quot;,
+                            &quot;anchor&quot;: &quot;hide-the-notice&quot;
+                        },
+                        {
+                            &quot;id&quot;: &quot;troubleshooting&quot;,
+                            &quot;title&quot;: &quot;Troubleshooting&quot;,
+                            &quot;entry&quot;: &quot;en-GB/chapters/settings.md&quot;,
+                            &quot;anchor&quot;: &quot;troubleshooting&quot;
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
+</code></pre></div></div></section><!--]--></div></div></div></main><footer><span>An independent project by <a href="https://uxcart.de/">Stefan Eik Christiansen</a> · MIT </span><span>This project is neither affiliated with nor endorsed by shopware AG. Shopware is a registered trademark of shopware AG.</span></footer></div></div>
+    
+    
+  </body>
+</html>
