@@ -1971,3 +1971,61 @@ Autoren müssen (MUST) den Zweck jedes Links durch den Linktext allein oder zusa
 **SPM-ACC-010**
 
 Autoren dürfen (MAY) Untertitel für gesprochene Inhalte und Textbeschreibungen visueller Informationen anbieten. Eingebettete Player können eine Tastatursteuerung bereitstellen. Die allgemeine Anforderung an wesentliche Anweisungen aus `SPM-FMT-023` gilt weiterhin.
+
+
+## 14. Sicherheit und Datenschutz
+
+### 14.1 Verarbeitung und Darstellung
+
+**SPM-SEC-001**
+
+Implementierungen müssen (MUST) Inhalte und Metadaten als nicht
+vertrauenswürdige Eingaben behandeln, Werte passend zum Ausgabekontext
+kodieren und potenziell unsicheres HTML vor der Darstellung bereinigen.
+Siehe `SPM-FMT-010` und `SPM-MAN-063`.
+
+**SPM-SEC-002**
+
+Implementierungen müssen (MUST) lokale Pfade vor dem Zugriff normalisieren,
+symbolische Verknüpfungen auflösen und die Verzeichnisgrenzen gemäß
+`SPM-DIR-019` prüfen.
+
+**SPM-SEC-003**
+
+Renderer müssen (MUST) SVG auf statische Bilder beschränken. Skripte,
+Eventhandler, externe Verweise, eingebettetes HTML und foreignObject-Elemente
+sind vor der Verwendung zu entfernen oder zurückzuweisen. Bei unklarer
+Sicherheit entfällt die Darstellung des Bildes.
+
+**SPM-SEC-004**
+
+Implementierungen müssen (MUST) unsichere Ressourcen und Links sperren,
+ohne interne Pfade, Stacktraces oder Zugangsdaten offenzulegen.
+Unbedenkliche Inhalte bleiben nach Möglichkeit zugänglich.
+
+**SPM-SEC-005**
+
+Builds sollten (SHOULD) nur die für die Darstellung benötigten Ressourcen
+öffentlich bereitstellen. Die Auslieferung der Quelldateien gemäß
+Abschnitt 6 erfordert keinen öffentlichen HTTP-Zugriff.
+
+### 14.2 Datenschutz
+
+**SPM-SEC-006**
+
+Das Öffnen und Verwenden der Anleitung darf (MUST NOT) keine automatische
+Verbindung zu externen Diensten auslösen. Benutzer können externe Links
+gemäß Abschnitt 8.5 weiterhin selbst aufrufen.
+Siehe `SPM-AST-003` und `SPM-NAV-027`.
+
+**SPM-SEC-007**
+
+Die Anleitung darf (MUST NOT) weder das Leseverhalten verfolgen noch
+Nutzungstelemetrie erfassen. Sprachpräferenzen gemäß Abschnitt 9.5
+bleiben zulässig.
+
+**SPM-SEC-008**
+
+Autoren dürfen (MUST NOT) in Texten, Beispielen und Medien keine echten
+Kundendaten, Zugangsdaten oder vertraulichen Produktivdaten verwenden.
+Verwende synthetische Daten oder Platzhalter. Siehe `SPM-ADM-018`.

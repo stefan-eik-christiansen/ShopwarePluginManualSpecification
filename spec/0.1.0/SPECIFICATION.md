@@ -1897,3 +1897,55 @@ Authors MUST make each link's purpose clear from its text alone or together with
 **SPM-ACC-010**
 
 Authors MAY provide captions for speech and text descriptions of visual information. Embedded players may offer keyboard controls. The general requirement for essential instructions in `SPM-FMT-023` still applies.
+
+
+## 14. Security and privacy
+
+### 14.1 Processing and display
+
+**SPM-SEC-001**
+
+Implementations MUST treat manual content and metadata as untrusted input,
+encode values for their output context and sanitize potentially unsafe HTML
+before display. See `SPM-FMT-010` and `SPM-MAN-063`.
+
+**SPM-SEC-002**
+
+Implementations MUST normalize and validate local paths before access,
+including resolving symbolic links within the limits of `SPM-DIR-019`.
+
+**SPM-SEC-003**
+
+Renderers MUST restrict SVG to static images. Reject or remove scripts,
+event handlers, external references and embedded HTML or foreignObject
+elements before use. If safe rendering is uncertain, omit the image.
+
+**SPM-SEC-004**
+
+Implementations MUST block unsafe resources and links without exposing
+internal paths, stack traces or credentials. Keep unaffected content
+available where possible.
+
+**SPM-SEC-005**
+
+Builds SHOULD publish only the resources needed to display the manual.
+Packaging the source under Section 6 does not require public HTTP access.
+
+### 14.2 Privacy
+
+**SPM-SEC-006**
+
+Opening or using the manual MUST NOT automatically contact external
+services. Users can still follow external links under Section 8.5.
+See `SPM-AST-003` and `SPM-NAV-027`.
+
+**SPM-SEC-007**
+
+The manual MUST NOT track reading behavior or collect usage telemetry.
+Language preferences under Section 9.5 remain permitted.
+
+**SPM-SEC-008**
+
+Authors MUST NOT include real customer data, credentials or confidential
+production information in text, examples or media. Use synthetic data
+or placeholders. See `SPM-ADM-018`.
