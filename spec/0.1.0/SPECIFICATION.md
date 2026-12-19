@@ -1623,3 +1623,132 @@ The manual SHOULD display the installed extension version from available install
 **SPM-ADM-026**
 
 A technical information area MAY also show the specification version, clearly labelled separately from the installed extension version.
+
+
+## 11. Navigation and discoverability
+
+### 11.1 Navigation model
+
+A manual can link documents, organize chapters and expose sections within each document. The same model works for a single Markdown file.
+
+**SPM-NAV-001**
+
+When the manifest defines chapters, the primary navigation MUST follow the hierarchy, order and titles of the localized chapter tree resolved under Section 9. Document headings retain their original wording in the content.
+
+**SPM-NAV-002**
+
+Selecting a chapter MUST open its entry document at the declared anchor or, if none is declared, at the beginning. Section 10.6 covers missing targets.
+
+**SPM-NAV-003**
+
+A document with manifest navigation MAY offer an additional local outline of headings without changing the primary chapter tree.
+
+### 11.2 Automatic table of contents
+
+**SPM-NAV-004**
+
+Without manifest chapters, a renderer SHOULD generate a table of contents for each document containing at least two headings at levels H2 and H3 combined.
+
+**SPM-NAV-005**
+
+A generated outline MUST omit H1, include H2 and H3 in document order and link to the fragments defined in Section 8.4. Nest each heading under the nearest preceding heading of a higher included level. Without a parent, place it at the top level.
+
+**SPM-NAV-006**
+
+A generated outline MAY include H4 through H6. All headings retain their anchors regardless of inclusion.
+
+### 11.3 Position and controls
+
+The right edge separates manual navigation from the Administration navigation on the left.
+
+**SPM-NAV-007**
+
+When present, the table of contents MUST appear on the right of the reading area or open from its right edge. On narrow screens it can overlay the document without reserving permanent space.
+
+**SPM-NAV-008**
+
+At every viewport size users MUST be able to collapse and reopen the entire table of contents without losing their reading position. The toggle remains reachable in both states and exposes its expanded state.
+
+**SPM-NAV-009**
+
+On wide screens the expanded outline SHOULD remain visible while reading and scroll independently when it exceeds the available height.
+
+### 11.4 Current location
+
+**SPM-NAV-010**
+
+Navigation SHOULD identify the current item visually and semantically, update it as the reader scrolls and expand its ancestors while the outline is open. Scrolling leaves a collapsed outline closed.
+
+**SPM-NAV-011**
+
+The outline MAY scroll the current item into view without moving keyboard focus or the document itself.
+
+**SPM-NAV-012**
+
+Navigation MAY use transitions.
+
+**SPM-NAV-013**
+
+Transitions SHOULD respect the user's reduced motion preference.
+
+### 11.5 Sequential navigation
+
+**SPM-NAV-014**
+
+Manuals with multiple chapters SHOULD offer previous and next actions at chapter boundaries with localized destination titles.
+
+**SPM-NAV-015**
+
+Sequential navigation MUST visit each parent before its children, completing each subtree before the next sibling. Follow the resolved navigation order even for collapsed branches. Omit the previous action at the start and the next action at the end.
+
+**SPM-NAV-016**
+
+Breadcrumbs MAY show the path from the manual title to the current chapter.
+
+### 11.6 Deep links and browser history
+
+**SPM-NAV-017**
+
+Standalone pages SHOULD support direct links to chapters and restore the addressed location on reload. Prefer the language-independent chapter ID when available. Otherwise identify the document and its fragment. URL syntax is implementation-specific.
+
+**SPM-NAV-018**
+
+Deep links MUST respect authentication and permissions and exclude credentials and session tokens from the URL.
+
+**SPM-NAV-019**
+
+Route-based views SHOULD record opening the manual and explicit chapter selections so Back and Forward restore earlier and later positions. Keep the return action from Section 10.4 independent of the number of chapters visited.
+
+**SPM-NAV-020**
+
+Scrolling alone MUST NOT create browser history entries.
+
+### 11.7 Optional full-text search
+
+**SPM-NAV-021**
+
+A manual MAY provide full-text search. The remaining requirements in this subsection apply only when this feature is available.
+
+**SPM-NAV-022**
+
+Search MUST be case-insensitive, stay within the current extension and cover document titles, chapter titles, headings and body text. Prioritize the selected language and include chapter fallbacks from Section 9.
+
+**SPM-NAV-023**
+
+Search SHOULD include manifest descriptions and keywords, table content and image alternative text.
+
+**SPM-NAV-024**
+
+Search MAY also cover code blocks and filenames.
+
+**SPM-NAV-025**
+
+Each result MUST identify the document or chapter by title and lead directly to the match. The interface must explicitly indicate when no results were found.
+
+**SPM-NAV-026**
+
+Results SHOULD highlight matching text.
+
+**SPM-NAV-027**
+
+Search MUST NOT automatically transmit queries to external services.

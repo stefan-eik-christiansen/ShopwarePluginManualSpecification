@@ -1692,3 +1692,132 @@ Die Anleitung sollte (SHOULD) die installierte Erweiterungsversion aus den verf�
 **SPM-ADM-026**
 
 Ein technischer Informationsbereich darf (MAY) zusätzlich die Spezifikationsversion mit einer von der installierten Erweiterungsversion eindeutig unterscheidbaren Beschriftung anzeigen.
+
+
+## 11. Navigation und Auffindbarkeit
+
+### 11.1 Navigationsmodell
+
+Eine Anleitung kann Dokumente verknüpfen, Kapitel gliedern und Abschnitte innerhalb eines Dokuments zugänglich machen. Dieses Modell funktioniert auch mit einer einzelnen Markdown-Datei.
+
+**SPM-NAV-001**
+
+Wenn das Manifest Kapitel definiert, muss (MUST) die Hauptnavigation Hierarchie, Reihenfolge und Titel des gemäß Abschnitt 9 aufgelösten Kapitelbaums übernehmen. Im Inhalt bleibt der Wortlaut der Dokumentüberschriften erhalten.
+
+**SPM-NAV-002**
+
+Die Kapitelauswahl muss (MUST) das Einstiegsdokument an der angegebenen Sprungmarke öffnen. Ohne Sprungmarke beginnt die Anzeige am Dokumentanfang. Für fehlende Ziele gilt Abschnitt 10.6.
+
+**SPM-NAV-003**
+
+Ein Dokument mit Manifestnavigation darf (MAY) eine zusätzliche lokale Gliederung aus Überschriften anbieten. Der primäre Kapitelbaum bleibt dabei erhalten.
+
+### 11.2 Automatisches Inhaltsverzeichnis
+
+**SPM-NAV-004**
+
+Ohne Manifestkapitel sollte (SHOULD) der Renderer für jedes Dokument mit insgesamt mindestens zwei Überschriften der Ebenen H2 und H3 ein Inhaltsverzeichnis erzeugen.
+
+**SPM-NAV-005**
+
+Eine automatisch erzeugte Gliederung muss (MUST) H1 auslassen, H2 und H3 in Dokumentreihenfolge aufnehmen und auf die Sprungmarken aus Abschnitt 8.4 verweisen. Jede Überschrift steht unter der letzten vorangehenden Überschrift einer höheren berücksichtigten Ebene. Ohne übergeordnete Überschrift steht sie auf der obersten Ebene.
+
+**SPM-NAV-006**
+
+Eine automatisch erzeugte Gliederung darf (MAY) H4 bis H6 aufnehmen. Alle Überschriften behalten unabhängig davon ihre Sprungmarken.
+
+### 11.3 Position und Bedienung
+
+Die Platzierung am rechten Rand trennt die Navigation der Anleitung von der links angeordneten Navigation der Administration.
+
+**SPM-NAV-007**
+
+Ein vorhandenes Inhaltsverzeichnis muss (MUST) rechts neben dem Lesebereich stehen oder sich von dessen rechtem Rand aus öffnen. Auf schmalen Bildschirmen kann es den Inhalt überlagern, ohne dauerhaft Platz zu beanspruchen.
+
+**SPM-NAV-008**
+
+Bei jeder Ansichtsgröße müssen (MUST) Benutzer das gesamte Inhaltsverzeichnis ein- und ausklappen können, ohne die Leseposition zu verlieren. Das Bedienelement bleibt in beiden Zuständen erreichbar und gibt den Aufklappzustand an.
+
+**SPM-NAV-009**
+
+Auf breiten Bildschirmen sollte (SHOULD) das ausgeklappte Verzeichnis beim Lesen sichtbar bleiben und bei Platzmangel unabhängig scrollbar sein.
+
+### 11.4 Aktuelle Position
+
+**SPM-NAV-010**
+
+Die Navigation sollte (SHOULD) den aktuellen Eintrag optisch und semantisch kennzeichnen, ihn beim Scrollen aktualisieren und seine übergeordneten Einträge bei geöffnetem Verzeichnis aufklappen. Ein eingeklapptes Verzeichnis bleibt beim Scrollen geschlossen.
+
+**SPM-NAV-011**
+
+Das Verzeichnis darf (MAY) den aktuellen Eintrag in seinen sichtbaren Bereich scrollen, ohne den Tastaturfokus oder das Dokument zu verschieben.
+
+**SPM-NAV-012**
+
+Die Navigation darf (MAY) animierte Übergänge verwenden.
+
+**SPM-NAV-013**
+
+Übergänge sollten (SHOULD) die Benutzereinstellung für reduzierte Bewegung berücksichtigen.
+
+### 11.5 Navigation zwischen Kapiteln
+
+**SPM-NAV-014**
+
+Anleitungen mit mehreren Kapiteln sollten (SHOULD) an den Kapitelgrenzen Aktionen für das vorherige und nächste Kapitel mit lokalisierten Zieltiteln anbieten.
+
+**SPM-NAV-015**
+
+Die sequenzielle Navigation muss (MUST) jedes übergeordnete Kapitel vor seinen Unterkapiteln besuchen und jeden Teilbaum vor dem nächsten gleichrangigen Kapitel abschließen. Auch eingeklappte Zweige folgen der aufgelösten Navigationsreihenfolge. Am Anfang entfällt die Zurück-Aktion zum vorherigen Kapitel, am Ende die Weiter-Aktion zum nächsten Kapitel.
+
+**SPM-NAV-016**
+
+Breadcrumbs dürfen (MAY) den Pfad vom Titel der Anleitung bis zum aktuellen Kapitel anzeigen.
+
+### 11.6 Deep Links und Browserverlauf
+
+**SPM-NAV-017**
+
+Eigenständige Seiten sollten (SHOULD) direkte Kapitelverweise unterstützen und das adressierte Ziel beim Neuladen wiederherstellen. Bevorzuge die sprachunabhängige Kapitel-ID, sofern vorhanden. Andernfalls verwende Dokument und Sprungmarke. Die URL-Syntax bestimmt die Implementierung.
+
+**SPM-NAV-018**
+
+Deep Links müssen (MUST) Authentifizierung und Berechtigungen beachten. Zugangsdaten und Sitzungstokens sind aus der URL auszuschließen.
+
+**SPM-NAV-019**
+
+Routenbasierte Ansichten sollten (SHOULD) das Öffnen der Anleitung und die ausdrückliche Kapitelauswahl im Verlauf erfassen, damit Zurück und Vorwärts die jeweiligen Positionen wiederherstellen. Die Rückkehr gemäß Abschnitt 10.4 bleibt unabhängig von der Anzahl besuchter Kapitel.
+
+**SPM-NAV-020**
+
+Allein durch Scrollen dürfen (MUST NOT) keine Einträge im Browserverlauf entstehen.
+
+### 11.7 Optionale Volltextsuche
+
+**SPM-NAV-021**
+
+Eine Anleitung darf (MAY) eine Volltextsuche anbieten. Die weiteren Anforderungen dieses Unterabschnitts gelten nur bei vorhandener Suchfunktion.
+
+**SPM-NAV-022**
+
+Die Suche muss (MUST) Groß- und Kleinschreibung ignorieren, auf die aktuelle Erweiterung beschränkt bleiben und Dokumenttitel, Kapiteltitel, Überschriften und Fließtext erfassen. Die gewählte Sprache hat Vorrang. Ersatzkapitel gemäß Abschnitt 9 sind einzubeziehen.
+
+**SPM-NAV-023**
+
+Die Suche sollte (SHOULD) Beschreibungen und Schlüsselwörter aus dem Manifest, Tabelleninhalte und Bildalternativtexte berücksichtigen.
+
+**SPM-NAV-024**
+
+Die Suche darf (MAY) zusätzlich Codeblöcke und Dateinamen erfassen.
+
+**SPM-NAV-025**
+
+Jeder Treffer muss (MUST) den Dokument- oder Kapiteltitel anzeigen und direkt zur Fundstelle führen. Die Oberfläche muss eine erfolglose Suche ausdrücklich kenntlich machen.
+
+**SPM-NAV-026**
+
+Suchergebnisse sollten (SHOULD) den gefundenen Text hervorheben.
+
+**SPM-NAV-027**
+
+Die Suche darf (MUST NOT) Suchbegriffe nicht automatisch an externe Dienste übertragen.
