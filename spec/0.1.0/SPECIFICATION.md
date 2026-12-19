@@ -1972,3 +1972,52 @@ they approach the visible area or the user requests them.
 
 Implementations SHOULD reuse processing results while the source content
 and all inputs affecting the result remain unchanged.
+
+
+## 16. Versioning
+
+### 16.1 Releases
+
+**SPM-VER-001**
+
+Specification releases MUST follow [Semantic Versioning 2.0.0](https://semver.org/).
+The public contract comprises the manifest format and normative requirements.
+Before 1.0.0, use patch increments for compatible corrections and minor
+increments for new features or structural changes, including breaking changes.
+
+**SPM-VER-002**
+
+The specification and its implementations MUST be versioned independently.
+The extension version does not determine the specification version.
+
+**SPM-VER-003**
+
+Once a version is released, its normative requirements and JSON Schema
+MUST remain unchanged and available at their versioned paths. This also
+applies to released drafts. Unreleased working drafts may still change.
+
+For example, the Git tag `v0.1.0` corresponds to `0.1.0` in the manifest
+and in the directory names `spec/0.1.0/` and `schema/0.1.0/`.
+
+### 16.2 Compatibility
+
+**SPM-VER-004**
+
+Validators MUST use the exact specification and schema version declared
+by `specificationVersion`. If unsupported, report that version as unsupported
+without substituting another version. See Sections 5 and 7.4.
+
+**SPM-VER-005**
+
+Implementations SHOULD continue to support earlier compatible versions.
+Support for future versions is optional.
+
+**SPM-VER-006**
+
+Tools MUST NOT automatically change the declared specification version.
+A migration requires an explicit decision by the maintainer.
+
+**SPM-VER-007**
+
+The distributed manual MUST describe the features and behavior of the
+extension version it accompanies. No separate manual version is required.

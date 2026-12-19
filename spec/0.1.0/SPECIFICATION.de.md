@@ -2056,3 +2056,58 @@ sie anfordern.
 Implementierungen sollten (SHOULD) Verarbeitungsergebnisse wiederverwenden,
 solange die Quellinhalte und alle weiteren für das Ergebnis relevanten
 Eingaben unverändert bleiben.
+
+
+## 16. Versionierung
+
+### 16.1 Veröffentlichungen
+
+**SPM-VER-001**
+
+Veröffentlichungen der Spezifikation müssen (MUST) [Semantic Versioning 2.0.0](https://semver.org/)
+folgen. Für die Kompatibilität sind das Manifestformat und die normativen
+Anforderungen maßgeblich. Vor 1.0.0 steigt bei kompatiblen Korrekturen die
+Patch-Version und bei neuen Funktionen oder strukturellen Änderungen die
+Minor-Version. Dies schließt inkompatible Änderungen ein.
+
+**SPM-VER-002**
+
+Die Spezifikation und ihre Implementierungen müssen (MUST) unabhängig
+voneinander versioniert werden. Die Erweiterungsversion bestimmt die
+Spezifikationsversion nicht.
+
+**SPM-VER-003**
+
+Nach der Veröffentlichung einer Version müssen (MUST) ihre normativen
+Anforderungen und ihr JSON-Schema unter den versionierten Pfaden unverändert
+verfügbar bleiben. Das gilt auch für veröffentlichte Entwürfe. Unveröffentlichte
+Arbeitsfassungen können weiterhin geändert werden.
+
+Der Git-Tag `v0.1.0` entspricht beispielsweise der Angabe `0.1.0` im Manifest
+und den Verzeichnisnamen `spec/0.1.0/` und `schema/0.1.0/`.
+
+### 16.2 Kompatibilität
+
+**SPM-VER-004**
+
+Validatoren müssen (MUST) exakt die unter `specificationVersion` angegebene
+Version der Spezifikation und des Schemas verwenden. Fehlt die Unterstützung
+für diese Version, ist dies zu melden, ohne eine andere Version einzusetzen.
+Siehe Abschnitte 5 und 7.4.
+
+**SPM-VER-005**
+
+Implementierungen sollten (SHOULD) frühere kompatible Versionen weiterhin
+unterstützen. Die Unterstützung zukünftiger Versionen ist optional.
+
+**SPM-VER-006**
+
+Werkzeuge dürfen (MUST NOT) die angegebene Spezifikationsversion nicht
+automatisch ändern. Eine Migration erfordert eine ausdrückliche Entscheidung
+der für die Pflege verantwortlichen Person.
+
+**SPM-VER-007**
+
+Die ausgelieferte Anleitung muss (MUST) die Funktionen und das Verhalten
+der zugehörigen Erweiterungsversion beschreiben. Eine eigene Versionsnummer
+für die Anleitung ist nicht erforderlich.
