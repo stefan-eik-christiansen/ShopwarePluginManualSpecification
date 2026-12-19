@@ -213,7 +213,7 @@ Und jeder Benutzer verdient es, sie zu finden.
 
 ---
 
-[Projektübersicht](README.de.md) · [Spezifikation](spec/0.1.0/SPECIFICATION.de.md) · [Mitwirken](CONTRIBUTING.de.md)
+[Projektübersicht](README.de.md) · [Spezifikation](spec/0.1.0/SPECIFICATION.de.md) · [Mitwirken](README.de.md#mitwirken)
 
 Eine unabhängige Initiative von [Stefan Eik Christiansen](https://uxcart.de/).
 

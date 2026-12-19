@@ -94,8 +94,7 @@ Adoption is entirely voluntary.
 | [JSON Schema](schema/0.1.0/manual.schema.json) | Machine-readable manifest validation |
 | [Examples](examples/) | Example implementations |
 | [Roadmap](ROADMAP.md) | Planned development |
-| [Contributing](CONTRIBUTING.md) | How to participate |
-| [Governance](GOVERNANCE.md) | Project governance and decision-making |
+| [Contributing](#contributing) | How to participate |
 | [Changelog](CHANGELOG.md) | Specification history |
 
 

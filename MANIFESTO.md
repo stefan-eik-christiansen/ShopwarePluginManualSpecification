@@ -196,7 +196,7 @@ And every user deserves to find it.
 
 ---
 
-[Project overview](README.md) · [Specification](spec/0.1.0/SPECIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Project overview](README.md) · [Specification](spec/0.1.0/SPECIFICATION.md) · [Contributing](README.md#contributing)
 
 An independent initiative by [Stefan Eik Christiansen](https://uxcart.de/).
 

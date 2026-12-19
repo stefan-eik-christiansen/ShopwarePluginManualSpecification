@@ -96,8 +96,7 @@ Die Anwendung des Standards ist vollständig freiwillig.
 | [JSON-Schema](schema/0.1.0/manual.schema.json) | Maschinenlesbare Validierung des Manifests |
 | [Beispiele](examples/) | Beispielimplementierungen |
 | [Roadmap](ROADMAP.de.md) | Geplante Weiterentwicklung |
-| [Mitwirken](CONTRIBUTING.de.md) | Möglichkeiten zur Beteiligung |
-| [Governance](GOVERNANCE.de.md) | Projektorganisation und Entscheidungsprozesse |
+| [Mitwirken](#mitwirken) | Möglichkeiten zur Beteiligung |
 | [Changelog](CHANGELOG.de.md) | Änderungshistorie der Spezifikation |
 
 
