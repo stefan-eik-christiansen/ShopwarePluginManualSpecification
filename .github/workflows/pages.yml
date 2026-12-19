@@ -1,0 +1,73 @@
+name: Publish documentation
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    build:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
+
+            - name: Validate specification and examples
+              run: npm test
+
+            - name: Build website
+              run: npm run docs:build
+
+            - name: Include published schemas and verify website
+              run: |
+                  dist=website/.vitepress/dist
+                  for schema in schema/*/manual.schema.json; do
+                      install -D -m 644 "$schema" "$dist/$schema"
+                  done
+                  test -s "$dist/schema/0.1.0/manual.schema.json"
+                  for locale in "" "de/"; do
+                      for page in index manifesto specification examples roadmap changelog contributing; do
+                          test -s "$dist/${locale}${page}.html"
+                      done
+                      test -s "$dist/${locale}search.json"
+                  done
+
+            - name: Upload website
+              uses: actions/upload-pages-artifact@v5
+              with:
+                  path: website/.vitepress/dist
+
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Publish to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v5
