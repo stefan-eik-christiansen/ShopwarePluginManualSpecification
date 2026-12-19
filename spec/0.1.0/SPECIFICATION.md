@@ -1220,3 +1220,136 @@ chapters, anchors, administration integration and external links.
 ```
 
 The examples in this section are informative.
+
+
+## 8. Documentation format
+
+### 8.1 Source files
+
+Manuals use [GitHub Flavored Markdown (GFM) 0.29-gfm](https://github.github.com/gfm/). This profile defines the rendering of raw HTML, the support levels for individual features and the navigation behavior of the Administration. These rules take precedence over GFM where they differ.
+
+**SPM-FMT-001**
+
+Every manual document MUST use the lowercase filename extension `.md`, including entry documents and chapters.
+
+**SPM-FMT-002**
+
+Authors MUST encode documents as UTF-8 without a byte order mark.
+
+**SPM-FMT-003**
+
+Authors SHOULD use LF line endings and end each file with a newline.
+
+**SPM-FMT-004**
+
+Renderers MUST accept both LF and CRLF line endings.
+
+**SPM-FMT-005**
+
+Renderers MUST interpret documents according to GFM with the exceptions and additions in this section.
+
+This profile sets no line length limit and defines no YAML front matter. The manifest supplies metadata.
+
+### 8.2 Structure and formatting
+
+**SPM-FMT-006**
+
+Each document SHOULD contain exactly one level-one heading and use subsequent heading levels in logical order without skipping levels when descending.
+
+**SPM-FMT-007**
+
+Renderers MUST support heading levels 1–6, paragraphs, emphasis, strong emphasis, strikethrough, ordered and unordered lists including nesting, block quotes, thematic breaks, escapes, Unicode text, code spans, indented and fenced code blocks, links, images and GFM tables.
+
+**SPM-FMT-008**
+
+Renderers SHOULD show GFM task lists with their checked or unchecked state.
+
+**SPM-FMT-009**
+
+Renderers MAY recognize bare URLs using the GFM extended autolink rules. All generated links follow Section 8.5.
+
+### 8.3 Raw HTML and code
+
+**SPM-FMT-010**
+
+Renderers MUST NOT activate raw HTML from Markdown, execute embedded scripts, evaluate template expressions, apply author-supplied styles or instantiate embedded frames. This includes inline handlers and Twig or Vue expressions.
+
+**SPM-FMT-011**
+
+Renderers MUST display code examples as literal text, including HTML examples and blocks with unknown language identifiers.
+
+**SPM-FMT-012**
+
+Renderers SHOULD provide syntax highlighting for recognized code block languages.
+
+**SPM-FMT-013**
+
+Renderers MAY provide a control for copying the original code.
+
+### 8.4 Automatic heading anchors
+
+**SPM-FMT-014**
+
+Renderers MUST generate a unique logical fragment for each heading in document order, following the [GitHub section link convention](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links). The rules below define the behavior for this version.
+
+1. Extract the heading text, preserving link labels and inline code content. Remove formatting delimiters and trim outer whitespace.
+2. Convert to lowercase without transliteration. Retain Unicode letters, combining marks, numbers, underscores and hyphens. Remove other punctuation, symbols and whitespace except ordinary spaces.
+3. Replace each ordinary space with one hyphen. Preserve consecutive hyphens. For an empty result use `section` as a fallback in this profile.
+4. If the result is in use, append `-1`, `-2` and so on to the original result until the first unused fragment is found. Reset the set of used fragments for each document.
+
+**SPM-FMT-015**
+
+Manifest anchors and document fragments MUST resolve to the same logical targets. A renderer may namespace physical DOM IDs to isolate manuals in the Administration.
+
+This version defines no explicit heading attribute syntax such as `{#id}`. The following headings occur in the same document.
+
+| Heading | Fragment |
+| --- | --- |
+| Größe & Maße | `größe--maße` |
+| Einführung | `einführung` |
+| API_v2 | `api_v2` |
+| Setup | `setup` |
+| Setup-1 | `setup-1` |
+| Setup | `setup-2` |
+
+### 8.5 Links and navigation
+
+**SPM-FMT-016**
+
+Consumers MUST open local Markdown links and fragments within the manual, using Section 6 for paths and Section 8.4 for targets. A fragment alone refers to the current document. A path with a fragment opens the target document before navigating to the heading.
+
+**SPM-FMT-017**
+
+External web links MUST use absolute HTTPS URLs and open on user activation in a separate browsing context with `target="_blank"` and `rel="noopener noreferrer"` or equivalent isolation and referrer protection.
+
+**SPM-FMT-018**
+
+Consumers MAY pass a user-activated `mailto:` link to the configured email application.
+
+**SPM-FMT-019**
+
+Consumers MUST NOT activate other external link schemes or network-path references such as `//example.org`. This excludes HTTP, JavaScript, data and file URLs.
+
+These rules concern links in Markdown. Manifest entry paths never contain fragments. For example, a Markdown link may use `setup.md#api`, while a chapter declares `entry` and `anchor` separately.
+
+### 8.6 Alerts and optional features
+
+**SPM-FMT-020**
+
+Renderers SHOULD recognize GitHub alerts in block quotes with the markers `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` and `[!CAUTION]` on the first line and localize their displayed labels.
+
+**SPM-FMT-021**
+
+Renderers without alert support MUST preserve the message as a readable block quote.
+
+**SPM-FMT-022**
+
+Renderers MAY support footnotes, mathematical notation, Mermaid diagrams, generated tables of contents and image enlargement, subject to the same security and privacy requirements.
+
+**SPM-FMT-023**
+
+Essential instructions MUST remain understandable when optional features are unavailable.
+
+**SPM-FMT-024**
+
+Authors SHOULD provide essential information in text and supply meaningful alternative text for informative images.

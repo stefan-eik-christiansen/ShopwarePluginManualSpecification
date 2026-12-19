@@ -87,3 +87,13 @@ for (const [name, fields] of Object.entries({
 })) {
     check(name, manual({ chapters: [{ ...chapter, ...fields }] }), false);
 }
+
+for (const entry of ['manual.MD', 'manual.markdown', 'manual', 'manual.html', 'manual.md.txt']) {
+    check('invalid document extension: ' + entry, manual({ entry }), false);
+}
+check('invalid chapter extension', manual({
+    chapters: [{ ...chapter, entry: 'de-DE/start.html' }],
+}), false);
+check('relative chapter link in manifest', manual({
+    chapters: [{ ...chapter, entry: 'de-DE/chapters/start.md', anchor: 'größe--maße' }],
+}), true);

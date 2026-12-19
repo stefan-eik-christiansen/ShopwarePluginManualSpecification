@@ -1289,3 +1289,136 @@ Administration und externe Links.
 ```
 
 Die Beispiele in diesem Abschnitt sind informativ.
+
+
+## 8. Dokumentationsformat
+
+### 8.1 Quelldateien
+
+Anleitungen verwenden [GitHub Flavored Markdown (GFM) 0.29-gfm](https://github.github.com/gfm/). Dieses Profil regelt die Darstellung von HTML-Quelltext, die Unterstützung einzelner Funktionen und das Navigationsverhalten der Administration. Bei Abweichungen haben diese Regeln Vorrang vor GFM.
+
+**SPM-FMT-001**
+
+Alle Dokumente der Anleitung einschließlich Einstiegsdokumenten und Kapiteln müssen (MUST) die kleingeschriebene Dateiendung `.md` tragen.
+
+**SPM-FMT-002**
+
+Autoren müssen (MUST) Dokumente als UTF-8 ohne Byte Order Mark speichern.
+
+**SPM-FMT-003**
+
+Autoren sollten (SHOULD) LF als Zeilenende verwenden und jede Datei mit einem Zeilenumbruch abschließen.
+
+**SPM-FMT-004**
+
+Renderer müssen (MUST) sowohl LF als auch CRLF als Zeilenende unterstützen.
+
+**SPM-FMT-005**
+
+Renderer müssen (MUST) Dokumente gemäß GFM mit den in diesem Abschnitt beschriebenen Ausnahmen und Ergänzungen interpretieren.
+
+Das Profil legt keine maximale Zeilenlänge fest und definiert kein YAML Front Matter. Die Metadaten stammen aus dem Manifest.
+
+### 8.2 Struktur und Formatierung
+
+**SPM-FMT-006**
+
+Jedes Dokument sollte (SHOULD) genau eine Überschrift erster Ebene enthalten und beim Abstieg in der Hierarchie keine Ebene überspringen.
+
+**SPM-FMT-007**
+
+Renderer müssen (MUST) Überschriften der Ebenen 1–6, Absätze, Kursiv- und Fettschrift, Durchstreichungen, geordnete und ungeordnete Listen samt Verschachtelung, Blockzitate, Trennlinien, Escape-Sequenzen, Unicode-Text, Inline-Code, eingerückte und eingezäunte Codeblöcke, Links, Bilder und GFM-Tabellen unterstützen.
+
+**SPM-FMT-008**
+
+Renderer sollten (SHOULD) GFM-Aufgabenlisten mit dem jeweiligen Erledigungsstatus darstellen.
+
+**SPM-FMT-009**
+
+Renderer dürfen (MAY) ausgeschriebene URLs gemäß der erweiterten GFM-Linkerkennung automatisch verlinken. Für alle erzeugten Links gilt Abschnitt 8.5.
+
+### 8.3 HTML-Quelltext und Code
+
+**SPM-FMT-010**
+
+Renderer dürfen (MUST NOT) weder HTML-Quelltext aus Markdown aktivieren noch eingebettete Skripte ausführen, Template-Ausdrücke auswerten, mitgelieferte Styles anwenden oder eingebettete Frames erzeugen. Das schließt Inline-Eventhandler sowie Twig- und Vue-Ausdrücke ein.
+
+**SPM-FMT-011**
+
+Renderer müssen (MUST) Codebeispiele einschließlich HTML und Blöcken mit unbekannter Sprachkennung als wörtlichen Text anzeigen.
+
+**SPM-FMT-012**
+
+Renderer sollten (SHOULD) die Syntax erkannter Programmiersprachen in Codeblöcken hervorheben.
+
+**SPM-FMT-013**
+
+Renderer dürfen (MAY) eine Schaltfläche zum Kopieren des ursprünglichen Codes anbieten.
+
+### 8.4 Automatische Sprungmarken
+
+**SPM-FMT-014**
+
+Renderer müssen (MUST) in Dokumentreihenfolge für jede Überschrift eine eindeutige logische Fragmentkennung nach der [GitHub-Konvention für Abschnittslinks](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links) erzeugen. Für diese Version gelten die folgenden Regeln.
+
+1. Extrahiere den Überschriftentext einschließlich Linktext und Inline-Code. Entferne Formatierungszeichen und äußeren Leerraum.
+2. Wandle den Text ohne Transliteration in Kleinbuchstaben um. Behalte Unicode-Buchstaben, kombinierende Zeichen, Zahlen, Unterstriche und Bindestriche bei. Entferne sonstige Satzzeichen, Symbole und Leerraum außer gewöhnlichen Leerzeichen.
+3. Ersetze jedes gewöhnliche Leerzeichen durch einen Bindestrich. Behalte aufeinanderfolgende Bindestriche bei. Für ein leeres Ergebnis verwendet dieses Profil ersatzweise `section`.
+4. Ist das Ergebnis bereits vergeben, hänge an das ursprüngliche Ergebnis nacheinander `-1`, `-2` usw. an, bis die erste freie Kennung gefunden ist. Beginne für jedes Dokument mit einer leeren Menge vergebener Kennungen.
+
+**SPM-FMT-015**
+
+Sprungmarken im Manifest und Dokumentfragmente müssen (MUST) dieselben logischen Ziele auflösen. Ein Renderer kann DOM-IDs mit einem Präfix versehen, um Anleitungen innerhalb der Administration voneinander zu trennen.
+
+Diese Version definiert keine expliziten Überschriftenattribute wie `{#id}`. Die folgenden Überschriften stehen im selben Dokument.
+
+| Überschrift | Fragment |
+| --- | --- |
+| Größe & Maße | `größe--maße` |
+| Einführung | `einführung` |
+| API_v2 | `api_v2` |
+| Setup | `setup` |
+| Setup-1 | `setup-1` |
+| Setup | `setup-2` |
+
+### 8.5 Links und Navigation
+
+**SPM-FMT-016**
+
+Consumer müssen (MUST) lokale Markdown-Links und Fragmente innerhalb der Anleitung öffnen. Für Pfade gilt Abschnitt 6, für Sprungziele Abschnitt 8.4. Ein einzelnes Fragment verweist auf das aktuelle Dokument. Bei einem Pfad mit Fragment öffnet der Consumer zuerst das Zieldokument und navigiert dann zur Überschrift.
+
+**SPM-FMT-017**
+
+Externe Weblinks müssen (MUST) absolute HTTPS-URLs verwenden und bei Betätigung in einem eigenen Browserkontext mit `target="_blank"` und `rel="noopener noreferrer"` oder gleichwertiger Isolation und gleichwertigem Referrer-Schutz öffnen.
+
+**SPM-FMT-018**
+
+Consumer dürfen (MAY) einen vom Benutzer betätigten `mailto:`-Link an die konfigurierte E-Mail-Anwendung übergeben.
+
+**SPM-FMT-019**
+
+Consumer dürfen (MUST NOT) weder andere externe Linkschemata noch netzwerkrelative Verweise wie `//example.org` aktivieren. Damit sind HTTP-, JavaScript-, Data- und File-URLs ausgeschlossen.
+
+Diese Regeln betreffen Links in Markdown. Einstiegspfade im Manifest enthalten keine Fragmente. So kann ein Markdown-Link `setup.md#api` verwenden, während ein Kapitel `entry` und `anchor` getrennt angibt.
+
+### 8.6 Hinweise und optionale Funktionen
+
+**SPM-FMT-020**
+
+Renderer sollten (SHOULD) GitHub-Hinweise in Blockzitaten anhand der Kennungen `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` und `[!CAUTION]` in der ersten Zeile erkennen und ihre sichtbaren Bezeichnungen lokalisieren.
+
+**SPM-FMT-021**
+
+Renderer ohne spezielle Unterstützung für Hinweise müssen (MUST) die Nachricht als lesbares Blockzitat erhalten.
+
+**SPM-FMT-022**
+
+Renderer dürfen (MAY) unter denselben Sicherheits- und Datenschutzanforderungen Fußnoten, mathematische Formeln, Mermaid-Diagramme, automatisch erzeugte Inhaltsverzeichnisse und Bildvergrößerungen unterstützen.
+
+**SPM-FMT-023**
+
+Wesentliche Anweisungen müssen (MUST) auch ohne optionale Funktionen verständlich bleiben.
+
+**SPM-FMT-024**
+
+Autoren sollten (SHOULD) wesentliche Informationen in Textform bereitstellen und informative Bilder mit aussagekräftigen Alternativtexten versehen.

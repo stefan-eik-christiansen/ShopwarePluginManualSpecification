@@ -55,6 +55,9 @@
             "allOf": [
                 {
                     "$ref": "#/$defs/text"
+                },
+                {
+                    "pattern": "\\.md$"
                 }
             ]
         },
