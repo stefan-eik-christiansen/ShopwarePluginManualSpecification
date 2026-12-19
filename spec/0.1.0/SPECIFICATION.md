@@ -447,13 +447,13 @@ within the documentation root.
 
 **SPM-DIR-014**
 
-Assets shared across multiple locales SHOULD be located within:
+Assets shared across multiple locales MUST be located within:
 
 `docs/assets/`
 
 **SPM-DIR-015**
 
-Locale-specific assets SHOULD be located within:
+Locale-specific assets MAY also be located within:
 
 `docs/{locale}/assets/`
 
@@ -636,7 +636,7 @@ directories when correctly described by the manifest.
 | `docs/manual.json` | Manifest |
 | `docs/german/index.md` | German entry document |
 | `docs/english/index.md` | English entry document |
-| `docs/images/example.webp` | Shared image |
+| `docs/assets/images/example.webp` | Shared image |
 
 The alternative layout remains subject to all applicable mandatory
 requirements of this specification.
@@ -1752,3 +1752,83 @@ Results SHOULD highlight matching text.
 **SPM-NAV-027**
 
 Search MUST NOT automatically transmit queries to external services.
+
+
+## 12. Assets
+
+### 12.1 Storage and references
+
+**SPM-AST-001**
+
+Authors MUST place source assets in `docs/assets/` or, for assets specific
+to one locale, in `docs/{locale}/assets/`. Both locations allow nested
+directories. Section 6.7 covers generated copies.
+
+**SPM-AST-002**
+
+Documents MUST reference local media by relative paths as defined in
+Section 6.5. The path explicitly selects the asset. Document language
+fallbacks do not trigger a separate search for translated assets.
+
+**SPM-AST-003**
+
+Renderers MUST NOT embed remote resources or load them automatically.
+External links remain subject to Section 8.5.
+
+### 12.2 Images
+
+**SPM-AST-004**
+
+Authors MUST use standard Markdown image syntax for embedded images.
+
+**SPM-AST-005**
+
+Informative images MUST include alternative text conveying their purpose
+or the information needed to follow the instructions.
+
+**SPM-AST-006**
+
+Authors MAY supply an image title in addition to the alternative text.
+
+**SPM-AST-007**
+
+Renderers MUST support WebP, PNG and JPEG images.
+
+**SPM-AST-008**
+
+Renderers SHOULD support SVG and AVIF images.
+
+### 12.3 Video and display
+
+**SPM-AST-009**
+
+Authors MAY link to local videos using ordinary Markdown links.
+An inline player is optional.
+
+**SPM-AST-010**
+
+Video playback MUST NOT start automatically.
+
+**SPM-AST-011**
+
+Images and embedded videos MUST adapt to the available content width
+without exceeding it or changing their original aspect ratio.
+
+### 12.4 Build process
+
+**SPM-AST-012**
+
+Build tools MUST NOT modify source assets in place. Any transformations
+apply to separate output files.
+
+### 12.5 Examples
+
+The following references are relative to `docs/en-GB/manual.md`.
+
+```markdown
+![Location settings](assets/configuration.webp "Configure the radius")
+
+![How location detection works](../assets/illustration.svg)
+
+[Watch the demonstration](../assets/demonstration.mp4)
+```

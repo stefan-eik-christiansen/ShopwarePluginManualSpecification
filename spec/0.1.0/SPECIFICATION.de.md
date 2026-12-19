@@ -472,14 +472,14 @@ des Dokumentationsverzeichnisses liegen.
 
 **SPM-DIR-014**
 
-Sprachübergreifend verwendete Assets sollten (SHOULD) innerhalb
+Sprachübergreifend verwendete Assets müssen (MUST) innerhalb
 des folgenden Verzeichnisses liegen:
 
 `docs/assets/`
 
 **SPM-DIR-015**
 
-Sprachspezifische Assets sollten (SHOULD) innerhalb des folgenden
+Sprachspezifische Assets dürfen (MAY) auch innerhalb des folgenden
 Verzeichnisses liegen:
 
 `docs/{locale}/assets/`
@@ -674,7 +674,7 @@ beschrieben werden.
 | `docs/manual.json` | Manifest |
 | `docs/german/index.md` | Deutsches Einstiegsdokument |
 | `docs/english/index.md` | Englisches Einstiegsdokument |
-| `docs/images/example.webp` | Gemeinsam genutztes Bild |
+| `docs/assets/images/example.webp` | Gemeinsam genutztes Bild |
 
 Die alternative Struktur unterliegt weiterhin sämtlichen
 anwendbaren verbindlichen Anforderungen dieser Spezifikation.
@@ -1821,3 +1821,88 @@ Suchergebnisse sollten (SHOULD) den gefundenen Text hervorheben.
 **SPM-NAV-027**
 
 Die Suche darf (MUST NOT) Suchbegriffe nicht automatisch an externe Dienste übertragen.
+
+
+## 12. Assets
+
+### 12.1 Ablage und Referenzierung
+
+**SPM-AST-001**
+
+Autoren müssen (MUST) Quell-Assets unter `docs/assets/` oder bei
+sprachspezifischen Assets unter `docs/{locale}/assets/` ablegen.
+Beide Verzeichnisse erlauben Unterverzeichnisse. Für generierte
+Kopien gilt Abschnitt 6.7.
+
+**SPM-AST-002**
+
+Dokumente müssen (MUST) lokale Medien über relative Pfade gemäß
+Abschnitt 6.5 referenzieren. Der Pfad legt das Asset eindeutig fest.
+Ein Sprachfallback für Dokumente löst keine zusätzliche Suche nach
+übersetzten Assets aus.
+
+**SPM-AST-003**
+
+Renderer dürfen (MUST NOT) externe Ressourcen weder einbetten noch
+automatisch laden. Für externe Links gilt weiterhin Abschnitt 8.5.
+
+### 12.2 Bilder
+
+**SPM-AST-004**
+
+Autoren müssen (MUST) für eingebettete Bilder die reguläre
+Markdown-Bildsyntax verwenden.
+
+**SPM-AST-005**
+
+Informative Bilder müssen (MUST) einen Alternativtext enthalten,
+der ihren Zweck oder die zum Verständnis der Anleitung erforderlichen
+Informationen vermittelt.
+
+**SPM-AST-006**
+
+Autoren dürfen (MAY) ergänzend zum Alternativtext einen Bildtitel angeben.
+
+**SPM-AST-007**
+
+Renderer müssen (MUST) Bilder in den Formaten WebP, PNG und JPEG unterstützen.
+
+**SPM-AST-008**
+
+Renderer sollten (SHOULD) Bilder in den Formaten SVG und AVIF unterstützen.
+
+### 12.3 Videos und Darstellung
+
+**SPM-AST-009**
+
+Autoren dürfen (MAY) lokale Videos über reguläre Markdown-Links
+verknüpfen. Ein eingebetteter Videoplayer ist optional.
+
+**SPM-AST-010**
+
+Die Videowiedergabe darf (MUST NOT) nicht automatisch starten.
+
+**SPM-AST-011**
+
+Bilder und eingebettete Videos müssen (MUST) sich an die verfügbare
+Inhaltsbreite anpassen, ohne diese zu überschreiten oder ihr
+ursprüngliches Seitenverhältnis zu verändern.
+
+### 12.4 Build-Prozess
+
+**SPM-AST-012**
+
+Build-Werkzeuge dürfen (MUST NOT) die ursprünglichen Asset-Dateien
+nicht verändern. Transformationen erfolgen in separaten Ausgabedateien.
+
+### 12.5 Beispiele
+
+Die folgenden Pfade beziehen sich auf `docs/de-DE/manual.md`.
+
+```markdown
+![Standortkonfiguration](assets/configuration.webp "Radius konfigurieren")
+
+![Funktionsweise der Standortermittlung](../assets/illustration.svg)
+
+[Demonstration ansehen](../assets/demonstration.mp4)
+```
