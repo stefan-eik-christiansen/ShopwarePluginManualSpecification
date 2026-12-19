@@ -1496,3 +1496,130 @@ With German as the default and English first in the fallback list, a request for
     }
 }
 ```
+
+
+## 10. Administration integration
+
+### 10.1 Access and scope
+
+**SPM-ADM-001**
+
+An installed and active extension MUST provide at least one persistent entry point to its complete manual within the Administration. Users must be able to return to it after initial setup.
+
+**SPM-ADM-002**
+
+The extension MUST provide this access without requiring a separately installed manual viewer. A central shortcut alone is insufficient if it depends on an additional extension.
+
+**SPM-ADM-003**
+
+Existing extension settings pages, including standard configuration views, and extension modules SHOULD each offer direct access to the manual.
+
+**SPM-ADM-004**
+
+Extensions MAY link directly to relevant chapters from editing contexts such as CMS element and block settings.
+
+This section applies while the extension is installed and active. Access in other lifecycle states is outside the scope of this version.
+
+### 10.2 Presentation
+
+**SPM-ADM-005**
+
+An extension MAY present its manual on a standalone page, in a tab, in a modal dialog or in a sidebar. Each form qualifies equally when it provides access to the full manual and meets the applicable requirements.
+
+**SPM-ADM-006**
+
+Vendors MAY choose their own visual design and components. This specification requires no particular component library.
+
+The reference implementation uses a standalone page (variant A) as its design target. For example, an extension settings page can offer a manual button and the manual page can offer a localized return action.
+
+### 10.3 Labels and placement
+
+**SPM-ADM-007**
+
+The primary entry point MUST use the Administration interface language independently of the manual language. Its action label is `Manual` in English and `Anleitung` in German. Other languages use a corresponding translation. In a shared list, the extension name may provide additional context.
+
+**SPM-ADM-008**
+
+The primary action SHOULD combine visible text with an open-book icon.
+
+**SPM-ADM-009**
+
+An icon-only control MUST expose the localized action label as its accessible name.
+
+**SPM-ADM-010**
+
+A vendor logo SHOULD NOT be the sole visual cue for accessing a manual.
+
+**SPM-ADM-011**
+
+Implementations MUST NOT use the Shopware logo to signal conformance with this independent specification.
+
+**SPM-ADM-012**
+
+On pages with an action area, the manual action SHOULD appear there before the save action, if present, with secondary visual emphasis.
+
+### 10.4 Editing state and return navigation
+
+**SPM-ADM-013**
+
+Opening, reading or closing the manual MUST NOT automatically save, discard or modify extension settings or other edits.
+
+**SPM-ADM-014**
+
+The integration SHOULD retain the editing state, including unsaved field values and the active tab.
+
+**SPM-ADM-015**
+
+If navigation would lose unsaved changes, the integration MUST provide a safe alternative or obtain explicit confirmation before discarding them. Cancelling leaves the editor and its values intact.
+
+**SPM-ADM-016**
+
+Users MUST be able to return to the originating view or close the embedded manual. For direct page visits without a known origin, provide a return action to an accessible extension or Administration view.
+
+**SPM-ADM-017**
+
+On return, the integration SHOULD restore the previous scroll position and keyboard focus to the invoking control when it is still available.
+
+### 10.5 Permissions
+
+**SPM-ADM-018**
+
+The integration MUST respect access controls and keep restricted data, credentials and privileged runtime information out of the manual.
+
+**SPM-ADM-019**
+
+Reading a manual MUST NOT require additional write permissions or automatically grant permissions.
+
+**SPM-ADM-020**
+
+An extension MAY define a dedicated read permission. If the settings page requires write access, provide another entry point for users with manual read access only.
+
+### 10.6 Failure handling
+
+**SPM-ADM-021**
+
+The integration MUST isolate manual failures from the editor, extension and other modules. If a manual cannot be displayed, show a localized explanation and a working way back without exposing internal diagnostics.
+
+**SPM-ADM-022**
+
+Consumers MUST apply Section 9 to missing translations. If no chapter is available, offer the overview. If an anchor is missing, show the document from the beginning with a notice. Preserve alternative text for unavailable images. External outages leave the local manual usable.
+
+### 10.7 Routes and central entry points
+
+**SPM-ADM-023**
+
+A named manual route SHOULD end in `.manual`, for example `sec.ip2location.manual`. Section 7.8 governs its optional declaration in the manifest.
+
+**SPM-ADM-024**
+
+A central extension management view MAY offer an additional action that opens the active extension's own manual. This version specifies no separate consumer or global keyboard shortcut.
+
+### 10.8 Version information
+
+**SPM-ADM-025**
+
+The manual SHOULD display the installed extension version from available installation metadata, for example beside the title or in the footer.
+
+**SPM-ADM-026**
+
+A technical information area MAY also show the specification version, clearly labelled separately from the installed extension version.

@@ -1565,3 +1565,130 @@ Bei deutscher Standardfassung und Englisch an erster Stelle der Fallback-Liste �
     }
 }
 ```
+
+
+## 10. Integration in die Administration
+
+### 10.1 Zugang und Geltungsbereich
+
+**SPM-ADM-001**
+
+Eine installierte und aktive Erweiterung muss (MUST) mindestens einen dauerhaft erreichbaren Einstiegspunkt zur vollständigen Anleitung innerhalb der Administration bereitstellen. Dieser Zugang muss auch nach der Ersteinrichtung erhalten bleiben.
+
+**SPM-ADM-002**
+
+Die Erweiterung muss (MUST) diesen Zugang ohne separat zu installierenden Anleitungsbetrachter bereitstellen. Ein zentraler Verweis allein reicht nicht aus, wenn er eine zusätzliche Erweiterung voraussetzt.
+
+**SPM-ADM-003**
+
+Vorhandene Einstellungsseiten einschließlich der Standardkonfiguration sowie eigene Administrationsmodule sollten (SHOULD) jeweils direkten Zugang zur Anleitung bieten.
+
+**SPM-ADM-004**
+
+Erweiterungen dürfen (MAY) aus Bearbeitungsansichten wie den Einstellungen von CMS-Elementen und -Blöcken direkt auf passende Kapitel verweisen.
+
+Dieser Abschnitt gilt für installierte und aktive Erweiterungen. Der Zugriff in anderen Phasen des Lebenszyklus liegt außerhalb des Geltungsbereichs dieser Version.
+
+### 10.2 Darstellung
+
+**SPM-ADM-005**
+
+Eine Erweiterung darf (MAY) die Anleitung auf einer eigenständigen Seite, in einem Tab, in einem Modaldialog oder in einer Seitenleiste darstellen. Alle Varianten sind gleichwertig, sofern sie die vollständige Anleitung zugänglich machen und die anwendbaren Anforderungen erfüllen.
+
+**SPM-ADM-006**
+
+Hersteller dürfen (MAY) Gestaltung und Komponenten selbst wählen. Die Spezifikation setzt keine bestimmte Komponentenbibliothek voraus.
+
+Die Referenzimplementierung sieht eine eigenständige Seite (Variante A) vor. Beispielsweise kann die Einstellungsseite eine Schaltfläche für die Anleitung und die Anleitungsseite eine lokalisierte Aktion zur Rückkehr anbieten.
+
+### 10.3 Beschriftung und Platzierung
+
+**SPM-ADM-007**
+
+Der primäre Einstiegspunkt muss (MUST) unabhängig von der Sprache der Anleitung die Oberflächensprache der Administration verwenden. Die Aktion heißt auf Englisch `Manual` und auf Deutsch `Anleitung`. Für andere Sprachen gilt die entsprechende Übersetzung. In einer gemeinsamen Liste kann der Name der Erweiterung zusätzlichen Kontext liefern.
+
+**SPM-ADM-008**
+
+Die primäre Aktion sollte (SHOULD) sichtbaren Text mit einem Symbol für ein aufgeschlagenes Buch kombinieren.
+
+**SPM-ADM-009**
+
+Ein Bedienelement ohne sichtbaren Text muss (MUST) die lokalisierte Aktionsbezeichnung als zugänglichen Namen bereitstellen.
+
+**SPM-ADM-010**
+
+Ein Herstellerlogo sollte (SHOULD NOT) nicht der einzige sichtbare Hinweis auf den Zugang zur Anleitung sein.
+
+**SPM-ADM-011**
+
+Implementierungen dürfen (MUST NOT) das Shopware-Logo nicht zur Kennzeichnung der Konformität mit dieser unabhängigen Spezifikation verwenden.
+
+**SPM-ADM-012**
+
+Auf Seiten mit Aktionsbereich sollte (SHOULD) die Anleitung dort als optisch nachgeordnete Aktion vor einer gegebenenfalls vorhandenen Speichern-Aktion erscheinen.
+
+### 10.4 Bearbeitungszustand und Rückkehr
+
+**SPM-ADM-013**
+
+Beim Öffnen, Lesen oder Schließen der Anleitung dürfen (MUST NOT) Einstellungen und sonstige Eingaben nicht automatisch gespeichert, verworfen oder verändert werden.
+
+**SPM-ADM-014**
+
+Die Integration sollte (SHOULD) den Bearbeitungszustand einschließlich ungespeicherter Feldwerte und des aktiven Tabs erhalten.
+
+**SPM-ADM-015**
+
+Wenn die Navigation ungespeicherte Änderungen gefährdet, muss (MUST) die Integration eine sichere Alternative anbieten oder vor dem Verwerfen eine ausdrückliche Bestätigung einholen. Ein Abbruch erhält die Bearbeitungsansicht und alle Eingaben.
+
+**SPM-ADM-016**
+
+Benutzer müssen (MUST) zur aufrufenden Ansicht zurückkehren oder die eingebettete Anleitung schließen können. Bei Direktaufrufen ohne bekannten Ursprung ist eine Rückkehr zu einer zugänglichen Erweiterungs- oder Administrationsansicht anzubieten.
+
+**SPM-ADM-017**
+
+Bei der Rückkehr sollte (SHOULD) die Integration die vorherige Scrollposition wiederherstellen und den Tastaturfokus auf das noch vorhandene auslösende Bedienelement zurücksetzen.
+
+### 10.5 Berechtigungen
+
+**SPM-ADM-018**
+
+Die Integration muss (MUST) Zugriffsrechte beachten und geschützte Daten, Zugangsdaten sowie privilegierte Laufzeitinformationen aus der Anleitung heraushalten.
+
+**SPM-ADM-019**
+
+Das Lesen einer Anleitung darf (MUST NOT) weder zusätzliche Schreibrechte erfordern noch automatisch Berechtigungen erteilen.
+
+**SPM-ADM-020**
+
+Eine Erweiterung darf (MAY) ein eigenes Leserecht definieren. Erfordert die Einstellungsseite Schreibrechte, ist für Benutzer mit reinem Lesezugriff auf die Anleitung ein anderer Einstiegspunkt bereitzustellen.
+
+### 10.6 Fehlerbehandlung
+
+**SPM-ADM-021**
+
+Die Integration muss (MUST) Fehler der Anleitung von der Bearbeitungsansicht, der Erweiterung und anderen Modulen isolieren. Ist die Anzeige unmöglich, sind eine lokalisierte Erklärung und eine funktionierende Rückkehr anzubieten. Interne Diagnosedaten bleiben verborgen.
+
+**SPM-ADM-022**
+
+Consumer müssen (MUST) bei fehlenden Übersetzungen Abschnitt 9 anwenden. Ist kein passendes Kapitel verfügbar, ist die Übersicht anzubieten. Fehlt eine Sprungmarke, erscheint der Dokumentanfang mit einem Hinweis. Bei fehlenden Bildern bleibt der Alternativtext erhalten. Externe Ausfälle lassen die lokale Anleitung nutzbar.
+
+### 10.7 Routen und zentrale Einstiegspunkte
+
+**SPM-ADM-023**
+
+Eine benannte Anleitungsroute sollte (SHOULD) auf `.manual` enden, beispielsweise `sec.ip2location.manual`. Abschnitt 7.8 regelt die optionale Angabe im Manifest.
+
+**SPM-ADM-024**
+
+Eine zentrale Erweiterungsverwaltung darf (MAY) eine zusätzliche Aktion zum Öffnen der eigenen Anleitung der aktiven Erweiterung anbieten. Diese Version definiert weder einen eigenständigen Consumer noch ein globales Tastaturkürzel.
+
+### 10.8 Versionsangaben
+
+**SPM-ADM-025**
+
+Die Anleitung sollte (SHOULD) die installierte Erweiterungsversion aus den verfügbaren Installationsmetadaten anzeigen, etwa neben dem Titel oder in der Fußzeile.
+
+**SPM-ADM-026**
+
+Ein technischer Informationsbereich darf (MAY) zusätzlich die Spezifikationsversion mit einer von der installierten Erweiterungsversion eindeutig unterscheidbaren Beschriftung anzeigen.
