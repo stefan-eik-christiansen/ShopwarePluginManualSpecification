@@ -1,1 +1,0 @@
-import{D as e,F as t,O as n,t as r}from"./chunks/framework.DGlkaKHY.js";var i=JSON.parse(`{"title":"Roadmap","description":"","frontmatter":{"project":"roadmap"},"headers":[],"relativePath":"roadmap.md","filePath":"roadmap.md"}`),a=r({name:`roadmap.md`},[[`render`,function(r,i,a,o,s,c){return t(),e(`div`,null,[...i[0]||=[n("",1)]])}]]);export{i as __pageData,a as default};
