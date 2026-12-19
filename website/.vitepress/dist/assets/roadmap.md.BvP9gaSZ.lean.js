@@ -1,1 +1,0 @@
-import{A as e,T as t,t as n,w as r}from"./chunks/framework.BcqCggs4.js";var i=JSON.parse(`{"title":"Roadmap","description":"","frontmatter":{"project":"roadmap"},"headers":[],"relativePath":"roadmap.md","filePath":"roadmap.md"}`),a=n({name:`roadmap.md`},[[`render`,function(n,i,a,o,s,c){return e(),r(`div`,null,[...i[0]||=[t("",1)]])}]]);export{i as __pageData,a as default};

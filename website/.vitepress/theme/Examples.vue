@@ -1,6 +1,6 @@
 <script setup>
-import { computed, reactive } from 'vue';
-import { useData } from 'vitepress';
+import { computed, reactive, watch, nextTick, onMounted } from 'vue';
+import { useData, useRoute } from 'vitepress';
 
 const { lang } = useData();
 const de = computed(() => lang.value === 'de-DE');
@@ -21,6 +21,20 @@ const samples = ['minimal', 'multilingual'].map(name => {
 });
 const selected = reactive({ minimal: 'manual.json', multilingual: 'manual.json' });
 const status = reactive({});
+const route = useRoute();
+function followFile() {
+    const [name, path] = route.hash.slice(1).split('--');
+    const sample = samples.find(item => item.name === name);
+    if (!sample || !path) return;
+    const file = sample.paths.find(item => item === path || encodeURIComponent(item) === path);
+    if (!file) return;
+    selected[name] = file;
+    status[name] = '';
+    nextTick(() => document.getElementById(name)?.scrollIntoView());
+}
+onMounted(followFile);
+watch(() => route.hash, followFile);
+
 async function copy(sample) {
     const path = selected[sample.name];
     try {

@@ -2,6 +2,7 @@
 import { useData, useRoute, withBase } from 'vitepress';
 import './reader.css';
 import './project.css';
+import Search from './Search.vue';
 import { computed } from 'vue';
 
 const { lang, isDark, page } = useData();
@@ -30,6 +31,7 @@ function languageLink(root) {
                 <a lang="en" :href="languageLink('/')" :aria-current="!de ? 'page' : undefined">EN</a>
                 <span>/</span>
                 <a lang="de" :href="languageLink('/de/')" :aria-current="de ? 'page' : undefined">DE</a>
+                <Search :key="lang" :de="de" />
                 <button :aria-label="de ? 'Dunkle Ansicht' : 'Dark mode'" :aria-pressed="isDark" @click="isDark = !isDark">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.7"/>

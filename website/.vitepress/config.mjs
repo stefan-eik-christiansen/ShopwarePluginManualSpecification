@@ -1,3 +1,4 @@
+import { buildSearch } from './search.mjs';
 import { configureProject } from './project.mjs';
 import { configureSpec } from './spec.mjs';
 import { defineConfig } from 'vitepress';
@@ -5,6 +6,7 @@ import { defineConfig } from 'vitepress';
 export default defineConfig({
     title: 'Documentation Standard for Shopware Extensions',
     base: '/ShopwarePluginManualSpecification/',
+    buildEnd: buildSearch,
     head: [['link', { rel: 'icon', href: '/ShopwarePluginManualSpecification/mark.svg' }]],
     markdown: {
         config(md) {
