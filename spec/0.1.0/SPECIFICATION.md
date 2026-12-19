@@ -330,3 +330,313 @@ Its use is entirely optional.
 In the event of a discrepancy between the reference implementation
 and this specification, the normative requirements of this
 specification take precedence.
+
+
+## 6. Directory structure
+
+### 6.1 Documentation root
+
+The documentation root provides a predictable location for the
+discovery of manuals and their associated resources.
+
+For the purposes of this specification, the extension root is the
+directory containing the extension's primary `composer.json` file.
+
+**SPM-DIR-001**
+
+The documentation root MUST be located at `docs/` relative to the
+extension root.
+
+**SPM-DIR-002**
+
+The documentation root MUST contain a manifest named `manual.json`.
+
+The resulting path relative to the extension root is:
+
+`docs/manual.json`
+
+**SPM-DIR-003**
+
+The manifest MUST be discoverable without executing extension code,
+building administration assets or accessing external services.
+
+**SPM-DIR-004**
+
+The documentation root MAY contain additional files and directories
+unrelated to this specification.
+
+The presence of unrelated documentation does not affect conformance.
+
+
+### 6.2 Manual documents
+
+**SPM-DIR-005**
+
+All source documents belonging to the manual MUST be located within
+the documentation root.
+
+**SPM-DIR-006**
+
+Each supported locale MUST have an entry document identified by
+the manifest.
+
+**SPM-DIR-007**
+
+Documents SHOULD be organized into individual directories according
+to their locale.
+
+The recommended directory structure is:
+
+`docs/{locale}/`
+
+Examples:
+
+- `docs/en-GB/`
+- `docs/de-DE/`
+- `docs/fr-FR/`
+- `docs/nl-NL/`
+
+**SPM-DIR-008**
+
+The entry document of each locale SHOULD be named `manual.md`.
+
+The recommended entry document path is:
+
+`docs/{locale}/manual.md`
+
+**SPM-DIR-009**
+
+An implementation MAY use alternative document names and directory
+structures within the documentation root, provided that all entry
+documents remain identifiable through the manifest.
+
+
+### 6.3 Chapters and additional documents
+
+**SPM-DIR-010**
+
+A manual MAY consist of multiple documents.
+
+**SPM-DIR-011**
+
+Additional documents SHOULD be organized within a `chapters/`
+directory belonging to their respective locale.
+
+The recommended path is:
+
+`docs/{locale}/chapters/`
+
+Examples:
+
+- `docs/en-GB/chapters/installation.md`
+- `docs/en-GB/chapters/configuration.md`
+- `docs/en-GB/chapters/troubleshooting.md`
+
+**SPM-DIR-012**
+
+Equivalent documents SHOULD use consistent relative paths and
+filenames across supported locales wherever practical.
+
+
+### 6.4 Assets
+
+**SPM-DIR-013**
+
+All local source assets belonging to the manual MUST be located
+within the documentation root.
+
+**SPM-DIR-014**
+
+Assets shared across multiple locales SHOULD be located within:
+
+`docs/assets/`
+
+**SPM-DIR-015**
+
+Locale-specific assets SHOULD be located within:
+
+`docs/{locale}/assets/`
+
+Implementations may further organize their assets into
+subdirectories.
+
+Examples:
+
+- `docs/assets/images/`
+- `docs/assets/illustrations/`
+- `docs/de-DE/assets/screenshots/`
+- `docs/en-GB/assets/screenshots/`
+
+
+### 6.5 Path resolution
+
+**SPM-DIR-016**
+
+Local file paths declared in the manifest MUST be relative to the
+documentation root.
+
+For example, the manifest entry:
+
+`de-DE/manual.md`
+
+resolves to:
+
+`docs/de-DE/manual.md`
+
+**SPM-DIR-017**
+
+Relative document links and asset references within Markdown
+documents MUST be resolved relative to the directory containing
+the referencing document.
+
+**SPM-DIR-018**
+
+Local file paths MUST use forward slashes (`/`) as directory
+separators.
+
+**SPM-DIR-019**
+
+Local file references MUST NOT resolve to resources outside the
+documentation root.
+
+This restriction applies after path normalization and resolution
+of symbolic links.
+
+**SPM-DIR-020**
+
+Local file references MUST match the capitalization of their
+corresponding files and directories exactly.
+
+**SPM-DIR-021**
+
+Files and directories belonging to the manual MUST NOT rely on
+case differences alone to distinguish them from one another.
+
+**SPM-DIR-022**
+
+All local file references declared in the manifest MUST resolve
+to existing, readable files within the distributed extension.
+
+
+### 6.6 Naming conventions
+
+**SPM-DIR-023**
+
+Custom document and asset filenames SHOULD use lowercase ASCII
+letters, digits and hyphens.
+
+Filename extensions are separated by a period.
+
+Examples:
+
+- `manual.md`
+- `getting-started.md`
+- `advanced-configuration.md`
+- `product-detail-page.webp`
+
+**SPM-DIR-024**
+
+Custom directory names SHOULD follow the same naming conventions.
+
+Locale identifiers are exempt from these naming conventions and
+follow the requirements defined in Section 9.
+
+**SPM-DIR-025**
+
+Filenames and directory names SHOULD avoid spaces, platform-specific
+reserved names and characters that require special handling across
+operating systems.
+
+
+### 6.7 Generated resources
+
+Implementations may transform source documents into formats suitable
+for their respective runtime environments.
+
+**SPM-DIR-026**
+
+Generated resources MAY be stored outside the documentation root.
+
+Examples include:
+
+- Pre-rendered HTML.
+- Generated JavaScript modules.
+- Compiled administration assets.
+- Search indexes.
+- Optimized copies of images.
+
+**SPM-DIR-027**
+
+Generated resources MUST NOT replace the source documents and
+manifest required by this specification in the distributed extension.
+
+**SPM-DIR-028**
+
+Consumers MUST be able to discover and process the source manual
+independently of implementation-specific generated resources.
+
+
+### 6.8 Distribution
+
+**SPM-DIR-029**
+
+The distributed extension MUST include the manifest, all declared
+entry documents and all local resources required to read the manual.
+
+**SPM-DIR-030**
+
+Distribution and packaging processes MUST preserve the relative
+directory structure required for resolving local references.
+
+Extension authors should pay particular attention to exclusion
+rules applied by version control, package managers, build systems
+and release automation.
+
+
+### 6.9 Examples
+
+The following examples are informative.
+
+
+#### 6.9.1 Minimal structure
+
+A manual consisting of a single document in one language requires
+the following files.
+
+| Path | Purpose |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/de-DE/manual.md` | German entry document |
+
+
+#### 6.9.2 Multilingual structure
+
+A multilingual manual with chapters and shared assets may use
+the following structure.
+
+| Path | Purpose |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/assets/images/example.webp` | Shared image |
+| `docs/de-DE/manual.md` | German entry document |
+| `docs/de-DE/chapters/configuration.md` | German configuration guide |
+| `docs/de-DE/assets/screenshots/settings.webp` | German screenshot |
+| `docs/en-GB/manual.md` | English entry document |
+| `docs/en-GB/chapters/configuration.md` | English configuration guide |
+| `docs/en-GB/assets/screenshots/settings.webp` | English screenshot |
+
+
+#### 6.9.3 Alternative structure
+
+Existing documentation may retain alternative filenames and
+directories when correctly described by the manifest.
+
+| Path | Purpose |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/german/index.md` | German entry document |
+| `docs/english/index.md` | English entry document |
+| `docs/images/example.webp` | Shared image |
+
+The alternative layout remains subject to all applicable mandatory
+requirements of this specification.

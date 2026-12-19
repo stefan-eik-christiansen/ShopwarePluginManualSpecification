@@ -346,3 +346,335 @@ Ihre Verwendung ist vollständig optional.
 Bei Abweichungen zwischen der Referenzimplementierung und dieser
 Spezifikation haben die normativen Anforderungen dieser
 Spezifikation Vorrang.
+
+
+## 6. Verzeichnisstruktur
+
+### 6.1 Dokumentationsverzeichnis
+
+Das Dokumentationsverzeichnis stellt einen vorhersehbaren Ablageort
+für die Erkennung von Anleitungen und deren zugehörigen Ressourcen
+bereit.
+
+Im Sinne dieser Spezifikation bezeichnet das Wurzelverzeichnis
+der Erweiterung das Verzeichnis, in dem sich die primäre
+`composer.json` der Erweiterung befindet.
+
+**SPM-DIR-001**
+
+Das Dokumentationsverzeichnis muss (MUST) sich unter `docs/`
+relativ zum Wurzelverzeichnis der Erweiterung befinden.
+
+**SPM-DIR-002**
+
+Das Dokumentationsverzeichnis muss (MUST) ein Manifest mit dem
+Dateinamen `manual.json` enthalten.
+
+Der daraus resultierende Pfad relativ zum Wurzelverzeichnis der
+Erweiterung lautet:
+
+`docs/manual.json`
+
+**SPM-DIR-003**
+
+Das Manifest muss (MUST) ohne Ausführung von Erweiterungscode,
+Kompilierung von Administration-Assets oder Zugriff auf externe
+Dienste auffindbar sein.
+
+**SPM-DIR-004**
+
+Das Dokumentationsverzeichnis darf (MAY) zusätzliche Dateien und
+Verzeichnisse enthalten, die unabhängig von dieser Spezifikation sind.
+
+Das Vorhandensein weiterer Dokumentationen beeinflusst die
+Konformität nicht.
+
+
+### 6.2 Dokumente der Anleitung
+
+**SPM-DIR-005**
+
+Sämtliche Quelldokumente der Anleitung müssen (MUST) innerhalb
+des Dokumentationsverzeichnisses liegen.
+
+**SPM-DIR-006**
+
+Jede unterstützte Locale muss (MUST) über ein im Manifest
+angegebenes Einstiegsdokument verfügen.
+
+**SPM-DIR-007**
+
+Dokumente sollten (SHOULD) entsprechend ihrer Locale in eigenen
+Verzeichnissen organisiert werden.
+
+Die empfohlene Verzeichnisstruktur lautet:
+
+`docs/{locale}/`
+
+Beispiele:
+
+- `docs/en-GB/`
+- `docs/de-DE/`
+- `docs/fr-FR/`
+- `docs/nl-NL/`
+
+**SPM-DIR-008**
+
+Das Einstiegsdokument jeder Locale sollte (SHOULD) den Dateinamen
+`manual.md` tragen.
+
+Der empfohlene Pfad des Einstiegsdokuments lautet:
+
+`docs/{locale}/manual.md`
+
+**SPM-DIR-009**
+
+Eine Implementierung darf (MAY) alternative Dokumentnamen und
+Verzeichnisstrukturen innerhalb des Dokumentationsverzeichnisses
+verwenden, sofern sämtliche Einstiegsdokumente über das Manifest
+eindeutig identifizierbar bleiben.
+
+
+### 6.3 Kapitel und zusätzliche Dokumente
+
+**SPM-DIR-010**
+
+Eine Anleitung darf (MAY) aus mehreren Dokumenten bestehen.
+
+**SPM-DIR-011**
+
+Zusätzliche Dokumente sollten (SHOULD) innerhalb eines
+`chapters/`-Verzeichnisses der jeweiligen Locale organisiert werden.
+
+Der empfohlene Pfad lautet:
+
+`docs/{locale}/chapters/`
+
+Beispiele:
+
+- `docs/en-GB/chapters/installation.md`
+- `docs/en-GB/chapters/configuration.md`
+- `docs/en-GB/chapters/troubleshooting.md`
+
+**SPM-DIR-012**
+
+Inhaltlich gleichwertige Dokumente sollten (SHOULD) über alle
+unterstützten Locales hinweg möglichst einheitliche relative
+Pfade und Dateinamen verwenden.
+
+
+### 6.4 Assets
+
+**SPM-DIR-013**
+
+Sämtliche lokalen Quell-Assets der Anleitung müssen (MUST) innerhalb
+des Dokumentationsverzeichnisses liegen.
+
+**SPM-DIR-014**
+
+Sprachübergreifend verwendete Assets sollten (SHOULD) innerhalb
+des folgenden Verzeichnisses liegen:
+
+`docs/assets/`
+
+**SPM-DIR-015**
+
+Sprachspezifische Assets sollten (SHOULD) innerhalb des folgenden
+Verzeichnisses liegen:
+
+`docs/{locale}/assets/`
+
+Implementierungen können ihre Assets zusätzlich in
+Unterverzeichnissen organisieren.
+
+Beispiele:
+
+- `docs/assets/images/`
+- `docs/assets/illustrations/`
+- `docs/de-DE/assets/screenshots/`
+- `docs/en-GB/assets/screenshots/`
+
+
+### 6.5 Pfadauflösung
+
+**SPM-DIR-016**
+
+Im Manifest angegebene lokale Dateipfade müssen (MUST) relativ
+zum Dokumentationsverzeichnis sein.
+
+Der folgende Eintrag im Manifest:
+
+`de-DE/manual.md`
+
+wird beispielsweise zu folgendem Pfad aufgelöst:
+
+`docs/de-DE/manual.md`
+
+**SPM-DIR-017**
+
+Relative Dokumentverweise und Asset-Referenzen innerhalb von
+Markdown-Dokumenten müssen (MUST) relativ zum Verzeichnis des
+referenzierenden Dokuments aufgelöst werden.
+
+**SPM-DIR-018**
+
+Lokale Dateipfade müssen (MUST) Schrägstriche (`/`) als
+Verzeichnistrennzeichen verwenden.
+
+**SPM-DIR-019**
+
+Lokale Dateiverweise dürfen (MUST NOT) nicht auf Ressourcen
+außerhalb des Dokumentationsverzeichnisses aufgelöst werden.
+
+Diese Einschränkung gilt nach der Normalisierung der Pfade und
+der Auflösung symbolischer Verknüpfungen.
+
+**SPM-DIR-020**
+
+Lokale Dateiverweise müssen (MUST) hinsichtlich der Groß- und
+Kleinschreibung exakt mit den zugehörigen Dateien und
+Verzeichnissen übereinstimmen.
+
+**SPM-DIR-021**
+
+Dateien und Verzeichnisse der Anleitung dürfen (MUST NOT) sich
+nicht ausschließlich durch ihre Groß- und Kleinschreibung
+voneinander unterscheiden.
+
+**SPM-DIR-022**
+
+Sämtliche im Manifest angegebenen lokalen Dateiverweise müssen
+(MUST) auf vorhandene und lesbare Dateien innerhalb der
+ausgelieferten Erweiterung verweisen.
+
+
+### 6.6 Namenskonventionen
+
+**SPM-DIR-023**
+
+Frei wählbare Dokument- und Asset-Dateinamen sollten (SHOULD)
+ASCII-Kleinbuchstaben, Ziffern und Bindestriche verwenden.
+
+Dateiendungen werden durch einen Punkt getrennt.
+
+Beispiele:
+
+- `manual.md`
+- `getting-started.md`
+- `advanced-configuration.md`
+- `product-detail-page.webp`
+
+**SPM-DIR-024**
+
+Frei wählbare Verzeichnisnamen sollten (SHOULD) denselben
+Namenskonventionen folgen.
+
+Locale-Kennungen sind von diesen Namenskonventionen ausgenommen
+und folgen den Anforderungen aus Abschnitt 9.
+
+**SPM-DIR-025**
+
+Datei- und Verzeichnisnamen sollten (SHOULD) Leerzeichen,
+plattformspezifisch reservierte Namen und Zeichen vermeiden,
+die unter verschiedenen Betriebssystemen eine besondere
+Behandlung erfordern.
+
+
+### 6.7 Generierte Ressourcen
+
+Implementierungen können Quelldokumente in Formate umwandeln,
+die für ihre jeweilige Laufzeitumgebung geeignet sind.
+
+**SPM-DIR-026**
+
+Generierte Ressourcen dürfen (MAY) außerhalb des
+Dokumentationsverzeichnisses gespeichert werden.
+
+Hierzu gehören beispielsweise:
+
+- Vorgerendertes HTML.
+- Generierte JavaScript-Module.
+- Kompilierte Administration-Assets.
+- Suchindizes.
+- Optimierte Kopien von Bildern.
+
+**SPM-DIR-027**
+
+Generierte Ressourcen dürfen (MUST NOT) die von dieser
+Spezifikation geforderten Quelldokumente und das Manifest
+innerhalb der ausgelieferten Erweiterung ersetzen.
+
+**SPM-DIR-028**
+
+Consumer müssen (MUST) die Quelldokumentation unabhängig von
+implementierungsspezifischen generierten Ressourcen erkennen
+und verarbeiten können.
+
+
+### 6.8 Auslieferung
+
+**SPM-DIR-029**
+
+Die ausgelieferte Erweiterung muss (MUST) das Manifest, sämtliche
+angegebenen Einstiegsdokumente und alle zum Lesen der Anleitung
+erforderlichen lokalen Ressourcen enthalten.
+
+**SPM-DIR-030**
+
+Auslieferungs- und Paketierungsprozesse müssen (MUST) die zur
+Auflösung lokaler Verweise erforderliche relative
+Verzeichnisstruktur erhalten.
+
+Entwickler von Erweiterungen sollten insbesondere Ausschlussregeln
+der Versionsverwaltung, von Paketmanagern, Build-Systemen und
+Release-Automatisierungen berücksichtigen.
+
+
+### 6.9 Beispiele
+
+Die folgenden Beispiele sind informativ.
+
+
+#### 6.9.1 Minimale Struktur
+
+Eine Anleitung, die aus einem einzelnen Dokument in einer
+Sprache besteht, benötigt die folgenden Dateien.
+
+| Pfad | Funktion |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/de-DE/manual.md` | Deutsches Einstiegsdokument |
+
+
+#### 6.9.2 Mehrsprachige Struktur
+
+Eine mehrsprachige Anleitung mit Kapiteln und gemeinsam genutzten
+Assets kann folgende Struktur verwenden.
+
+| Pfad | Funktion |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/assets/images/example.webp` | Gemeinsam genutztes Bild |
+| `docs/de-DE/manual.md` | Deutsches Einstiegsdokument |
+| `docs/de-DE/chapters/configuration.md` | Deutsche Konfigurationsanleitung |
+| `docs/de-DE/assets/screenshots/settings.webp` | Deutscher Screenshot |
+| `docs/en-GB/manual.md` | Englisches Einstiegsdokument |
+| `docs/en-GB/chapters/configuration.md` | Englische Konfigurationsanleitung |
+| `docs/en-GB/assets/screenshots/settings.webp` | Englischer Screenshot |
+
+
+#### 6.9.3 Alternative Struktur
+
+Bestehende Dokumentationen können abweichende Dateinamen und
+Verzeichnisse beibehalten, sofern diese im Manifest korrekt
+beschrieben werden.
+
+| Pfad | Funktion |
+| --- | --- |
+| `docs/manual.json` | Manifest |
+| `docs/german/index.md` | Deutsches Einstiegsdokument |
+| `docs/english/index.md` | Englisches Einstiegsdokument |
+| `docs/images/example.webp` | Gemeinsam genutztes Bild |
+
+Die alternative Struktur unterliegt weiterhin sämtlichen
+anwendbaren verbindlichen Anforderungen dieser Spezifikation.
