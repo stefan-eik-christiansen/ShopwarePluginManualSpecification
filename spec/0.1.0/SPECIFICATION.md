@@ -701,6 +701,7 @@ The following properties are defined at the root level.
 | `$schema` | string | Recommended |
 | `specificationVersion` | string | Required |
 | `defaultLocale` | string | Required |
+| `fallbackLocales` | array of strings | Optional |
 | `manuals` | object | Required |
 | `administration` | object | Optional |
 | `links` | object | Optional |
@@ -1353,3 +1354,145 @@ Essential instructions MUST remain understandable when optional features are una
 **SPM-FMT-024**
 
 Authors SHOULD provide essential information in text and supply meaningful alternative text for informative images.
+
+
+## 9. Localization
+
+### 9.1 Locale identifiers
+
+This specification uses a subset of [BCP 47](https://www.rfc-editor.org/rfc/rfc5646). Examples include `de`, `de-CH`, `es-419`, `zh-Hans` and `zh-Hant-TW`.
+
+**SPM-LOC-001**
+
+Manifest locales MUST use a registered two- or three-letter lowercase language code, optionally followed by a title-case four-letter script and optionally a region of two uppercase letters or three digits. Separate subtags with hyphens. Only ASCII letters and digits are allowed in subtags.
+
+**SPM-LOC-002**
+
+Consumers MUST compare manifest identifiers exactly. For incoming user preferences, normalize case to the manifest convention before matching. An unavailable or unsupported preference does not stop fallback.
+
+### 9.2 Language coverage
+
+**SPM-LOC-003**
+
+The default manual MUST cover all essential tasks and instructions. At least one locale is required under Section 7. A regional supplement may contain additional material specific to its audience.
+
+**SPM-LOC-004**
+
+Authors SHOULD provide English and the languages of their target markets.
+
+**SPM-LOC-005**
+
+Other translations MAY be partial. A missing chapter is represented by its absence from that locale's chapter tree.
+
+### 9.3 Manufacturer preferences
+
+**SPM-LOC-006**
+
+The root property `fallbackLocales` MAY specify preferred alternatives after language matching. Omitting the property adds no alternatives.
+
+**SPM-LOC-007**
+
+If present, `fallbackLocales` MUST be a non-empty ordered array of unique locale identifiers. Every value must exactly match a key in `manuals`.
+
+**SPM-LOC-008**
+
+An explicitly listed `defaultLocale` MUST be the last array element. If omitted from the array, it is the implicit final candidate. A matching default locale can still win earlier during language matching.
+
+### 9.4 Selection order
+
+**SPM-LOC-009**
+
+Consumers MUST use the active Administration interface locale independently of the storefront, sales channel and entity content language. A valid manual selection takes precedence.
+
+**SPM-LOC-010**
+
+Consumers MUST build the ordered list below, keeping only the first occurrence of each available locale. The order of JSON object properties has no effect.
+
+1. Use the explicitly selected manual locale if still available. Otherwise use the Administration locale as the requested language.
+2. Try the exact match, then the same language and script without a region if a script was requested, then the bare language.
+3. Try remaining compatible locales of the same language. Prefer the default among these, then use ascending ASCII order of the full identifiers.
+4. Try `fallbackLocales` in the declared order.
+5. Try `defaultLocale` if not already considered.
+
+**SPM-LOC-011**
+
+Step 3 MUST NOT match conflicting explicit scripts. This restriction applies only to automatic same-language matching. Explicit manufacturer alternatives and the final default remain available.
+
+**SPM-LOC-012**
+
+Consumers MUST use the first candidate for the manual entry. When no usable user preference exists, start at step 4.
+
+### 9.5 Manual selection
+
+**SPM-LOC-013**
+
+When multiple languages are available, consumers SHOULD offer a language selector with native language names and an option to restore automatic selection.
+
+**SPM-LOC-014**
+
+A manual selection MUST remain active while the manual is open and leave platform language settings unchanged.
+
+**SPM-LOC-015**
+
+Consumers MAY persist the selection across sessions.
+
+**SPM-LOC-016**
+
+Persisted preferences MUST be isolated by user and extension, be resettable and be ignored if the locale is no longer available.
+
+### 9.6 Chapters and partial translations
+
+**SPM-LOC-017**
+
+Consumers MUST preserve the complete default chapter tree as a navigation baseline. Resolve each identifier across the full hierarchy using the first candidate containing that identifier, in the order of Section 9.4. Use the selected chapter's own title, document and anchor together.
+
+**SPM-LOC-018**
+
+The requested locale MUST remain unchanged while displaying a fallback chapter. A broken reference is a validation error, not a missing translation.
+
+**SPM-LOC-019**
+
+Translations MAY add locale-specific chapters. Preserve their declared order in a separate supplementary navigation group for that locale.
+
+**SPM-LOC-020**
+
+A language switch SHOULD keep the current chapter by ID where possible. If the ID is unavailable in the new candidate list, open the selected entry document.
+
+**SPM-LOC-021**
+
+Consumers MUST visibly identify the actual language whenever it differs from the requested locale, including fallback entries in navigation. Indicate the actual language of the displayed content with the HTML `lang` attribute or its equivalent.
+
+**SPM-LOC-022**
+
+Consumers MAY show chapter coverage as the number of matching default chapter IDs divided by the number of distinct default IDs, including nested chapters. Exclude fallback content and supplements. Omit the metric if no default IDs exist. This measures structure only.
+
+### 9.7 Reading direction
+
+**SPM-LOC-023**
+
+Consumers SHOULD support both reading directions using `dir` or an equivalent mechanism, including fallback content. Code and technical identifiers should retain their intended direction independently.
+
+External machine translation is outside the scope of this specification.
+
+### 9.8 Example
+
+With German as the default and English first in the fallback list, a request for Dutch opens English. A missing English chapter opens in German. A request for Austrian German opens German directly.
+
+```json
+{
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "fallbackLocales": [
+        "en-GB",
+        "de-DE"
+    ],
+    "manuals": {
+        "de-DE": {
+            "entry": "de-DE/manual.md"
+        },
+        "en-GB": {
+            "entry": "en-GB/manual.md"
+        }
+    }
+}
+```

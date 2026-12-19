@@ -741,6 +741,7 @@ Die folgenden Eigenschaften sind auf der Root-Ebene definiert.
 | `$schema` | string | Empfohlen |
 | `specificationVersion` | string | Verpflichtend |
 | `defaultLocale` | string | Verpflichtend |
+| `fallbackLocales` | Array von Zeichenketten | Optional |
 | `manuals` | object | Verpflichtend |
 | `administration` | object | Optional |
 | `links` | object | Optional |
@@ -1422,3 +1423,145 @@ Wesentliche Anweisungen müssen (MUST) auch ohne optionale Funktionen verständl
 **SPM-FMT-024**
 
 Autoren sollten (SHOULD) wesentliche Informationen in Textform bereitstellen und informative Bilder mit aussagekräftigen Alternativtexten versehen.
+
+
+## 9. Lokalisierung
+
+### 9.1 Locale-Kennungen
+
+Diese Spezifikation verwendet eine Teilmenge von [BCP 47](https://www.rfc-editor.org/rfc/rfc5646). Beispiele sind `de`, `de-CH`, `es-419`, `zh-Hans` und `zh-Hant-TW`.
+
+**SPM-LOC-001**
+
+Locale-Kennungen im Manifest müssen (MUST) einen registrierten zwei- oder dreibuchstabigen Sprachcode in Kleinschreibung verwenden. Optional folgen ein vierbuchstabiger Script-Code mit großem Anfangsbuchstaben und eine Region aus zwei Großbuchstaben oder drei Ziffern. Bindestriche trennen die Bestandteile. Innerhalb der Bestandteile sind nur ASCII-Buchstaben und Ziffern zulässig.
+
+**SPM-LOC-002**
+
+Consumer müssen (MUST) Kennungen im Manifest exakt vergleichen. Bei eingehenden Sprachpräferenzen ist die Schreibweise vor dem Vergleich an die Manifestkonvention anzupassen. Eine fehlende oder nicht unterstützte Präferenz beendet die Suche nicht.
+
+### 9.2 Sprachabdeckung
+
+**SPM-LOC-003**
+
+Die Standardfassung muss (MUST) alle wesentlichen Aufgaben und Anweisungen abdecken. Abschnitt 7 verlangt mindestens eine Sprachfassung. Regionale Ergänzungen können zusätzliche Inhalte für ihre jeweilige Zielgruppe enthalten.
+
+**SPM-LOC-004**
+
+Autoren sollten (SHOULD) Englisch und die Sprachen ihrer Zielmärkte anbieten.
+
+**SPM-LOC-005**
+
+Weitere Übersetzungen dürfen (MAY) unvollständig sein. Ein fehlendes Kapitel wird im Kapitelbaum der jeweiligen Sprachfassung ausgelassen.
+
+### 9.3 Vorgaben des Herstellers
+
+**SPM-LOC-006**
+
+Die Root-Eigenschaft `fallbackLocales` darf (MAY) bevorzugte Alternativen nach dem Sprachabgleich festlegen. Fehlt die Eigenschaft, entfällt dieser zusätzliche Schritt.
+
+**SPM-LOC-007**
+
+Sofern vorhanden, muss (MUST) `fallbackLocales` ein nicht leeres, geordnetes Array eindeutiger Locale-Kennungen sein. Jeder Wert muss exakt einem Schlüssel in `manuals` entsprechen.
+
+**SPM-LOC-008**
+
+Eine ausdrücklich aufgeführte `defaultLocale` muss (MUST) am Ende des Arrays stehen. Fehlt sie im Array, ist sie automatisch der letzte Kandidat. Eine sprachlich passende Standardfassung kann bereits beim Sprachabgleich Vorrang haben.
+
+### 9.4 Auswahlreihenfolge
+
+**SPM-LOC-009**
+
+Consumer müssen (MUST) die aktive Oberflächensprache der Administration unabhängig von Storefront, Verkaufskanal und Inhaltssprache der Entität verwenden. Eine gültige manuelle Auswahl hat Vorrang.
+
+**SPM-LOC-010**
+
+Consumer müssen (MUST) die folgende geordnete Liste bilden und jede verfügbare Locale nur beim ersten Auftreten berücksichtigen. Die Reihenfolge der JSON-Objekteigenschaften hat keinen Einfluss.
+
+1. Verwende die ausdrücklich gewählte Sprachfassung, sofern sie noch verfügbar ist. Andernfalls gilt die Administrationssprache als angeforderte Sprache.
+2. Prüfe die exakte Übereinstimmung, dann bei angefordertem Script dieselbe Sprache und Schrift ohne Region, danach den reinen Sprachcode.
+3. Prüfe die verbleibenden kompatiblen Fassungen derselben Sprache. Bevorzuge unter diesen die Standardfassung, danach die vollständigen Kennungen in aufsteigender ASCII-Reihenfolge.
+4. Prüfe `fallbackLocales` in der angegebenen Reihenfolge.
+5. Prüfe `defaultLocale`, falls sie noch nicht berücksichtigt wurde.
+
+**SPM-LOC-011**
+
+Schritt 3 darf (MUST NOT) keine ausdrücklich abweichende Schrift wählen. Diese Einschränkung gilt nur für den automatischen Abgleich innerhalb derselben Sprache. Explizite Herstellervorgaben und die abschließende Standardfassung bleiben verfügbar.
+
+**SPM-LOC-012**
+
+Consumer müssen (MUST) für den Einstieg die erste verfügbare Fassung verwenden. Ohne nutzbare Sprachpräferenz beginnt die Auswahl bei Schritt 4.
+
+### 9.5 Manuelle Sprachauswahl
+
+**SPM-LOC-013**
+
+Bei mehreren Sprachfassungen sollten (SHOULD) Consumer eine Sprachauswahl mit Eigenbezeichnungen und eine Rückkehr zur automatischen Auswahl anbieten.
+
+**SPM-LOC-014**
+
+Eine manuelle Auswahl muss (MUST) während der geöffneten Anleitung erhalten bleiben und die Spracheinstellungen der Plattform unverändert lassen.
+
+**SPM-LOC-015**
+
+Consumer dürfen (MAY) die Auswahl sitzungsübergreifend speichern.
+
+**SPM-LOC-016**
+
+Gespeicherte Präferenzen müssen (MUST) je Benutzer und Erweiterung getrennt und zurücksetzbar sein. Entfallene Sprachfassungen sind zu ignorieren.
+
+### 9.6 Kapitel und Teilübersetzungen
+
+**SPM-LOC-017**
+
+Consumer müssen (MUST) den vollständigen Kapitelbaum der Standardfassung als Navigationsgrundlage erhalten. Suche jede Kennung in der gesamten Hierarchie in der Reihenfolge aus Abschnitt 9.4. Verwende Titel, Dokument und Sprungmarke gemeinsam aus dem ersten Treffer.
+
+**SPM-LOC-018**
+
+Die angeforderte Sprache muss (MUST) beim Anzeigen eines Ersatzkapitels erhalten bleiben. Ein defekter Verweis ist ein Validierungsfehler und gilt nicht als fehlende Übersetzung.
+
+**SPM-LOC-019**
+
+Übersetzungen dürfen (MAY) sprachspezifische Kapitel ergänzen. Ihre Reihenfolge bleibt in einer eigenen ergänzenden Navigationsgruppe für diese Sprachfassung erhalten.
+
+**SPM-LOC-020**
+
+Beim Sprachwechsel sollte (SHOULD) das aktuelle Kapitel möglichst anhand der ID erhalten bleiben. Fehlt die ID in der neuen Kandidatenliste, öffne das gewählte Einstiegsdokument.
+
+**SPM-LOC-021**
+
+Consumer müssen (MUST) bei Abweichungen von der angeforderten Locale die tatsächliche Sprache sichtbar kennzeichnen, auch bei Ersatzkapiteln in der Navigation. Für den dargestellten Inhalt ist die tatsächliche Sprache per HTML-Attribut `lang` oder gleichwertig anzugeben.
+
+**SPM-LOC-022**
+
+Consumer dürfen (MAY) die Kapitelabdeckung als Anteil der übersetzten Standard-Kapitelkennungen an allen eindeutigen Standard-Kapitelkennungen einschließlich Unterkapiteln anzeigen. Ersatzinhalte und Ergänzungen zählen nicht. Ohne Standard-Kapitelkennungen entfällt die Anzeige. Der Wert beschreibt nur die Struktur.
+
+### 9.7 Leserichtung
+
+**SPM-LOC-023**
+
+Consumer sollten (SHOULD) beide Leserichtungen über `dir` oder eine gleichwertige Technik unterstützen, auch bei Ersatzinhalten. Code und technische Kennungen sollten ihre vorgesehene Leserichtung unabhängig davon behalten.
+
+Externe maschinelle Übersetzung liegt außerhalb des Geltungsbereichs dieser Spezifikation.
+
+### 9.8 Beispiel
+
+Bei deutscher Standardfassung und Englisch an erster Stelle der Fallback-Liste öffnet eine niederländische Anfrage die englische Anleitung. Ein fehlendes englisches Kapitel öffnet sich auf Deutsch. Bei österreichischem Deutsch wird direkt die deutsche Fassung gewählt.
+
+```json
+{
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "fallbackLocales": [
+        "en-GB",
+        "de-DE"
+    ],
+    "manuals": {
+        "de-DE": {
+            "entry": "de-DE/manual.md"
+        },
+        "en-GB": {
+            "entry": "en-GB/manual.md"
+        }
+    }
+}
+```

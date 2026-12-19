@@ -6,8 +6,7 @@ Run `npm ci` and `npm test` from the repository root with Node.js 20 or later.
 The tests compile the local Draft 2020-12 schema using Ajv and ajv-formats.
 No remote schema is fetched during testing.
 
-The locale pattern is provisional pending Section 9. Document paths must end in
-`.md`. URI validation requires format checks to be enabled.
+The schema checks locale syntax and unique fallback entries. It requires .md files and URI format checks. The locale tests illustrate selection and check membership and default placement separately. They do not execute the Administration renderer or verify registry assignments.
 
 Passing the schema tests alone does not establish conformance. Separate checks
 are needed for duplicate keys before parsing, locale membership, chapter ID
