@@ -2077,3 +2077,30 @@ Apply the first matching row.
 | `COMPLIANT` | Every mandatory requirement is satisfied or demonstrably inapplicable. |
 
 Warnings and pending recommendations do not block conformance.
+
+
+## 18. Extensibility
+
+**SPM-EXT-001**
+
+Implementations MAY provide additional features such as interactive
+tutorials, contextual help or export options.
+
+**SPM-EXT-002**
+
+Additional features MUST NOT change the meaning of standard behavior
+or requirements, restrict standard functionality or weaken safeguards.
+
+**SPM-EXT-003**
+
+The complete standard manual MUST remain accessible and usable without
+proprietary extensions.
+
+**SPM-EXT-004**
+
+Vendor-specific manifest properties MUST comply with Section 7.10.
+
+**SPM-EXT-005**
+
+Additional features MUST NOT make the processing of standard content
+dependent on a particular reference implementation.

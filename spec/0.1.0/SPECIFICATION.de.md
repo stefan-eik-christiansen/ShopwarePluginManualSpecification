@@ -2173,3 +2173,32 @@ Es gilt die erste zutreffende Zeile.
 
 Warnungen und offene Prüfungen von Empfehlungen verhindern keine
 Konformitätsbestätigung.
+
+
+## 18. Erweiterbarkeit
+
+**SPM-EXT-001**
+
+Implementierungen dürfen (MAY) zusätzliche Funktionen wie interaktive
+Anleitungen, kontextbezogene Hilfe oder Exportmöglichkeiten anbieten.
+
+**SPM-EXT-002**
+
+Zusätzliche Funktionen dürfen (MUST NOT) weder die Bedeutung des
+standardisierten Verhaltens oder der Anforderungen verändern noch
+Standardfunktionen einschränken oder Schutzmaßnahmen abschwächen.
+
+**SPM-EXT-003**
+
+Die vollständige standardisierte Anleitung muss (MUST) ohne proprietäre
+Erweiterungen zugänglich und nutzbar bleiben.
+
+**SPM-EXT-004**
+
+Herstellerspezifische Eigenschaften des Manifests müssen (MUST) den
+Vorgaben aus Abschnitt 7.10 entsprechen.
+
+**SPM-EXT-005**
+
+Zusätzliche Funktionen dürfen (MUST NOT) die Verarbeitung standardisierter
+Inhalte nicht von einer bestimmten Referenzimplementierung abhängig machen.
