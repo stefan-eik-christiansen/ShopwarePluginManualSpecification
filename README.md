@@ -9,6 +9,9 @@
 ![Target platform](https://img.shields.io/badge/target-Shopware%206.6-64748b.svg)
 [![License](https://img.shields.io/badge/license-MIT-15803d.svg)](LICENSE)
 [![Validation](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/validate.yml/badge.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/validate.yml)
+[![Deployment](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/actions/workflows/pages.yml)
+
+[Website](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/) · [Specification](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/specification.html) · [Examples](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/examples.html)
 
 An independent, open documentation standard for Shopware extensions.
 
