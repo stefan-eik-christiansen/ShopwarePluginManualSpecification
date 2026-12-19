@@ -1832,3 +1832,68 @@ The following references are relative to `docs/en-GB/manual.md`.
 
 [Watch the demonstration](../assets/demonstration.mp4)
 ```
+
+
+## 13. Accessibility
+
+### 13.1 Scope
+
+This section refers to selected criteria from [WCAG 2.2](https://www.w3.org/TR/WCAG22/) up to level AA. Full WCAG conformance is a separate assessment. Conformance with this specification neither requires nor establishes it.
+
+Related requirements retain their original levels of obligation.
+
+- Document structure and essential instructions — `SPM-FMT-006`, `SPM-FMT-023`
+- Language and reading direction — `SPM-LOC-021`, `SPM-LOC-023`
+- Accessible names and focus restoration — `SPM-ADM-009`, `SPM-ADM-017`
+- Navigation controls and reduced motion — `SPM-NAV-008`, `SPM-NAV-013`
+- Image alternatives, playback and resizing — `SPM-AST-005`, `SPM-AST-010`, `SPM-AST-011`
+
+### 13.2 Semantics and keyboard interaction
+
+**SPM-ACC-001**
+
+Renderers MUST expose document structure, relationships and the names, roles, values and states of controls to assistive technologies.
+
+**SPM-ACC-002**
+
+Implementations MAY use native HTML elements such as `nav`, `button` and `table` to convey these semantics.
+
+**SPM-ACC-003**
+
+Implementations MAY offer full keyboard operation, including opening and closing the manual, navigating chapters, switching languages and using search.
+
+**SPM-ACC-004**
+
+Where keyboard focus is available, controls MUST follow a logical focus order and show a visible focus indicator. Users must be able to leave each component by keyboard. Content supplied by the manual must never completely obscure the focused control.
+
+### 13.3 Contrast and color
+
+**SPM-ACC-005**
+
+Presentation MUST meet the applicable WCAG 2.2 criteria [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) and [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast), including their exceptions.
+
+**SPM-ACC-006**
+
+The manual MUST NOT rely on color alone to convey information such as warnings or the current chapter.
+
+### 13.4 Scaling and reflow
+
+**SPM-ACC-007**
+
+The manual MUST preserve content and functionality when text is resized to 200% under [WCAG 2.2, 1.4.4](https://www.w3.org/TR/WCAG22/#resize-text).
+
+**SPM-ACC-008**
+
+At a width of 320 CSS pixels, vertically scrolling manuals MUST keep text and controls usable without horizontal page scrolling. Confine any necessary two-dimensional scrolling to the affected content under [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow).
+
+### 13.5 Link purpose
+
+**SPM-ACC-009**
+
+Authors MUST make each link's purpose clear from its text alone or together with its programmatically determinable context.
+
+### 13.6 Video
+
+**SPM-ACC-010**
+
+Authors MAY provide captions for speech and text descriptions of visual information. Embedded players may offer keyboard controls. The general requirement for essential instructions in `SPM-FMT-023` still applies.

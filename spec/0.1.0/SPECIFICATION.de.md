@@ -1906,3 +1906,68 @@ Die folgenden Pfade beziehen sich auf `docs/de-DE/manual.md`.
 
 [Demonstration ansehen](../assets/demonstration.mp4)
 ```
+
+
+## 13. Barrierefreiheit
+
+### 13.1 Geltungsbereich
+
+Dieser Abschnitt verweist auf ausgewählte Kriterien der [WCAG 2.2](https://www.w3.org/TR/WCAG22/) bis zur Stufe AA. Die vollständige WCAG-Konformität ist gesondert zu beurteilen. Die Konformität mit dieser Spezifikation setzt sie weder voraus noch weist sie diese nach.
+
+Für die folgenden Anforderungen gelten die jeweils festgelegten Verbindlichkeitsstufen.
+
+- Dokumentstruktur und wesentliche Anweisungen – `SPM-FMT-006`, `SPM-FMT-023`
+- Sprache und Leserichtung – `SPM-LOC-021`, `SPM-LOC-023`
+- Zugängliche Namen und Wiederherstellung des Fokus – `SPM-ADM-009`, `SPM-ADM-017`
+- Navigation und reduzierte Bewegung – `SPM-NAV-008`, `SPM-NAV-013`
+- Bildalternativen, Wiedergabe und Skalierung – `SPM-AST-005`, `SPM-AST-010`, `SPM-AST-011`
+
+### 13.2 Semantik und Tastaturbedienung
+
+**SPM-ACC-001**
+
+Renderer müssen (MUST) Dokumentstruktur, Beziehungen sowie Namen, Rollen, Werte und Zustände der Bedienelemente für assistive Technologien zugänglich machen.
+
+**SPM-ACC-002**
+
+Implementierungen dürfen (MAY) diese Semantik mit nativen HTML-Elementen wie `nav`, `button` und `table` vermitteln.
+
+**SPM-ACC-003**
+
+Implementierungen dürfen (MAY) eine vollständige Tastaturbedienung anbieten. Dazu gehören das Öffnen und Schließen der Anleitung, die Kapitelnavigation, die Sprachwahl und die Suche.
+
+**SPM-ACC-004**
+
+Wo Tastaturfokus verfügbar ist, müssen (MUST) Bedienelemente eine logische Fokusreihenfolge und eine sichtbare Fokusmarkierung aufweisen. Benutzer müssen jede Komponente per Tastatur wieder verlassen können. Inhalte der Anleitung dürfen das fokussierte Bedienelement nie vollständig verdecken.
+
+### 13.3 Kontraste und Farbe
+
+**SPM-ACC-005**
+
+Die Darstellung muss (MUST) die anwendbaren WCAG-2.2-Kriterien [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) und [1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast) unter Berücksichtigung ihrer Ausnahmen erfüllen.
+
+**SPM-ACC-006**
+
+Die Anleitung darf (MUST NOT) Informationen wie Warnungen oder das aktuelle Kapitel nicht allein durch Farbe vermitteln.
+
+### 13.4 Skalierung und Reflow
+
+**SPM-ACC-007**
+
+Die Anleitung muss (MUST) bei einer Textvergrößerung auf 200 % gemäß [WCAG 2.2, 1.4.4](https://www.w3.org/TR/WCAG22/#resize-text) Inhalte und Funktionen erhalten.
+
+**SPM-ACC-008**
+
+Bei einer Breite von 320 CSS-Pixeln müssen (MUST) Text und Bedienelemente vertikal scrollender Anleitungen ohne horizontales Scrollen der gesamten Seite nutzbar bleiben. Beschränke notwendiges zweidimensionales Scrollen gemäß [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow) auf die betroffenen Inhalte.
+
+### 13.5 Linkzweck
+
+**SPM-ACC-009**
+
+Autoren müssen (MUST) den Zweck jedes Links durch den Linktext allein oder zusammen mit seinem programmatisch ermittelbaren Kontext verständlich machen.
+
+### 13.6 Video
+
+**SPM-ACC-010**
+
+Autoren dürfen (MAY) Untertitel für gesprochene Inhalte und Textbeschreibungen visueller Informationen anbieten. Eingebettete Player können eine Tastatursteuerung bereitstellen. Die allgemeine Anforderung an wesentliche Anweisungen aus `SPM-FMT-023` gilt weiterhin.
