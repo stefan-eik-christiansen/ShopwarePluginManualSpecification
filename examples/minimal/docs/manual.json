@@ -1,0 +1,9 @@
+{
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "en-GB",
+    "manuals": {
+        "en-GB": {
+            "entry": "en-GB/manual.md"
+        }
+    }
+}

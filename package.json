@@ -3,9 +3,10 @@
     "private": true,
     "license": "MIT",
     "scripts": {
-        "test": "node --test tests/manifest/*.test.cjs tests/requirements/*.test.mjs && npm run check:requirements",
+        "test": "node --test tests/manifest/*.test.cjs tests/requirements/*.test.mjs tests/examples/*.test.cjs && npm run check:requirements",
         "build:requirements": "node scripts/requirements.mjs --build",
-        "check:requirements": "node scripts/requirements.mjs --check"
+        "check:requirements": "node scripts/requirements.mjs --check",
+        "test:examples": "node --test tests/examples/*.test.cjs"
     },
     "devDependencies": {
         "ajv": "8.20.0",

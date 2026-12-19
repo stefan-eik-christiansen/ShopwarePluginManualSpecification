@@ -1,0 +1,72 @@
+{
+    "$schema": "https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/schema/0.1.0/manual.schema.json",
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "de-DE",
+    "fallbackLocales": [
+        "en-GB"
+    ],
+    "manuals": {
+        "de-DE": {
+            "title": "Abholhinweis",
+            "entry": "de-DE/manual.md",
+            "chapters": [
+                {
+                    "id": "start",
+                    "title": "Erste Schritte",
+                    "entry": "de-DE/manual.md",
+                    "anchor": "erste-schritte"
+                },
+                {
+                    "id": "settings",
+                    "title": "Einstellungen",
+                    "entry": "de-DE/chapters/settings.md",
+                    "children": [
+                        {
+                            "id": "hide",
+                            "title": "Hinweis ausblenden",
+                            "entry": "de-DE/chapters/settings.md",
+                            "anchor": "hinweis-ausblenden"
+                        },
+                        {
+                            "id": "troubleshooting",
+                            "title": "Fehlerbehebung",
+                            "entry": "de-DE/chapters/settings.md",
+                            "anchor": "fehlerbehebung"
+                        }
+                    ]
+                }
+            ]
+        },
+        "en-GB": {
+            "title": "Pickup notice",
+            "entry": "en-GB/manual.md",
+            "chapters": [
+                {
+                    "id": "start",
+                    "title": "Getting started",
+                    "entry": "en-GB/manual.md",
+                    "anchor": "getting-started"
+                },
+                {
+                    "id": "settings",
+                    "title": "Settings",
+                    "entry": "en-GB/chapters/settings.md",
+                    "children": [
+                        {
+                            "id": "hide",
+                            "title": "Hide the notice",
+                            "entry": "en-GB/chapters/settings.md",
+                            "anchor": "hide-the-notice"
+                        },
+                        {
+                            "id": "troubleshooting",
+                            "title": "Troubleshooting",
+                            "entry": "en-GB/chapters/settings.md",
+                            "anchor": "troubleshooting"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
