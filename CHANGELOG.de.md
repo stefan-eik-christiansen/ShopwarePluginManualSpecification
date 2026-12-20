@@ -10,6 +10,9 @@ Dieses Projekt folgt [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+
+## [0.1.0] - 2026-12-20
+
 ### Hinzugefügt
 
 - Initialer Spezifikationsentwurf für Version 0.1.0.

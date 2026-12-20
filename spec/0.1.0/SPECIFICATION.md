@@ -9,7 +9,7 @@
 | Version | 0.1.0 |
 | Status | Independent Draft |
 | Initial target platform | Shopware 6.6 |
-| Publication date | Pending |
+| Publication date | 2026-12-20 |
 | License | MIT |
 
 This document defines an independent, open specification for delivering

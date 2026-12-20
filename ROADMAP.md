@@ -31,7 +31,7 @@ and independent implementations.
 - [x] Provide minimal and multilingual examples.
 - [x] Establish automated consistency checks.
 - [x] Publish the project website.
-- [ ] Publish the initial draft release.
+- [x] Publish the initial draft release.
 
 
 ### Future revisions

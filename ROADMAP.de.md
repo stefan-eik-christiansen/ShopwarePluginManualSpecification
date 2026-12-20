@@ -32,7 +32,7 @@ Rückmeldungen aus der Community und unabhängiger Implementierungen
 - [x] Minimale und mehrsprachige Beispiele bereitstellen.
 - [x] Automatisierte Konsistenzprüfungen einrichten.
 - [x] Projektwebsite veröffentlichen.
-- [ ] Ersten Spezifikationsentwurf als Release veröffentlichen.
+- [x] Ersten Spezifikationsentwurf als Release veröffentlichen.
 
 
 ### Zukünftige Überarbeitungen
