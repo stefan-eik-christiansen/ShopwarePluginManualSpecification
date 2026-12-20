@@ -77,6 +77,57 @@ export function enrichPage(page) {
     for (const [key, content] of Object.entries(tags)) {
         head.push(['meta', { [key.startsWith('og:') ? 'property' : 'name']: key, content }]);
     }
+    const author = { '@id': root + '#author' };
+    const website = { '@id': root + '#website' };
+    const webPage = {
+        '@type': 'WebPage',
+        '@id': canonical + '#webpage',
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: de ? 'de-DE' : 'en-GB',
+        isPartOf: website,
+        author,
+        image,
+    };
+    const graph = [
+        {
+            '@type': 'Person',
+            ...author,
+            name: 'Stefan Eik Christiansen',
+            url: 'https://uxcart.de/',
+            sameAs: 'https://github.com/stefan-eik-christiansen',
+        },
+        {
+            '@type': 'WebSite',
+            ...website,
+            name: project,
+            url: root,
+            inLanguage: ['en-GB', 'de-DE'],
+            author,
+        },
+        webPage,
+    ];
+    if (slug === 'specification') {
+        const version = page.title.match(/\d+\.\d+\.\d+/)?.[0];
+        if (!version) throw Error('Missing specification version in ' + page.relativePath);
+        webPage.mainEntity = { '@id': canonical + '#specification' };
+        graph.push({
+            '@type': 'TechArticle',
+            ...webPage.mainEntity,
+            headline: title,
+            description,
+            url: canonical,
+            inLanguage: webPage.inLanguage,
+            mainEntityOfPage: { '@id': webPage['@id'] },
+            author,
+            version,
+            creativeWorkStatus: 'Independent Draft',
+            license: 'https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/blob/main/LICENSE',
+        });
+    }
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    head.push(['script', { type: 'application/ld+json' }, json.replaceAll('<', '\\u003c')]);
 }
 
 export async function writeSitemap({ outDir }) {
