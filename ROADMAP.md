@@ -30,7 +30,7 @@ and independent implementations.
 - [x] Generate machine-readable requirement definitions.
 - [x] Provide minimal and multilingual examples.
 - [x] Establish automated consistency checks.
-- [ ] Publish the project website.
+- [x] Publish the project website.
 - [ ] Publish the initial draft release.
 
 

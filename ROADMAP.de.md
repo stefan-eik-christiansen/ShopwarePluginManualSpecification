@@ -31,7 +31,7 @@ Rückmeldungen aus der Community und unabhängiger Implementierungen
 - [x] Maschinenlesbare Anforderungsdefinitionen generieren.
 - [x] Minimale und mehrsprachige Beispiele bereitstellen.
 - [x] Automatisierte Konsistenzprüfungen einrichten.
-- [ ] Projektwebsite veröffentlichen.
+- [x] Projektwebsite veröffentlichen.
 - [ ] Ersten Spezifikationsentwurf als Release veröffentlichen.
 
 

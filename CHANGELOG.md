@@ -30,3 +30,4 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Continuous integration using GitHub Actions.
 - Bilingual project documentation in English and German.
 - Project manifesto and roadmap.
+- Project website with local search, direct links to requirements and interactive examples.
