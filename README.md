@@ -101,6 +101,29 @@ Adoption is entirely voluntary.
 | [Changelog](CHANGELOG.md) | Specification history |
 
 
+## Conformance badge
+
+**Example for an extension README**
+
+[![Conforms to the Documentation Standard for Shopware Extensions 0.1.0 (Independent Draft)](website/public/badges/0.1.0/conformant-en.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/blob/v0.1.0/spec/0.1.0/SPECIFICATION.md#5-conformance)
+
+The badge is a self-declaration by the author or distributor for a specific
+extension version. It does not indicate certification by shopware AG or the
+project maintainers.
+
+Before using it, verify all applicable MUST and MUST NOT requirements of
+version 0.1.0. Review anything the tests cannot cover manually. Unresolved
+or skipped mandatory checks do not establish conformance. Using the reference
+implementation alone is insufficient. Document the extension version assessed
+and explain deviations from SHOULD and SHOULD NOT requirements.
+
+Copy this Markdown
+
+```markdown
+[![Conforms to the Documentation Standard for Shopware Extensions 0.1.0 (Independent Draft)](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/badges/0.1.0/conformant-en.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/blob/v0.1.0/spec/0.1.0/SPECIFICATION.md#5-conformance)
+```
+
+
 ## Reference implementation
 
 A separate reference implementation demonstrates how the specification

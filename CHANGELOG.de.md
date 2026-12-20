@@ -10,6 +10,10 @@ Dieses Projekt folgt [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Deutsch- und englischsprachige Konformitätsbadges für 0.1.0 mit Hinweisen zur Selbsterklärung.
+
 
 ## [0.1.0] - 2026-12-20
 

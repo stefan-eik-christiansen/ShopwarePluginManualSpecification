@@ -103,6 +103,30 @@ Die Anwendung des Standards ist vollständig freiwillig.
 | [Changelog](CHANGELOG.de.md) | Änderungshistorie der Spezifikation |
 
 
+## Konformitätsbadge
+
+**Beispiel für die README einer Erweiterung**
+
+[![Konform mit dem Documentation Standard for Shopware Extensions 0.1.0 (Independent Draft)](website/public/badges/0.1.0/conformant-de.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/blob/v0.1.0/spec/0.1.0/SPECIFICATION.de.md#5-konformität)
+
+Das Badge ist eine Selbsterklärung des Autors oder Anbieters für eine konkrete
+Erweiterungsversion. Es ist keine Zertifizierung durch die shopware AG oder die
+Projektverantwortlichen.
+
+Prüfe vor der Verwendung alle anwendbaren MUST- und MUST-NOT-Anforderungen
+der Version 0.1.0. Prüfe manuell, was die Tests nicht abdecken. Offene oder
+übersprungene Pflichtprüfungen reichen für eine Konformitätsaussage nicht aus.
+Auch die Verwendung der Referenzimplementierung allein genügt nicht.
+Dokumentiere die geprüfte Erweiterungsversion und begründe Abweichungen
+von SHOULD- und SHOULD-NOT-Anforderungen.
+
+Markdown zum Kopieren
+
+```markdown
+[![Konform mit dem Documentation Standard for Shopware Extensions 0.1.0 (Independent Draft)](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/badges/0.1.0/conformant-de.svg)](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/blob/v0.1.0/spec/0.1.0/SPECIFICATION.de.md#5-konformität)
+```
+
+
 ## Referenzimplementierung
 
 Eine eigenständige Referenzimplementierung demonstriert die Umsetzung

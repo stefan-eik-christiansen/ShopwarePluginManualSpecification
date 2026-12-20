@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="26" viewBox="0 0 292 26" role="img" aria-labelledby="title">
+    <title id="title">Konform mit dem Documentation Standard for Shopware Extensions 0.1.0 (Independent Draft)</title>
+    <path fill="#20201e" d="M0 0h292v26H0z"/>
+    <path fill="#f5f1e8" d="M119 1h172v24H119z"/>
+    <path fill="#e94b22" d="M7 5l8 3v13l-8-3zM25 5l-8 3v13l8-3z"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold">
+        <text fill="#f5f1e8" x="32" y="17">SPM-konform</text>
+        <text fill="#20201e" x="129" y="17">0.1.0 · Independent Draft</text>
+    </g>
+</svg>

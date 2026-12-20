@@ -42,7 +42,7 @@ Rückmeldungen aus der Community und unabhängiger Implementierungen
 - [ ] Möglichkeiten kontextbezogener Dokumentation untersuchen.
 - [ ] Standardisierte Routenparameter für Kapitel und Sprachwahl evaluieren.
 - [ ] Möglichkeiten einer nativen Integration in die Administration untersuchen.
-- [ ] Wiederverwendbare Konformitäts-Badges und grafische Ressourcen bereitstellen.
+- [x] Wiederverwendbare Konformitäts-Badges und grafische Ressourcen bereitstellen.
 - [ ] Kompatibilität mit weiteren Plattformversionen evaluieren.
 - [ ] Unterstützung weiterer Erweiterungstypen evaluieren.
 

@@ -41,7 +41,7 @@ and independent implementations.
 - [ ] Explore context-sensitive documentation.
 - [ ] Evaluate standardized chapter and locale route parameters.
 - [ ] Explore native Administration integration.
-- [ ] Provide reusable conformance badges and visual assets.
+- [x] Provide reusable conformance badges and visual assets.
 - [ ] Evaluate compatibility with additional platform versions.
 - [ ] Evaluate support for additional extension types.
 
